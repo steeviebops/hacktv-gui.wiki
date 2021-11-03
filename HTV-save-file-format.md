@@ -173,7 +173,7 @@ Specifies the index value of the subtitle stream in the video file or SRT file f
 **pixelrate** (integer value)\
 Specifies the pixel rate of the video. If not specified, the pixel rate is set to the sample rate.
 
-[hacktv-gui3] section
+## [hacktv-gui3] section
 
 The following options are used specifically by hacktv-gui.
 
@@ -201,7 +201,7 @@ Specifies the entry in the playlist that is to be used as the start point. Must 
 **random** (Boolean value)\
 Randomises (shuffles) the playlist at runtime. The entry at **playliststart** (if specified) will play first, and the rest will be played at random. Test cards are ignored if this value is set to 1.
 
-[playlist] section
+## [playlist] section
 
 The playlist section does not follow a standard INI ‘*setting=value*’ format. It’s simply a list of file paths separated by line breaks (LF or CR+LF). In order to use this, the **playlist** setting in the [hacktv-gui3] section should be set to 1. A sample file is shown at the end of this document.
 
