@@ -87,13 +87,13 @@ Overrides the output level of the image. Lower values result in a darker image. 
 **Override MAC channel ID**\
 This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
 
-**Adjust volume**
+**Adjust volume**\
 Does as it says, enter a decimal value here to increase or decrease the output volume.
 
-**Downmix 5.1 audio to 2.0**
+**Downmix 5.1 audio to 2.0**\
 Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if using a 5.1 source and the audio output sounds incomplete.
 
-**Verbose output**
+**Verbose output**\
 Enable verbose output in the hacktv console.
 
 ## Teletext tab
