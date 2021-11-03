@@ -116,25 +116,23 @@ One of the major uses of teletext was to provide subtitles. Enable the **Subtitl
 ## Scrambling tab
 hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it.
 
-**VideoCrypt**\
-A line cut-and-rotate system used most notably by Sky Television in the United Kingdom from February 1990 until September 2001. It was also used by Sky New Zealand for terrestrial transmission. VideoCrypt is almost fully supported and is compatible with real hardware and viewing cards. A never-used facility to use dumb memory cards in pay-per-view mode is also supported. Telecom Éireann (Eircom) CallCards are known to work in this mode and are readily available, but require some data to be dumped from the card.
-
-At the time of writing, the following Sky (UK) viewing cards are supported: 05, 06, 07, 09, 10, 11 and 12. While 02, 03 and 04 cards will appear to work, they're not fully supported yet. The issue number is stamped on the bottom right corner of the card. Sky Digital cards are not supported as these use a completely different system.
-
+* **VideoCrypt**\
+A line cut-and-rotate system used most notably by Sky Television in the United Kingdom from February 1990 until September 2001. It was also used by Sky New Zealand for terrestrial transmission. VideoCrypt is almost fully supported and is compatible with real hardware and viewing cards. A never-used facility to use dumb memory cards in pay-per-view mode is also supported. Telecom Éireann (Eircom) CallCards are known to work in this mode and are readily available, but require some data to be dumped from the card.\
+At the time of writing, the following Sky (UK) viewing cards are supported: 05, 06, 07, 09, 10, 11 and 12. While 02, 03 and 04 cards will appear to work, they're not fully supported yet. The issue number is stamped on the bottom right corner of the card. Sky Digital cards are not supported as these use a completely different system.\
 VideoCrypt-II is supported in free access mode (no card required). Captain Jack's fork also supports conditional access mode with viewing cards supplied by Multichoice Europe. Both modes can be used simultaneously in free access mode. Captain Jack's fork also supports other options, for example VideoCrypt-I with a Sky P11 viewing card and VideoCrypt-II with a Multichoice card.
 
-**Nagravision Syster**\
+* **Nagravision Syster**\
 A line-shuffle system used by various broadcasters in Western Europe - e.g. Premiere Germany, Canal+ in France (and others) and various Spanish broadcasters. Audio inversion is also supported and can be enabled by selecting the Scramble audio option. Some decoders support a cut-and-rotate variant of Syster and this is also supported.
 
-**VideoCrypt-S**\
+* **VideoCrypt-S**\
 A line-shuffle variant of VideoCrypt, used by the BBC in the United Kingdom for their overnight BBC Select service. While VideoCrypt-S does support audio inversion, hacktv does not yet support it.
 Compatible with a real BBC Selector box... if you can find one!
 
-**Discret 11**\
-An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the Encrypt audio option.
+* **Discret 11**\
+An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the Scramble audio option.
 This is supported in the same access modes as Syster.
 
-**D-MAC/D2-MAC**\
+* **D-MAC/D2-MAC**\
 Like DVB, MAC defines a common scrambling algorithm, supported in both single and double line cut-and-rotate modes. hacktv supports this in free mode with no conditional access. At least two CA systems were in use.
 
 EuroCrypt is fully supported. This was a scrambling system used mainly in Scandinavia on D2-MAC systems. Two variants, EuroCrypt M and EuroCrypt S, were in common use and both are supported with real hardware.
