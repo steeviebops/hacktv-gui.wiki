@@ -1,0 +1,186 @@
+# Modes.ini file format
+
+This document outlines the format of the Modes.ini file used by hacktv-gui.
+
+Modes.ini was introduced in release 2021-08-02. This file contains all of the video modes, scrambling systems, logos, test cards, and channel band plans. Previously, these values were hard-coded into the Java binaries and couldn’t be edited without recompiling from source. There are three possible sources of the Modes.ini file: 
+
+- External, in the same directory as hacktv-gui.jar
+- Online, from (depending on the build/fork in use):
+
+  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/fsphil/Modes.ini>
+
+  or
+
+  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/CaptainJack/Modes.ini>
+- Internal, inside the hacktv-gui.jar file at com/steeviebops/resources/fsphil/Modes.ini or com/steeviebops/resources/CaptainJack/Modes.ini
+
+hacktv-gui will check for the file in the order above. If the “Always use local copy of Modes.ini” option is enabled on the GUI settings tab, the online file is skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
+
+- The file itself is in a standard INI format, with ‘[sections]’ that contain ‘**setting**=***value***’ options.
+- Most characters should be allowed in settings, with the exception of the backslash, square brackets, semicolon or the equals symbol. Values can contain anything except a semicolon, which is treated as the start of a comment. Use of special characters in section names, with the exception of the dash or underscore, should be avoided as this is untested.
+- Comments are allowed on their own lines or in-line with values, but not in-line with section names.
+- The only mandatory sections are [videomodes] and at least one mode section defined by it. All other sections are optional.
+
+This document outlines the sections and their supported options. Section names are displayed in their square brackets. Values in **bold** are settings, while those in ***bold italics*** are possible values for those settings.
+
+## [Modes.ini] section
+
+**FileVersion** (text string)\
+This is for information only and is displayed in the About box of hacktv-gui. Allows for version tracking. This setting is optional.
+
+## [videomodes] section
+
+The [videomodes] section contains the section names of video modes that should be populated. For example, ***pal-fm*** will jump to the [pal-fm] section to read its settings.
+
+Five settings can be specified here: ***pal***, ***ntsc***, ***secam***, ***mac***, and ***other***. Omission of any of these settings will result in the radio button for that system being greyed out. Omission of all of these settings, and/or the section itself, will cause the application to exit. Separate the values by a comma; you can also use white spaces for clarity. An example is shown below.
+
+<pre>
+[videomodes]
+pal=i, g, pal-fm, pal-m, pal, 525pal
+ntsc=m, ntsc-fm, ntsc-bs, apollo-fsc-fm, m-cbs405, ntsc, cbs405
+secam=l, d, secam-fm, secam-i, secam
+other=a, e, 240-am, 30-am, apollo-fm, nbtv-am, 405, 819, 240, 30, apollo, nbtv
+mac=d2mac-fm, dmac-fm, d2mac-am, dmac-am, d2mac, dmac
+</pre>
+
+## [videocrypt], [videocrypt2], [videocrypts], [syster] and [eurocrypt] sections
+
+These sections contain video scrambling keys for the system mentioned in the section name. The setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus.
+
+Some systems don’t send any parameter to hacktv. Examples include the Syster mode in fsphil’s build, and MAC when no CA (soft scrambling) is in use. Since “=free” isn’t a valid setting in an INI file (and would play havoc with anything trying to read it!) we use the word **blank** as a placeholder. If this is found, the specified setting is passed to hacktv without any parameter.
+
+Omission of any of these sections will trigger an error message in hacktv-gui if the missing scrambling system is selected, but no harm is done. An example is shown below.
+
+<pre>
+[eurocrypt]
+blank=No conditional access (free)
+filmnet=EuroCrypt M (FilmNet card)
+tv1000=EuroCrypt M (TV1000 card)
+ctv=EuroCrypt M (CTV card)
+tvplus=EuroCrypt M (TV Plus card)
+</pre>
+
+## [logos] section
+
+This section contains a list of settings used by the --logo parameter in Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build. As with the scrambling systems mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. An example is shown below.
+
+<pre>
+[logos]
+hacktv=hacktv
+cartoonnetwork=Cartoon Network
+tv1000=TV1000
+filmnet1=FilmNet1
+canal+=Canal+
+</pre>
+
+## [testcards] section
+
+This section contains a list of test cards used by Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build, which only supports colour bars at present. As with some other sections mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. The test: prefix is appended automatically and should not be entered in the setting name. An example is shown below.
+
+<pre>
+[testcards]
+colourbars=Colour bars
+pm5544=Philips PM5544
+pm5644=Philips PM5644
+ueitm=UEIT (Soviet)
+fubk=FuBK
+</pre>
+
+## Video mode sections
+
+The video modes defined in the [videomodes] section have a set of parameters that define which settings should be enabled or disabled in the GUI, depending on what it supports. Below is a list of the supported settings. 
+
+**alt** (text string)\
+Optional value. This specifies an alternative identifier for this mode. For example, if defining PAL-B/G, you may want to set the section name as [b], while setting this to ***g*** or vice versa. This has no real purpose at present, except to allow either option to be accepted when hand-crafting HTV files.
+
+**name** (text string)\
+This is a friendly name used in the GUI drop-down menu. Omission of this setting will result in the mode’s parameter being displayed, so it’s highly recommended to specify this from a user experience point of view.
+
+**lines** (integer)\
+Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes but may be used for other purposes in future. This will default to 525 if not defined.
+
+**modulation** (text string)\
+Supported values are ***vsb***, ***fm*** or ***baseband***. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying ***fm*** will enable the FM deviation and pre-emphasis filter options, while specifying ***baseband*** will disable all RF options. This will default to ***vsb*** (AM) if not defined.
+
+**sr** (integer)\
+Specifies the default sample rate for the specified mode in Hertz. This will default to 16000000 Hz (16 MHz) if not defined.
+
+**uhf** and **vhf** (text string)\
+Specifies the section which contains the UHF and/or VHF band plans for this mode. The specified section will be parsed and its contents populated into the RF Options frame on the Output tab. Setting this value to 0, or not defining it, will disable the radio button for that band.
+
+For the values listed below, setting to 1 will enable the option; while 0, or not defined, will disable it.
+
+**colour**\
+Specifies if the “disable colour” (--nocolour) setting is supported
+
+**audio**\
+Specifies if the audio options are supported
+
+**nicam**\
+Specifies if NICAM stereo is supported
+
+**a2stereo**\
+Specifies if A2/Zweikanalton stereo is supported
+
+**teletext**\
+Specifies if teletext is supported
+
+**wss**\
+Specifies if widescreen signalling is supported
+
+**vits**\
+Specifies if VITS test signals are supported
+
+**acp**\
+Specifies if ACP (Macrovision) is supported
+
+**scrambling**\
+Specifies if video scrambling is supported
+
+## Band plan sections
+
+Each video mode can define a UHF and VHF band plan to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. There are two settings supported in this section.
+
+**region** (text string)\
+Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. This is optional.
+
+**chid** (text string)\
+Specifies the name of a section that contains MAC channel IDs for this mode. This is only supported on MAC modes and will be ignored otherwise. This setting is also optional.
+
+Anything else in this section (except comments) will be interpreted as follows.
+
+- The setting name will be populated into the GUI as a friendly name in the GUI drop-down menu. Try not to exceed 14 or 15 characters as there’s not a lot of space available on-screen.
+- The value of the setting is the frequency in Hertz, which is fed to hacktv.
+
+An example of a VHF section is included below:
+
+<pre>
+[vhf_eu]
+region=Continental Europe
+E2=48250000
+E3=55250000
+E4=62250000
+E5=175250000
+E6=182250000
+E7=189250000
+E8=196250000
+E9=203250000
+E10=210250000
+E11=217250000
+E12=224250000
+</pre>
+
+## MAC channel ID sections
+
+MAC video modes can contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. The name of the section can be specified using the **chid** setting in the band plan.
+
+The setting name needs to exactly match the setting name used in the band plan. The value must be a 4-character hexadecimal value, which is not case-sensitive. See example below.
+
+<pre>
+[bsb_id]
+4 (Now)=00B1
+8 (Galaxy)=00B2
+12 (Sports Ch)=00B3
+16 (Power St)=00B4
+20 (Movie Ch)=00B5
+</pre>
