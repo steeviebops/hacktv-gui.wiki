@@ -161,6 +161,9 @@ Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required.
 **Theme** (not supported on MacOS)\
 Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment.
 
+**Reset all settings**
+Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
+
 ## Console output
 Displays the output from hacktv while it is running. This will show information from ffmpeg about the file and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
 
