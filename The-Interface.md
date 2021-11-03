@@ -99,17 +99,13 @@ Enable verbose output in the hacktv console.
 ## Teletext tab
 Teletext is an information service that was used by many European broadcasters from the 1970s. It was discontinued in the United Kingdom following the end of analogue broadcasting in the early 2010s but is still used in some countries. BBC Ceefax is the most well-known service, but other notable services existed.
 
-hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files.
+hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files. hacktv also supports teletext archive files with a .T42 extension.
 
-hacktv also supports teletext archive files with a .T42 extension. You can select one of these files using the File button.
+If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv. Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp folder and will be deleted upon exit.
 
-If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv.
+<a href="https://magpi.raspberrypi.org/articles/teefax">**Teefax**</a> is an extensive hobby project developed by Peter Kwan. It was designed for use with the vbit2 software on a Raspberry Pi but works just fine with hacktv.
 
-Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp folder and will be deleted upon exit.
-
-<a href="https://magpi.raspberrypi.org/articles/teefax">Teefax</a> is an extensive hobby project developed by Peter Kwan. It was designed for use with the vbit2 software on a Raspberry Pi but works just fine with hacktv.
-
-<a href="https://www.tvark.org/?page=spark">SPARK</a> is operated by TVARK; a long running and well-known television presentation website.
+<a href="https://www.tvark.org/?page=spark">**SPARK**</a> is operated by TVARK; a long running and well-known television presentation website.
 
 One of the major uses of teletext was to provide subtitles. Enable the **Subtitles (page 888)** option to use this on a supported source. Like with the Subtitles option on the Source tab, this can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running. Select page 888 to view the subtitles.
 
