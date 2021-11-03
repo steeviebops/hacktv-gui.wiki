@@ -141,3 +141,22 @@ A large number of cards are supported from a number of Scandinavian broadcasters
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 Audio scrambling is also supported and can be enabled by selecting the Scramble audio option.
+
+## GUI settings tab
+On the GUI settings tab you can specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. Captain Jack maintains a Windows build on his repository and you can use the Download button to download this copy if you wish.
+
+**Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports all options, whereas the original fsphil build can be more reliable.
+ 
+**Generate syntax only**\
+When this option is enabled, the **Run hacktv** button will change to a **Generate syntax** button. This option is handy if you don't want to run hacktv now, but want to generate the command line syntax to run it from the command line at another time. The output will be displayed in the status bar at the bottom of the window.
+
+On Windows, this option will be force-enabled and greyed out if the windows-kill application cannot be found. Windows doesn't have a native way of sending signals to command line applications and therefore it is not possible to gracefully close hacktv without the use of an external application or library. If this is the case, click on the "Why can't I disable this option?" link and you will be prompted to download windows-kill. Alternatively, you can download it yourself from https://github.com/ElyDotDev/windows-kill/releases/ and save it in the same directory as the JAR file to resolve the issue. You will need to close and reopen the application if done manually.
+
+**Always use local copy of Modes.ini**\
+Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
+
+**Use yt-dlp instead of youtube-dl**
+Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required. At the time of writing, youtube-dl is experiencing problems with throttling and has not been updated for a while. yt-dlp has implemented a workaround for this issue, so it may be necessary to use it instead.
+
+**Theme** (not supported on MacOS)\
+Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment.
