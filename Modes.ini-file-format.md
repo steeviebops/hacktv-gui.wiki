@@ -1,5 +1,3 @@
-# Modes.ini file format
-
 This document outlines the format of the Modes.ini file used by hacktv-gui.
 
 Modes.ini was introduced in release 2021-08-02. This file contains all of the video modes, scrambling systems, logos, test cards, and channel band plans. Previously, these values were hard-coded into the Java binaries and couldn’t be edited without recompiling from source. There are three possible sources of the Modes.ini file: 
