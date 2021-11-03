@@ -161,7 +161,7 @@ Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required.
 **Theme** (not supported on MacOS)\
 Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment.
 
-**Reset all settings**
+**Reset all settings**\
 Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
 
 ## Console output
