@@ -163,3 +163,32 @@ Changes the appearance (look and feel) of the application. The themes in this li
 
 ## Console output
 Displays the output from hacktv while it is running. This will show information from ffmpeg about the file and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
+
+## File menu
+The File menu allows you to manage HTV configuration files. These files contain the application's settings at the time the file was created. This allows you to quickly recall your settings from a previous session.
+
+**New**\
+Clears all settings and starts again fresh.
+
+**Open**\
+Opens a file browser box to select a previously saved HTV file.
+
+**Save** and **Save as**\
+Saves the current settings to a HTV file. If a file is currently open, **Save** will silently update the file, while **Save as** will allow you to save a new file with a different name. If no file is currently open, both options work the same way.
+
+The MRU (Most Recently Used) list displays the last four HTV files that were opened. This list can be cleared on the GUI settings tab by pressing the **Clear MRU list** button.
+
+**Exit**\
+Exits the application. If hacktv is running, it too will be closed.
+
+## Templates menu
+The Templates menu contains three pre-defined templates to help with setting up an analogue satellite receiver.
+
+**Astra analogue STB (9.75 GHz)**
+Loads recommended settings for an "Astra 1D-compatible" receiver with a tuner configured for a local oscillator frequency of 9.75 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1627 MHz).
+
+**Astra analogue STB (10 GHz)**
+Loads recommended settings for an older receiver with a tuner designed for a local oscillator frequency of 10 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1377 MHz).
+
+**BSB D-MAC STB**
+Loads recommended settings for a British Satellite Broadcasting (BSB) receiver. The tuning frequency will be set to the Galaxy channel.
