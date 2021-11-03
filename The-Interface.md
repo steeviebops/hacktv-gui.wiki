@@ -155,7 +155,7 @@ On Windows, this option will be force-enabled and greyed out if the windows-kill
 **Always use local copy of Modes.ini**\
 Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
 
-**Use yt-dlp instead of youtube-dl**
+**Use yt-dlp instead of youtube-dl**\
 Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required. At the time of writing, youtube-dl is experiencing problems with throttling and has not been updated for a while. yt-dlp has implemented a workaround for this issue, so it may be necessary to use it instead.
 
 **Theme** (not supported on MacOS)\
