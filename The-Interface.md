@@ -183,11 +183,11 @@ Exits the application. If hacktv is running, it too will be closed.
 ## Templates menu
 The Templates menu contains three pre-defined templates to help with setting up an analogue satellite receiver.
 
-**Astra analogue STB (9.75 GHz)**
+**Astra analogue STB (9.75 GHz)**\
 Loads recommended settings for an "Astra 1D-compatible" receiver with a tuner configured for a local oscillator frequency of 9.75 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1627 MHz).
 
-**Astra analogue STB (10 GHz)**
+**Astra analogue STB (10 GHz)**\
 Loads recommended settings for an older receiver with a tuner designed for a local oscillator frequency of 10 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1377 MHz).
 
-**BSB D-MAC STB**
+**BSB D-MAC STB**\
 Loads recommended settings for a British Satellite Broadcasting (BSB) receiver. The tuning frequency will be set to the Galaxy channel.
