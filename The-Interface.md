@@ -1,0 +1,145 @@
+When you launch hacktv-gui, you'll be presented with the interface below. The main window is divided into tabs; see below the image for an explanation of the available options. The available options will depend on the build and fork of hacktv that is in use.
+
+[[images/ui_20211019.png]]
+
+## Source tab and playlist options
+On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. Any format supported by ffmpeg should work. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each file or stream in the file.
+
+Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 KHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the Phliips PM5544 and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
+
+hacktv-gui also has basic support for youtube-dl (or yt-dlp). If a YouTube URL is entered, you will be prompted to use youtube-dl to stream the video. If you want to use another streaming website that is supported by youtube-dl, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use youtube-dl to stream the video as normal.
+
+You can populate the playlist by using the Add button to select one or more files. You can also use a standard M3U file (a simple list of file paths). Use the up or down buttons to sort the playlist to your preference.
+
+The **Play first** button will use the selected file as the start point in the playlist. For example, if you have 5 files in the playlist and you select the 4th file, this will cause the playlist to play in the order of 4, 5, 1, 2, 3.
+
+**Randomise playlist** does exactly what it says. The playlist will be shuffled when the **Run hacktv** button is pressed.
+
+**Repeat indefinitely** will repeat the selected file or playlist in an endless loop until hacktv is stopped.
+
+**Interlaced video** updates the image on each field instead of each frame.
+
+**Overlay timestamp** will overlay a timecode in the bottom left of the screen.
+
+**Subtitles** will display on-screen subtitles if supported. This can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running.
+
+**Start position** will start the video file at the specified position. For example, specifying 10 will start playback at the 10 minute mark.
+
+**Overlay logo** will overlay an on-screen logo (also known as a DOG or bug). Select the logo from the dropdown menu.
+
+**16:9 source on 4:3 display** specifies how widescreen video files will be displayed on a standard 4:3 screen:
+
+* **Stretched** will stretch the 16:9 image to fit the screen.
+* **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
+* **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
+
+## Output tab (Video format options)
+Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
+
+Deselecting the **Audio enabled** option will disable the audio subcarrier. Some modes may also support stereo audio in either the NICAM or A2/Zweikanalton format and these can be enabled if supported. Enabling stereo audio will increase CPU load.
+
+**Disable colour** disables the colour subcarrier. This produces a high quality black and white image without dot crawl artefacts.
+
+**Sample rate** specifies the amount of samples in megahertz. It is best to leave this option as-is unless you have a specific need to change it. High sample rates increase CPU load but produce better image quality. If you experience choppy video (identified by a stream of the letter 'U' in the hacktv output), you may need to experiment with reducing the sample rate to a value that your PC can handle.
+
+Setting the **pixel rate** will render the image in the specified rate and then resample it to the sample rate above. This is used to compensate for the bandwidth limitations of USB 2.0 SDR units such as the HackRF One. An example of where this would be used is with the VideoCrypt system, which works best with sample rates at a multiple of 14 MHz. A 14 MHz sample rate is too low for a good quality image on PAL-FM as is used on PAL satellite receivers. However a 28 MHz sample rate exceeds the bandwidth capabilities of USB 2.0. Therefore, setting the pixel rate to 28 MHz and the sample rate to 20.25 MHz gives good picture quality without exceeding the available bandwidth of USB 2.0.
+
+**FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported.
+
+**VSB-AM filter** can improve image quality on AM video modes as the expense of additional CPU load.\
+When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
+
+## Output tab (Frequency and TX options)
+hacktv supports the following output devices:
+
+* HackRF One.
+* Any SoapySDR-compatible device (not supported on Windows). Use the **Antenna name** option to specify an antenna name if required.
+* Fresco Logic FL2000 (fl2k) VGA adapters via osmo-fl2k.
+* File output. Use the **File type** option to specify the type of file.
+
+The text field to the right of the Output device option is device specific. For HackRF and FL2000 devices, it allows you to address a specific device if more than one is attached. For SoapySDR, it allows you to specify any options that your device requires.
+
+In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. A region identifier is also displayed to help identify the band plan. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz).
+
+The **TX gain** option allows you to specify the gain of the transmitter in decibels (dB). The higher the value, the stronger the signal. Valid values are between 0 and 47 dB. You may need higher gain at low VHF frequencies to counteract electro-magnetic interference (EMI).
+
+The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
+**WARNING: Be extremely careful when enabling this option as it is very easy to permanently damage the amplifier. Do not enable this option if you're connecting a TV or receiver directly to the HackRF One. Additionally, make sure that the transmit aerial does not accidentally touch anything while the amplifier is active as this could cause a short or overload. If picture quality degrades when enabling this option, it's a sure sign that the amplifier has failed.**
+
+## Playback tab
+The Playback tab includes the following options:
+
+**Widescreen signalling (WSS) on line 23**\
+Adds data to line 23 of the VBI area which specifies the aspect ratio of the transmitted image. Most widescreen sets should set the aspect ratio to the specified value if supported.
+
+**Macrovision ACP**\
+Enables Advanced Copy Protection (ACP) support. This inserts pulses into the VBI area which interfere with the gain control on most video recorders, preventing the video source from being reliably recorded.
+
+**VITS test signal**\
+Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
+
+**Gamma correction**\
+Overrides the gamma of the output image. Lower values result in a darker image. Decimal values are supported.
+
+**Output level**\
+Overrides the output level of the image. Lower values result in a darker image. Decimal values are supported.
+
+**Override MAC channel ID**\
+This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
+
+**Adjust volume**
+Does as it says, enter a decimal value here to increase or decrease the output volume.
+
+**Downmix 5.1 audio to 2.0**
+Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if using a 5.1 source and the audio output sounds incomplete.
+
+**Verbose output**
+Enable verbose output in the hacktv console.
+
+## Teletext tab
+Teletext is an information service that was used by many European broadcasters from the 1970s. It was discontinued in the United Kingdom following the end of analogue broadcasting in the early 2010s but is still used in some countries. BBC Ceefax is the most well-known service, but other notable services existed.
+
+hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files.
+
+hacktv also supports teletext archive files with a .T42 extension. You can select one of these files using the File button.
+
+If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv.
+
+Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp folder and will be deleted upon exit.
+
+<a href="https://magpi.raspberrypi.org/articles/teefax">Teefax</a> is an extensive hobby project developed by Peter Kwan. It was designed for use with the vbit2 software on a Raspberry Pi but works just fine with hacktv.
+
+<a href="https://www.tvark.org/?page=spark">SPARK</a> is operated by TVARK; a long running and well-known television presentation website.
+
+One of the major uses of teletext was to provide subtitles. Enable the **Subtitles (page 888)** option to use this on a supported source. Like with the Subtitles option on the Source tab, this can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running. Select page 888 to view the subtitles.
+
+## Scrambling tab
+hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it.
+
+**VideoCrypt**\
+A line cut-and-rotate system used most notably by Sky Television in the United Kingdom from February 1990 until September 2001. It was also used by Sky New Zealand for terrestrial transmission. VideoCrypt is almost fully supported and is compatible with real hardware and viewing cards. A never-used facility to use dumb memory cards in pay-per-view mode is also supported. Telecom Éireann (Eircom) CallCards are known to work in this mode and are readily available, but require some data to be dumped from the card.
+
+At the time of writing, the following Sky (UK) viewing cards are supported: 05, 06, 07, 09, 10, 11 and 12. While 02, 03 and 04 cards will appear to work, they're not fully supported yet. The issue number is stamped on the bottom right corner of the card. Sky Digital cards are not supported as these use a completely different system.
+
+VideoCrypt-II is supported in free access mode (no card required). Captain Jack's fork also supports conditional access mode with viewing cards supplied by Multichoice Europe. Both modes can be used simultaneously in free access mode. Captain Jack's fork also supports other options, for example VideoCrypt-I with a Sky P11 viewing card and VideoCrypt-II with a Multichoice card.
+
+**Nagravision Syster**\
+A line-shuffle system used by various broadcasters in Western Europe - e.g. Premiere Germany, Canal+ in France (and others) and various Spanish broadcasters. Audio inversion is also supported and can be enabled by selecting the Scramble audio option. Some decoders support a cut-and-rotate variant of Syster and this is also supported.
+
+**VideoCrypt-S**\
+A line-shuffle variant of VideoCrypt, used by the BBC in the United Kingdom for their overnight BBC Select service. While VideoCrypt-S does support audio inversion, hacktv does not yet support it.
+Compatible with a real BBC Selector box... if you can find one!
+
+**Discret 11**\
+An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the Encrypt audio option.
+This is supported in the same access modes as Syster.
+
+**D-MAC/D2-MAC**\
+Like DVB, MAC defines a common scrambling algorithm, supported in both single and double line cut-and-rotate modes. hacktv supports this in free mode with no conditional access. At least two CA systems were in use.
+
+EuroCrypt is fully supported. This was a scrambling system used mainly in Scandinavia on D2-MAC systems. Two variants, EuroCrypt M and EuroCrypt S, were in common use and both are supported with real hardware.
+A large number of cards are supported from a number of Scandinavian broadcasters such as TV1000, FilmNet and NRK.
+
+EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
+
+Audio scrambling is also supported and can be enabled by selecting the Scramble audio option.
