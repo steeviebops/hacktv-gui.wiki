@@ -164,7 +164,7 @@ Displays the output from hacktv while it is running. This will show information 
 The File menu allows you to manage HTV configuration files. These files contain the application's settings at the time the file was created. This allows you to quickly recall your settings from a previous session.
 
 **New**\
-Clears all settings and starts again fresh.
+Closes the currently open file (if any), clears all settings and starts again fresh.
 
 **Open**\
 Opens a file browser box to select a previously saved HTV file.
