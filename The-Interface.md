@@ -5,7 +5,7 @@ When you launch hacktv-gui, you'll be presented with the interface below. The ma
 ## Source tab and playlist options
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. Any format supported by ffmpeg should work. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each file or stream in the file.
 
-Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the Phliips PM5544 and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
+Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the Philips PM5544 and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
 
 hacktv-gui also has basic support for youtube-dl (or yt-dlp). If a YouTube URL is entered, you will be prompted to use youtube-dl to stream the video. If you want to use another streaming website that is supported by youtube-dl, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use youtube-dl to stream the video as normal.
 
