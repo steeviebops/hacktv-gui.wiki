@@ -66,7 +66,7 @@ Embeds an on-screen timestamp. 0 = no timestamp, 1 = show timestamp.
 Specifies the path of a teletext file or container. Containers (.t42 files) should have the prefix **raw:** (not case sensitive) added to the path.
 
 **wss** (integer value)\
-Specifies the WSS mode to use. The following values are supported:\
+Specifies the WSS mode to use. The following values are supported:
 
 0 = no WSS\
 1 = auto\
