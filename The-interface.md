@@ -158,7 +158,7 @@ Changes the appearance (look and feel) of the application. The themes in this li
 Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
 
 ## Console output
-Displays the output from hacktv while it is running. This will show information from ffmpeg about the file and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
+Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
 
 ## File menu
 The File menu allows you to manage HTV configuration files. These files contain the application's settings at the time the file was created. This allows you to quickly recall your settings from a previous session.
