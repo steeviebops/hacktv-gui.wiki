@@ -46,7 +46,7 @@ Setting the **pixel rate** will render the image in the specified rate and then 
 
 **FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported.
 
-**VSB-AM filter** can improve image quality on AM video modes as the expense of additional CPU load.\
+**VSB-AM filter** can improve image quality on AM video modes at the expense of additional CPU load.\
 When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
 ## Output tab (Frequency and TX options)
@@ -101,7 +101,7 @@ Teletext is an information service that was used by many European broadcasters f
 
 hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files. hacktv also supports teletext archive files with a .T42 extension.
 
-If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv. Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp folder and will be deleted upon exit.
+If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv. Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp directory and will be deleted upon exit.
 
 <a href="https://magpi.raspberrypi.org/articles/teefax">**Teefax**</a> is an extensive hobby project developed by Peter Kwan. It was designed for use with the vbit2 software on a Raspberry Pi but works just fine with hacktv.
 
