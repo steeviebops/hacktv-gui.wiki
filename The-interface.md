@@ -101,9 +101,11 @@ Teletext is an information service that was used by many European broadcasters f
 
 hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files. hacktv also supports teletext archive files with a .T42 extension.
 
-If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv. Alternatively, you can use the Download button to download one of two online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp directory and will be deleted upon exit.
+If you don't have any teletext files, leave the field blank. In this case, hacktv-gui will feed a demo page to hacktv. Alternatively, you can use the Download button to download one of three online teletext services. This requires an active internet connection to download. The files are downloaded to your user Temp directory and will be deleted upon exit.
 
 <a href="https://magpi.raspberrypi.org/articles/teefax">**Teefax**</a> is an extensive hobby project developed by Peter Kwan. It was designed for use with the vbit2 software on a Raspberry Pi but works just fine with hacktv.
+
+<a href="https://www.nathanmediaservices.co.uk/">**NMS Ceefax**</a> is a recreation of Ceefax by Nathan Media Services.
 
 <a href="https://www.tvark.org/?page=spark">**SPARK**</a> is operated by TVARK; a long running and well-known television presentation website.
 
