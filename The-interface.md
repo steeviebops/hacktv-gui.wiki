@@ -155,7 +155,7 @@ Modes.ini is an internal data file that contains the supported video modes, scra
 **Use yt-dlp instead of youtube-dl**\
 Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required. At the time of writing, youtube-dl is experiencing problems with throttling and has not been updated for a while. yt-dlp has implemented a workaround for this issue, so it may be necessary to use it instead.
 
-**Ceefax (NMS) region**
+**Ceefax (NMS) region**\
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
 
 **Theme** (not supported on MacOS)\
