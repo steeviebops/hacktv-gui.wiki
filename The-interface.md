@@ -138,7 +138,7 @@ Audio scrambling is also supported and can be enabled by selecting the Scramble 
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
-The GUI settings tab contains settings which specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
+The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
 **Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. Captain Jack maintains a Windows build on his repository and you can use the **Download** button to download this copy if you wish.
 
