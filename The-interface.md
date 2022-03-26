@@ -120,7 +120,7 @@ At the time of writing, the following Sky (UK) viewing cards are supported: 05, 
 VideoCrypt-II is supported in free access mode (no card required). Captain Jack's fork also supports conditional access mode with viewing cards supplied by Multichoice Europe. Both modes can be used simultaneously in free access mode. Captain Jack's fork also supports other options, for example VideoCrypt-I with a Sky P11 viewing card and VideoCrypt-II with a Multichoice card.
 
 * **Nagravision Syster**\
-A line-shuffle system used by various broadcasters in Western Europe - e.g. Premiere Germany, Canal+ in France (and others) and various Spanish broadcasters. Audio inversion is also supported and can be enabled by selecting the Scramble audio option. Some decoders support a cut-and-rotate variant of Syster and this is also supported.
+A line-shuffle system used by various broadcasters in Western Europe - e.g. Premiere Germany, Canal+ in France (and others) and various Spanish broadcasters. Audio inversion is also supported and can be enabled by selecting the **Scramble audio** option. Some decoders support a cut-and-rotate variant of Syster and this is also supported.
 
 * **VideoCrypt-S**\
 A line-shuffle variant of VideoCrypt, used by the BBC in the United Kingdom for their overnight BBC Select service. While VideoCrypt-S does support audio inversion, hacktv does not yet support it.
