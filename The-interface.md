@@ -127,14 +127,14 @@ A line-shuffle variant of VideoCrypt, used by the BBC in the United Kingdom for 
 Compatible with a real BBC Selector box... if you can find one!
 
 * **Discret 11**\
-An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the Scramble audio option.
+An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the **Scramble audio** option.
 This is supported in the same access modes as Syster.
 
 * **D-MAC/D2-MAC**\
 Like DVB, MAC defines a common scrambling algorithm, supported in both single and double line cut-and-rotate modes. hacktv supports this in free mode with no conditional access. At least two CA systems were in use.\
 EuroCrypt is fully supported. This was a scrambling system used mainly in Scandinavia on D2-MAC systems. Two variants, EuroCrypt M and EuroCrypt S, were in common use and both are supported with real hardware.\
 A large number of cards are supported from a number of Scandinavian broadcasters such as TV1000, FilmNet and NRK.\
-Audio scrambling is also supported and can be enabled by selecting the Scramble audio option.\
+Audio scrambling is also supported and can be enabled by selecting the **Scramble audio** option.\
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
