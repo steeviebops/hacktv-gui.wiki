@@ -92,7 +92,7 @@ The video modes defined in the [videomodes] section have a set of parameters tha
 Optional value. This specifies an alternative identifier for this mode. For example, if defining PAL-B/G, you may want to set the section name as [b], while setting this to ***g*** or vice versa. This has no real purpose at present, except to allow either option to be accepted when hand-crafting HTV files.
 
 **name** (text string)\
-This is a friendly name used in the GUI drop-down menu. Omission of this setting will result in the mode’s parameter being displayed, so it’s highly recommended to specify this from a user experience point of view.
+This is a friendly name used in the GUI drop-down menu. Omission of this setting will result in the mode’s parameter being displayed, so it’s highly recommended to specify this from a user experience standpoint.
 
 **lines** (integer)\
 Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes but may be used for other purposes in future. This will default to 525 if not defined.
