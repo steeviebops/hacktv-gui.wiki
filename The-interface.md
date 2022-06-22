@@ -3,7 +3,7 @@ When you launch hacktv-gui, you'll be presented with the interface below. The ma
 [[images/ui_20211019.png]]
 
 ## Source tab and playlist options
-On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. Any format supported by ffmpeg should work. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each file or stream in the file.
+On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each file or stream in the file.
 
 Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the Philips PM5544 and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
 
