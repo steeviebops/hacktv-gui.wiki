@@ -142,7 +142,7 @@ Each video mode can define up to five UHF and VHF band plans to use in the GUI. 
 There are two settings supported in these sections.
 
 **region** (text string)\
-Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. This will show in the dropdown menu in the GUI (on the Output tab) so it's highly recommended to populate this.
+Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. Omission of this setting will result in the section name being displayed, so it’s highly recommended to populate this.
 
 **chid** (text string)\
 Specifies the name of a section that contains MAC channel IDs for this mode. This is only supported on MAC modes and will be ignored otherwise. This setting is optional.
