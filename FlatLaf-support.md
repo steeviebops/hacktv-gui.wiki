@@ -2,6 +2,7 @@
 
 hacktv-gui now fully supports the [FlatLaf](https://www.formdev.com/flatlaf/) look and feel. This is an optional extra that gives the application a more modern appearance as well as supporting dark mode. To use it, you'll need to jump through a few hoops as follows...
 
+### How to enable
 Download FlatLaf from https://search.maven.org/artifact/com.formdev/flatlaf/2.2/jar. Once you have the JAR file, place it somewhere convenient.
 You'll now need to launch the application in a different way. Instead of using java -jar <path to jar>, you'll need to use the -classpath (or -cp) option instead. The example below assumes that both files are in the same directory. If they are not, you'll need to specify their full paths.
 
