@@ -20,3 +20,5 @@ If everything was done correctly, you should now see the FlatLaf options in the 
 If you select a FlatLaf theme and then later revert back to a version of hacktv-gui without FlatLaf support, you may find that the application will no longer launch (crashing with an OutOfBoundsException). This is a bug in earlier releases, to get around it you can use the --reset option at the command line to reset the preferences store back to defaults. Versions which support FlatLaf are aware of this and will revert to the default look and feel if the FlatLaf JAR is not present. If you have direct access to the preferences store, removing the LookAndFeel setting or setting it to 0 will work around the issue.
 
 Version 2.2 of FlatLaf works the best. I have tested later versions but they return an illegal reflective access operation error in the console on startup so I don't recommend using them.
+
+macOS is not supported because this always uses the default look and feel.
