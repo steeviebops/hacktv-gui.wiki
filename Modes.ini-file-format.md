@@ -137,13 +137,15 @@ Specifies if video scrambling is supported
 
 ## Band plan sections
 
-Each video mode can define a UHF and VHF band plan to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. There are two settings supported in this section.
+Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**. Releases before 2022-10-19 will only read the **uhf** and **vhf** settings; the others will be ignored.
+
+There are two settings supported in these sections.
 
 **region** (text string)\
-Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. This is optional.
+Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. This will show in the dropdown menu in the GUI (on the Output tab) so it's highly recommended to populate this.
 
 **chid** (text string)\
-Specifies the name of a section that contains MAC channel IDs for this mode. This is only supported on MAC modes and will be ignored otherwise. This setting is also optional.
+Specifies the name of a section that contains MAC channel IDs for this mode. This is only supported on MAC modes and will be ignored otherwise. This setting is optional.
 
 Anything else in this section (except comments) will be interpreted as follows.
 
