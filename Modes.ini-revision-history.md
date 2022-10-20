@@ -20,7 +20,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 3.2 - Added PAL-D/K mode
 
 4.0 - Multiple changes:
-- Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan. - Added China (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa (I) band plans
+- Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan.
+- Added China (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa (I) band plans
 
 ## Captain Jack Modes.ini (version 2.0 and later)
 2.0 - Split fsphil and Captain Jack options into separate files. This file is NOT compatible with the 2021-08-02 release.
