@@ -1,0 +1,66 @@
+This page contains the revision history of Modes.ini. This was originally contained in the header of Modes.ini but was moved here to de-bloat the file.
+
+## Common Modes.ini (version 1.x)
+
+1.0 - Initial release (2021-08-02)
+
+1.1 - Added logo options. Moved D(2)-MAC FM options to the top of the list
+
+## fsphil Modes.ini (version 2.0 and later)
+2.0 - Split fsphil and Captain Jack options into separate files
+
+2.2 - Added missing region identifier for vhf_ntsc and uhf_ntsc
+
+2.4 - Added an 'alt' option for modes such as B/G and D/K so both values are accepted
+
+3.0 - Removed disabled options to improve startup performance
+
+3.1 - Added 405-i mode and changed sample rate for all 405 modes from 6.48 to 8.1 MHz
+
+3.2 - Added PAL-D/K mode
+
+4.0 - Multiple changes:
+- Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan. - Added China (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa (I) band plans
+
+## Captain Jack Modes.ini (version 2.0 and later)
+2.0 - Split fsphil and Captain Jack options into separate files. This file is NOT compatible with the 2021-08-02 release.
+
+2.1 - Added test card options
+
+2.2 - Added missing region identifier for vhf_ntsc and uhf_ntsc
+
+2.3 - Updated audio subcarrier descriptions for PAL-FM and SECAM-FM modes
+
+2.4 - Added an 'alt' option for modes such as B/G and D/K so both values are accepted
+
+2.5 - Added Canal+ Horizons mode in Syster (chorfa). Also added TV2 Norway (tv2) mode in EuroCrypt.
+
+2.6 - Added Sky One and Sky logos on the day of Sky One's demise (26/04/1982 - 01/09/2021)
+
+2.7 - Added additional EuroCrypt autoupdate options: cplusfr43, cplusfr169 and cinecfr
+
+3.0 - Removed disabled options to improve startup performance
+
+3.1 - Added sky09nano option
+
+3.2 - Removed tac1 and tac2 options from VC1, replaced with single tac option
+
+3.3 - Removed rdv and tv3update EuroCrypt options as they don't appear to work in the current hacktv build
+
+3.4 - Removed sky03 and sky05 options from VC1replaced with sky. Added jstv
+
+3.5 - Restored tac1 and tac2 options, removed single tac
+
+3.6 - EuroCrypt changes
+
+3.7 - Added VC sky04 mode
+
+3.8 - Added 405-i mode and changed sample rate for all 405 modes from 6.48 to 8.1 MHz
+
+3.9 - Renamed VC sky option to sky05
+
+3.10 - Added PAL D/K mode
+
+4.0 - Multiple changes:
+- Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan.
+- Added China VHF (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa VHF (I) band plans.
