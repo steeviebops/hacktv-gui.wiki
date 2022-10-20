@@ -179,16 +179,19 @@ Specifies the pixel rate of the video. If not specified, the pixel rate is set t
 The following options are used specifically by hacktv-gui.
 
 **fork** (text string)\
-Specifies the hacktv fork (if any) that the file targets. Omission of this value will be treated as fsphil’s original build. This is used internally by hacktv-gui to present the correct options for that fork. At this time, captainjack is the only supported value.
+Specifies the hacktv fork (if any) that the file targets. Omission of this setting will be treated as fsphil’s original build. This is used internally by hacktv-gui to present the correct options for that fork. At this time, captainjack is the only supported value.
 
 **m3usource** (text string)\
-Specifies the path to an M3U playlist file. If this is defined, the **source** value in the hacktv section is ignored and this is processed instead.
+Specifies the path to an M3U playlist file. If this is defined, the **source** setting in the hacktv section is ignored and this is processed instead.
 
 **m3uindex** (integer value)\
 If an M3U playlist file is in use, this specifies the location of the selected item in the dropdown combo box. 0 is the first item in the combo box, 1 is the second… and so on.
 
 **channel** (text string)\
-This specifies the channel number specified in the hacktv-gui interface. If this is specified, it will override the frequency used in the hacktv section. For example, specifying this value as E36 on video modes B/G or I will set the frequency to 591.25 MHz. Invalid values will return an error; this must be written exactly as presented in the GUI but is not case sensitive.
+This specifies the channel number selected in the hacktv-gui interface. If this is specified, it will override the frequency used in the hacktv section. For example, specifying this value as E36 on video modes B/G or I will set the frequency to 591.25 MHz. Invalid values will return an error; this must be written exactly as presented in the GUI but is not case sensitive.
+
+**bandplan** (text string)\
+This specifies the band plan (region) that was selected in the region dropdown on the Output tab. The value of the setting is the section name in Modes.ini that corresponds with the selected item.
 
 **13digitprefix** (text string)\
 hacktv only requires digits 5-12 but hacktv-gui shows the full card number for cosmetic purposes. If a 13-digit card number is specified, this specifies the first four digits of the card. It calculates the last digit (the check digit) based on digits 5-12 using the Luhn algorithm.
