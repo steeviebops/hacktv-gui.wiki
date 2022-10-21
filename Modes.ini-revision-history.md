@@ -48,7 +48,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 3.3 - Removed rdv and tv3update EuroCrypt options as they don't appear to work in the current hacktv build
 
-3.4 - Removed sky03 and sky05 options from VC1replaced with sky. Added jstv
+3.4 - Removed sky03 and sky05 options from VC1; replaced with sky. Added jstv
 
 3.5 - Restored tac1 and tac2 options, removed single tac
 
