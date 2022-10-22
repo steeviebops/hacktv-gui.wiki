@@ -23,6 +23,11 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan.
 - Added China (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa (I) band plans
 
+4.1 - Added China UHF band plan (with thanks to [shenglin00](https://github.com/shenglin00))
+
+
+***
+
 ## Captain Jack Modes.ini (version 2.0 and later)
 2.0 - Split fsphil and Captain Jack options into separate files. This file is NOT compatible with the 2021-08-02 release.
 
@@ -65,3 +70,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.0 - Multiple changes:
 - Added the ability to store multiple band plans under one mode. Backwards compatible, older hacktv-gui versions will just see the first band plan.
 - Added China VHF (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa VHF (I) band plans.
+
+4.1 - Added China UHF band plan (with thanks to [shenglin00](https://github.com/shenglin00))
