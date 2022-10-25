@@ -1,4 +1,3 @@
-# Getting started
 To use this GUI, you'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. In addition, you will need version 11 or later of the Java runtime environment.
 
 For Linux-based systems, you can use your package manager to install it if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
