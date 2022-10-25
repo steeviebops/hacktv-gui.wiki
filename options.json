@@ -12,9 +12,9 @@
       "Getting-started.md",
       "The-interface.md",
       "FlatLaf-support.md",
-      "Modes.ini-revision-history.md",
-      "Modes.ini-file-format.md",
-      "HTV-save-file-format.md"
+      "Developer documentation: Modes.ini-revision-history.md",
+      "Developer documentation: Modes.ini-file-format.md",
+      "Developer documetation: HTV-save-file-format.md"
     ]
   },
   "separator": ":-",
