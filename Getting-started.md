@@ -74,4 +74,4 @@ Fedora:
 `cd hacktv`<br>
 `./build_win64.sh`<br>
 
-This will produce a hacktv.exe file in the hacktv directory that was created by the git command. The Windows build also includes support FL2000 devices.
+This will produce a hacktv.exe file in the hacktv directory that was created by the git command. The Windows build also includes support for FL2000 devices.
