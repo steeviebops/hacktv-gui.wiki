@@ -1,0 +1,78 @@
+# Getting started
+To use this GUI, you'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. In addition, you will need version 11 or later of the Java runtime environment.
+
+For Linux-based systems, you can use your package manager to install it if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
+
+`sudo apt update`<br>
+`sudo apt install openjdk-11-jre`
+
+For Windows, the easiest way to get it is to download it from https://adoptium.net/.
+
+To use hacktv, you will need the at least one of the following devices:
+
+- [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel due to its wide range.
+- USB VGA adapters based on the Fresco Logic FL2000 chipset. Baseband only.
+- Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
+
+## Compiling hacktv for Linux
+hacktv is not provided as a release binary on Linux so needs to be compiled from source. Below are some examples of how to compile it, and the pre-requisites required.
+
+Debian and derivatives:<br>
+
+`sudo apt update`<br>
+`sudo apt install libc-dev g++ build-essential git hackrf libhackrf-dev libavutil-dev libavdevice-dev libswresample-dev libswscale-dev libavformat-dev libavcodec-dev libfreetype6-dev`<br>
+`git clone https://github.com/captainjack64/hacktv.git`<br>
+`cd hacktv`<br>
+`make`<br>
+`sudo make install`<br>
+
+This will install hacktv to /usr/local/bin.
+
+
+
+### SoapySDR
+If you need SoapySDR or fl2k support, you will need to compile these before building hacktv.
+
+`git clone https://github.com/pothosware/SoapySDR.git`<br>
+`mkdir SoapySDR/build`<br>
+`cd SoapySDR/build`<br>
+`cmake .. -DCMAKE_BUILD_TYPE=Release -DPYTHON_INSTALL_DIR=/usr/lib/python3.8/dist-packages`<br>
+`make -j4`<br>
+`sudo make install`<br>
+`sudo ldconfig`<br>
+`SoapySDRUtil --info`<br>
+
+### osmo-fl2k (for FL2000-based VGA adapters)
+
+`sudo apt-get install libusb-1.0-0-dev`<br>
+`git clone git://git.osmocom.org/osmo-fl2k.git`<br>
+`mkdir osmo-fl2k/build`<br>
+`cd osmo-fl2k/build`<br>
+`cmake ../ -DINSTALL_UDEV_RULES=ON`<br>
+`make -j 3`<br>
+`sudo make install`<br>
+`sudo ldconfig`<br>
+
+## Compiling hacktv for Windows
+Compiling hacktv for Windows isn't essential because Captain Jack's fork is maintained as a downloadable Windows binary at http://filmnet.plus/hacktv/hacktv.zip. You can also download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu, Fedora or Windows Subsystem for Linux (WSL).
+
+Debian and derivatives (including WSL):
+
+`sudo apt update`<br>
+`sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools git make libtool cmake yasm nasm patch dpkg-dev`<br>
+`git clone https://github.com/captainjack64/hacktv.git`<br>
+`cd hacktv`<br>
+`./build_win64.sh`<br>
+
+Fedora:
+
+`sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm`<br>
+`sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm`<br>
+`sudo dnf install ffmpeg`<br>
+`sudo dnf install git make libtool mingw64-gcc mingw64-gcc-c++ mingw64-winpthreads-static mingw64-pkg-config cmake yasm nasm patch`<br>
+`sudo dnf install hackrf-devel osmo-fl2k-devel SoapySDR-devel ffmpeg-devel`<br>
+`git clone https://github.com/captainjack64/hacktv.git`<br>
+`cd hacktv`<br>
+`./build_win64.sh`<br>
+
+This will produce a hacktv.exe file in the hacktv directory that was created by the git command. The Windows build also includes support FL2000 devices.
