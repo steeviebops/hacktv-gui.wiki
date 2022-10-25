@@ -9,7 +9,7 @@ For Windows, the easiest way to get it is to download it from https://adoptium.n
 
 To use hacktv, you will need the at least one of the following devices:
 
-- [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel due to its wide range.
+- [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel thanks to its wide range.
 - USB VGA adapters based on the Fresco Logic FL2000 chipset. Baseband only.
 - Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
 
