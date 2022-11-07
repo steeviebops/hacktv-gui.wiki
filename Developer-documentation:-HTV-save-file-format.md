@@ -1,6 +1,6 @@
 This document outlines the structure of the HTV file format used by the Java version of hacktv-gui, and how it can be read.
 
-The basic structure of the file follows the same conventions as an INI file. Settings which are specific to hacktv are saved in the [hacktv] section of the file. Earlier builds required this section to be at the top of the file but this is no longer a requirement as of 2021-08-24. Additionally, an optional [hacktv-gui3] section can be included at the end of the file, which specifies options specific to hacktv-gui. Finally, a playlist of file paths can be defined in an optional [playlist] section. The file can use either Windows style line breaks (CR + LF) or Unix-style line breaks (LF only).
+The basic structure of the file follows the same conventions as an INI file. Settings which are specific to hacktv are saved in the [hacktv] section of the file. Earlier builds required this section to be at the top of the file but this is no longer a requirement as of 2021-08-24. Additionally, an optional [hacktv-gui3] section can be included, which specifies options specific to hacktv-gui. Finally, a playlist of file paths can be defined in an optional [playlist] section. The file can use either Windows style line breaks (CR + LF) or Unix-style line breaks (LF only).
 
 This document is correct as of 14/10/2021. hacktv is in constant development so options may be added or removed at any time.
 
