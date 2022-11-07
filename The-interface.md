@@ -144,18 +144,16 @@ The GUI settings tab contains settings which are specific to the GUI. These sett
 
 **Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports all options, whereas the original fsphil build can be more reliable.
  
-**Generate syntax only**\
-When this option is enabled, the **Run hacktv** button will change to a **Generate syntax** button. This option is handy if you don't want to run hacktv now, but want to generate the command line syntax to run it from the command line at another time. The output will be displayed in the status bar at the bottom of the window.
-
-On Windows, this option will be force-enabled and greyed out if the windows-kill application cannot be found. Windows doesn't have an easy way of sending signals to command line applications* and therefore it is not possible to gracefully close hacktv without the use of an external application or library. If this is the case, click on the "Why can't I disable this option?" link and you will be prompted to download windows-kill. Alternatively, you can download it yourself from https://github.com/ElyDotDev/windows-kill/releases/ and save it in the same directory as the JAR file to resolve the issue. You will need to close and reopen the application if done manually.
-
-\*_It is possible to use the native GenerateConsoleCtrlEvent API to achieve this but this cannot be used by Java applications without using JNA, which I decided not to implement for security reasons and to eliminate the need for external libraries on non-Windows systems. windows-kill is a cleaner solution._
-
 **Always use local copy of Modes.ini**\
 Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
 
 **Use yt-dlp instead of youtube-dl**\
 Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required. At the time of writing, youtube-dl is experiencing problems with throttling and has not been updated for a while. yt-dlp has implemented a workaround for this issue, so it may be necessary to use it instead.
+
+**Use windows-kill instead of PowerShell to close hacktv** (Windows only)\
+Uses ([windows-kill](https://github.com/ElyDotDev/windows-kill/releases/)) instead of PowerShell to close hacktv on Windows.
+
+Unlike POSIX-based systems (e.g. Unix/Linux/BSD), Windows doesn't have the kill command to send signals to console applications. Its equivalent, taskkill.exe, does not gracefully close hacktv. This is evident when using the HackRF One because the device is not switched off, requiring that the USB cable be reseated. However, graceful closure can be done using the native GenerateConsoleCtrlEvent API. I decided not to use JNA for this for security reasons and to eliminate the need for external libraries on non-Windows systems. Instead, in releases 2022-10-27 and earlier, I used windows-kill as a drop-in replacement for the kill command. However, I was never happy that such core functionality required an external application. As of the 2022-11-07 release, I generate the API code on the fly in C# and feed it to PowerShell. This works fine, but PowerShell is quite bloated on older hardware and there is a noticeable performance drop on some systems. As a result, you can enable this option to continue using windows-kill if you wish. The ability to automatically download it is no longer available, but once windows-kill.exe is in the same directory as the JAR file, it will work as it did in previous releases.
 
 **Ceefax (NMS) region**\
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
