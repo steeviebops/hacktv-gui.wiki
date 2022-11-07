@@ -159,7 +159,7 @@ Unlike POSIX-based systems (e.g. Unix/Linux/BSD), Windows doesn't have the kill 
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
 
 **Theme**\
-Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](../FlatLaf-support) is available, you can choose it here.
+Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](./FlatLaf-support) is available, you can choose it here.
 
 **Reset all settings**\
 Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
