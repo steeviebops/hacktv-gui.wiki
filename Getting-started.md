@@ -5,7 +5,7 @@ For Linux-based systems, you can use your package manager to install it if you d
 `sudo apt update`<br>
 `sudo apt install openjdk-11-jre`
 
-For Windows, the easiest way to get it is to download it from https://adoptium.net/.
+For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/.
 
 To use hacktv, you will need the at least one of the following devices:
 
