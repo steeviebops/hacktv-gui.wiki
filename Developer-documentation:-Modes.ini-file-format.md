@@ -73,7 +73,7 @@ canal+=Canal+
 
 ## [testcards] section
 
-This section contains a list of test cards used by Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build, which only supports colour bars at present. As with some other sections mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. The test: prefix is appended automatically and should not be entered in the setting name. An example is shown below.
+This section contains a list of 625-line test cards used by Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build, which only supports colour bars at present. As with some other sections mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. The test: prefix is appended automatically and should not be entered in the setting name. An example is shown below.
 
 <pre>
 [testcards]
@@ -83,6 +83,8 @@ pm5644=Philips PM5644
 ueitm=UEIT (Soviet)
 fubk=FuBK
 </pre>
+
+As of 2022-11-21, hacktv-gui now supports the ability to use test cards for any line count. This is possible by appending the line count to the section name, for example, [testcards525] will define a list of 525-line cards. This is, of course, dependent on your copy of hacktv supporting them but it's here if you need it!
 
 ## Video mode sections
 
