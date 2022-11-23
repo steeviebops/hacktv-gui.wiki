@@ -97,7 +97,7 @@ Optional value. This specifies an alternative identifier for this mode. For exam
 This is a friendly name used in the GUI drop-down menu. Omission of this setting will result in the mode’s parameter being displayed, so it’s highly recommended to specify this from a user experience standpoint.
 
 **lines** (integer)\
-Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes but may be used for other purposes in future. This will default to 525 if not defined.
+Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes, as well as defining what rasterised test cards are available to the mode. This will default to 525 if not defined.
 
 **modulation** (text string)\
 Supported values are ***vsb***, ***fm*** or ***baseband***. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying ***fm*** will enable the FM deviation and pre-emphasis filter options, while specifying ***baseband*** will disable all RF options. This will default to ***vsb*** (AM) if not defined.
