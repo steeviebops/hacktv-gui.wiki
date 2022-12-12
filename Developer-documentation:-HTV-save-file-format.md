@@ -155,6 +155,9 @@ Specifies the channel ID used by a MAC service. Hexadecimal values are allowed.
 **nocolour** or **nocolor** (Boolean value)\
 Disables the colour subcarrier on supported modes. Accepts either UK or US English spelling but UK English takes precedence. 0 = colour enabled, 1 = colour disabled.
 
+**invert-video** (Boolean value)\
+Inverts the sync and white levels, so negatively modulated modes become positively modulated and vice versa.
+
 **volume** (double value)\
 Adjusts the volume of the output.
 
