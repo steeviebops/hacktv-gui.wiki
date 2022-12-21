@@ -2,4 +2,4 @@ I first discovered hacktv in October 2019. After getting hooked on it, I decided
 
 Over time I've added some extra features to the GUI based on feedback, such as the configuration files and playlist functionality. It's largely feature-complete now but is still being maintained based on updates to hacktv. I aim to have new features added to the GUI within a few days of the hacktv update.
 
-Most hacktv options are supported, with the notable exception of --passthru and --offset, which allow transmission of two independent channels simultaneously. At present I have no plans to add this.
+Most hacktv options are supported, with the notable exception of --passthru and --offset, which allow transmission of two independent channels simultaneously. Adding multi-process options to a GUI is impractical so I have no plans to add these at present.
