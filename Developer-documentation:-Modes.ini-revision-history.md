@@ -25,6 +25,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.1 - Added China UHF band plan (with thanks to [shenglin00](https://github.com/shenglin00))
 
+4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
 
 ***
 
@@ -72,3 +73,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added China VHF (D/K), Australia (B/G), New Zealand (B/G), Japan (NTSC) and South Africa VHF (I) band plans.
 
 4.1 - Added China UHF band plan (with thanks to [shenglin00](https://github.com/shenglin00))
+
+4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
