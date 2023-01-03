@@ -152,6 +152,18 @@ Specifies if the VITS test signal is enabled or not. 0 = disabled, 1 = enabled.
 **chid** (text string)\
 Specifies the channel ID used by a MAC service. Hexadecimal values are allowed.
 
+**mac-audio-mode** (text string)\
+Specifies stereo or mono audio for MAC modes. A value of **mono** will force mono audio. If this is not defined, or set to any other value, stereo audio is produced.
+
+**mac-audio-quality** (text string)\
+Specifies 32 kHz (high quality) or 16 kHz (medium quality) audio for MAC modes. A value of **medium** will set the sample rate to 16 kHz. If this is not defined, or set to any other value, the sample rate defaults to 32 kHz.
+
+**mac-audio-compression** (text string)\
+Specifies audio compression for MAC modes. A value of **linear** will output linear audio (rather than companded). If this is not defined, or set to any other value, companding is used.
+
+**mac-audio-protection** (text string)\
+Specifies the audio protection level for MAC modes. A value of **l2** (the letter 'L' as opposed to 'I') will use level 2 protection. If this is not defined, or set to any other value, level 1 protection is used.
+
 **nocolour** or **nocolor** (Boolean value)\
 Disables the colour subcarrier on supported modes. Accepts either UK or US English spelling but UK English takes precedence. 0 = colour enabled, 1 = colour disabled.
 
