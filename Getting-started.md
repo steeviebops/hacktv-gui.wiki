@@ -7,6 +7,8 @@ For Linux-based systems, you can use your package manager to install it if you d
 
 For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/.
 
+To use yt-dlp features such as streaming videos directly from YouTube, a copy of <a href="https://github.com/yt-dlp/yt-dlp/releases/">yt-dlp</a> is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
+
 To use hacktv, you will need the at least one of the following devices:
 
 - [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel thanks to its wide range.
