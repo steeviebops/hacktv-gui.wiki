@@ -7,7 +7,7 @@ On the Source tab, you can specify files to add to a playlist. Use a video file 
 
 Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the 4:3 and 16:9 Philips patterns (commonly known as PM5544 and PM5644) and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
 
-hacktv-gui also has basic support for youtube-dl (or yt-dlp). If a YouTube URL is entered, you will be prompted to use youtube-dl to stream the video. If you want to use another streaming website that is supported by youtube-dl, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use youtube-dl to stream the video as normal.
+hacktv-gui also has basic support for yt-dlp (youtube-dl is no longer supported as of the 2023-01-05 release). If a YouTube URL is entered, you will be prompted to use yt-dlp to stream the video. If you want to use another streaming website that is supported by yt-dlp, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use yt-dlp to stream the video as normal.
 
 You can populate the playlist by using the Add button to select one or more files. You can also use a standard M3U file (a simple list of file paths). Use the up or down buttons to sort the playlist to your preference.
 
@@ -148,9 +148,6 @@ The GUI settings tab contains settings which are specific to the GUI. These sett
  
 **Always use local copy of Modes.ini**\
 Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
-
-**Use yt-dlp instead of youtube-dl**\
-Specifies that hacktv-gui should use yt-dlp instead of youtube-dl when required. At the time of writing, youtube-dl is experiencing problems with throttling and has not been updated for a while. yt-dlp has implemented a workaround for this issue, so it may be necessary to use it instead.
 
 **Use windows-kill instead of PowerShell to close hacktv** (Windows only)\
 Uses [windows-kill](https://github.com/ElyDotDev/windows-kill/releases/) instead of PowerShell to close hacktv on Windows. But why? The short explanation is that PowerShell is quite slow. The long technical explanation is below...
