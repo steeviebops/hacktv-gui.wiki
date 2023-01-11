@@ -17,7 +17,7 @@ The **Play first** button will use the selected file as the start point in the p
 
 **Repeat indefinitely** will repeat the selected file or playlist in an endless loop until hacktv is stopped.
 
-**Interlaced video** updates the image on each field instead of each frame.
+**Interlaced video** updates the image on each field instead of each frame. Use this for progressive (50p/60p) material.
 
 **Overlay timestamp** will overlay a timecode in the bottom left of the screen.
 
