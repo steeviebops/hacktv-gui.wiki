@@ -33,6 +33,7 @@ The **Play first** button will use the selected file as the start point in the p
 * **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
 * **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
+![image](https://user-images.githubusercontent.com/63594876/212186021-a33e6654-9765-44c4-9ab2-87c2494b61f1.png)
 ## Output tab (Video format options)
 Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
 
@@ -68,6 +69,7 @@ The **TX gain** option allows you to specify the gain of the transmitter in deci
 The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
 **WARNING: Be extremely careful when enabling this option as it is very easy to permanently damage the amplifier. Do not enable this option if you're connecting a TV or receiver directly to the HackRF One. Additionally, make sure that the transmit aerial does not accidentally touch anything while the amplifier is active as this could cause a short or overload. If picture quality degrades when enabling this option, it's a sure sign that the amplifier has failed.**
 
+![image](https://user-images.githubusercontent.com/63594876/212186088-f7743af5-7a43-488f-aab6-70bf2acdc48d.png)
 ## Playback tab
 The Playback tab includes the following options:
 
@@ -98,6 +100,7 @@ Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if
 **Verbose output**\
 Enable verbose output in the hacktv console.
 
+![image](https://user-images.githubusercontent.com/63594876/212186146-f307a69b-2930-431a-80a0-7eaeb8cc472f.png)
 ## Teletext tab
 Teletext is an information service that was used by many European broadcasters from the 1970s. It was discontinued in the United Kingdom following the end of analogue broadcasting in the early 2010s but is still used in some countries. BBC Ceefax is the most well-known service, but other notable services existed.
 
@@ -113,6 +116,7 @@ If you don't have any teletext files, leave the field blank. In this case, hackt
 
 One of the major uses of teletext was to provide subtitles. Enable the **Subtitles (page 888)** option to use this on a supported source. Like with the Subtitles option on the Source tab, this can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running. Select page 888 to view the subtitles.
 
+![image](https://user-images.githubusercontent.com/63594876/212186188-30761cac-9a84-42cd-82ed-62602a07d390.png)
 ## Scrambling tab
 hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it.
 
@@ -139,6 +143,7 @@ A large number of cards are supported from a number of Scandinavian broadcasters
 Audio scrambling is also supported and can be enabled by selecting the **Scramble audio** option.\
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
+![image](https://user-images.githubusercontent.com/63594876/212186240-a5788b12-e0fb-4ef6-9b9d-a7a8f76cdcd8.png)
 ## GUI settings tab
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
