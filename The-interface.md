@@ -1,8 +1,8 @@
 When you launch hacktv-gui, you'll be presented with the interface below. The main window is divided into tabs; see below the image for an explanation of the available options. The available options will depend on the build and fork of hacktv that is in use.
 
-[[images/ui_20211019.png]]
-
 ## Source tab and playlist options
+![image](https://user-images.githubusercontent.com/63594876/212187417-366e2d43-2fc5-4fc2-af71-70cd4fd9a2aa.png)\
+\
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Simple M3U files are supported and will populate the playlist with their contents. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each file or stream in the file.
 
 Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the 4:3 and 16:9 Philips patterns (commonly known as PM5544 and PM5644) and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
@@ -33,8 +33,9 @@ The **Play first** button will use the selected file as the start point in the p
 * **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
 * **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
+## Output tab
 ![image](https://user-images.githubusercontent.com/63594876/212186021-a33e6654-9765-44c4-9ab2-87c2494b61f1.png)
-## Output tab (Video format options)
+### Video mode options
 Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
 
 Deselecting the **Audio enabled** option will disable the audio subcarrier. Some modes may also support stereo audio in either the NICAM or A2/Zweikanalton format and these can be enabled if supported. Enabling stereo audio will increase CPU load.
@@ -52,7 +53,7 @@ Setting the **pixel rate** will render the image in the specified rate and then 
 **VSB-AM filter** can improve image quality on AM video modes at the expense of additional CPU load.\
 When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
-## Output tab (Frequency and TX options)
+### Frequency and TX options
 hacktv supports the following output devices:
 
 * HackRF One.
@@ -69,8 +70,9 @@ The **TX gain** option allows you to specify the gain of the transmitter in deci
 The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
 **WARNING: Be extremely careful when enabling this option as it is very easy to permanently damage the amplifier. Do not enable this option if you're connecting a TV or receiver directly to the HackRF One. Additionally, make sure that the transmit aerial does not accidentally touch anything while the amplifier is active as this could cause a short or overload. If picture quality degrades when enabling this option, it's a sure sign that the amplifier has failed.**
 
-![image](https://user-images.githubusercontent.com/63594876/212186088-f7743af5-7a43-488f-aab6-70bf2acdc48d.png)
 ## Playback tab
+![image](https://user-images.githubusercontent.com/63594876/212186088-f7743af5-7a43-488f-aab6-70bf2acdc48d.png)\
+\
 The Playback tab includes the following options:
 
 **Widescreen signalling (WSS) on line 23**\
@@ -100,8 +102,9 @@ Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if
 **Verbose output**\
 Enable verbose output in the hacktv console.
 
-![image](https://user-images.githubusercontent.com/63594876/212186146-f307a69b-2930-431a-80a0-7eaeb8cc472f.png)
 ## Teletext tab
+![image](https://user-images.githubusercontent.com/63594876/212186146-f307a69b-2930-431a-80a0-7eaeb8cc472f.png)\
+\
 Teletext is an information service that was used by many European broadcasters from the 1970s. It was discontinued in the United Kingdom following the end of analogue broadcasting in the early 2010s but is still used in some countries. BBC Ceefax is the most well-known service, but other notable services existed.
 
 hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files. hacktv also supports teletext archive files with a .T42 extension.
@@ -116,8 +119,9 @@ If you don't have any teletext files, leave the field blank. In this case, hackt
 
 One of the major uses of teletext was to provide subtitles. Enable the **Subtitles (page 888)** option to use this on a supported source. Like with the Subtitles option on the Source tab, this can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running. Select page 888 to view the subtitles.
 
-![image](https://user-images.githubusercontent.com/63594876/212186188-30761cac-9a84-42cd-82ed-62602a07d390.png)
 ## Scrambling tab
+![image](https://user-images.githubusercontent.com/63594876/212186188-30761cac-9a84-42cd-82ed-62602a07d390.png)\
+\
 hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it.
 
 * **VideoCrypt**\
@@ -143,8 +147,9 @@ A large number of cards are supported from a number of Scandinavian broadcasters
 Audio scrambling is also supported and can be enabled by selecting the **Scramble audio** option.\
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
-![image](https://user-images.githubusercontent.com/63594876/212186240-a5788b12-e0fb-4ef6-9b9d-a7a8f76cdcd8.png)
 ## GUI settings tab
+![image](https://user-images.githubusercontent.com/63594876/212186240-a5788b12-e0fb-4ef6-9b9d-a7a8f76cdcd8.png)\
+\
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
 **Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. Captain Jack maintains a Windows build on his repository and you can use the **Download** button to download this copy if you wish.
