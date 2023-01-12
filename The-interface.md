@@ -48,7 +48,10 @@ Deselecting the **Audio enabled** option will disable the audio subcarrier. Some
 
 Setting the **pixel rate** will render the image in the specified rate and then resample it to the sample rate above. This is used to compensate for the bandwidth limitations of USB 2.0 SDR units such as the HackRF One. An example of where this would be used is with the VideoCrypt system, which works best with sample rates at a multiple of 14 MHz. A 14 MHz sample rate is too low for a good quality image on PAL-FM as is used on PAL satellite receivers. However a 28 MHz sample rate exceeds the bandwidth capabilities of USB 2.0. Therefore, setting the pixel rate to 28 MHz and the sample rate to 20.25 MHz gives good picture quality without exceeding the available bandwidth of USB 2.0.
 
-**FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported.
+**FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM on a standard IF. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported. If using harmonics to pick up the signal via an LNB, each harmonic will increase the received deviation so this needs to be reduced to achieve the best result. Use 8 MHz for Ku band LNBs (second harmonic) or 4 MHz for Ka band LNBs (fourth harmonic). These will deliver a full 16 MHz deviation to the receiver at excellent quality.
+
+**Override MAC channel ID**\
+This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
 
 **VSB-AM filter** can improve image quality on AM video modes at the expense of additional CPU load.\
 When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
@@ -89,9 +92,6 @@ Overrides the gamma of the output image. Lower values result in a darker image. 
 
 **Output level**\
 Overrides the output level of the image. Lower values result in a darker image. Decimal values are supported.
-
-**Override MAC channel ID**\
-This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
 
 **Adjust volume**\
 Does as it says, enter a decimal value here to increase or decrease the output volume.
@@ -163,6 +163,9 @@ Modes.ini is an internal data file that contains the supported video modes, scra
 Uses [windows-kill](https://github.com/ElyDotDev/windows-kill/releases/) instead of PowerShell to close hacktv on Windows. But why? The short explanation is that PowerShell is quite slow. The long technical explanation is below...
 
 Unlike POSIX-based systems (e.g. Unix/Linux/BSD), Windows doesn't have the kill command to send signals to console applications. Its equivalent, taskkill.exe, does not gracefully close hacktv. Additionally, [Java's destroy() method doesn't support normal termination on Windows](https://stackoverflow.com/questions/47266886/any-vm-supporting-process-supportsnormaltermination-true). This is evident when using the HackRF One because the device is not released, requiring that the USB cable be reseated or the reset button pressed. However, graceful closure can be done using the native GenerateConsoleCtrlEvent API. I decided not to use [JNA](https://github.com/java-native-access/jna) for this, both for security reasons and to eliminate the need for external libraries on non-Windows systems. Instead, in releases 2022-10-27 and earlier, I used windows-kill as a drop-in replacement for the kill command. However, I was never happy that such core functionality required an external application. As of the 2022-11-07 release, the API code is generated on the fly in C# and fed to PowerShell. This works fine, but PowerShell is quite bloated on older hardware and there is a noticeable performance drop on some systems. As a result, you can enable this option to continue using windows-kill if you wish. The ability to automatically download it is no longer available, but once windows-kill.exe is in the same directory as the JAR file, it will work as it did in previous releases.
+
+**Do not check for updates on startup**\
+Disables the automatic checking for updates when the application starts up. You can still check for updates manually via the Help menu.
 
 **Ceefax (NMS) region**\
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
