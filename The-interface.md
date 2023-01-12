@@ -34,7 +34,7 @@ The **Play first** button will use the selected file as the start point in the p
 * **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
 ## Output tab
-![image](https://user-images.githubusercontent.com/63594876/212196729-60f28097-d666-43b0-a8e1-60b4f58d1529.png)\
+![image](https://user-images.githubusercontent.com/63594876/212197627-fd5e9e08-3979-482d-9846-220d3ec5f695.png)
 ### Video mode options
 Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
 
