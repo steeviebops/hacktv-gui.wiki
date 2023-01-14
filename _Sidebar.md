@@ -1,5 +1,6 @@
   * [Home](./Home)
   * [About the application](./About-the-application)
+  * [Supported video modes](./Video-Modes)
   * [Getting started](./Getting-started)
   * [The interface](./The-interface)
   * [FlatLaf support](./FlatLaf-support)
