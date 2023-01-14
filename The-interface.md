@@ -66,7 +66,7 @@ hacktv supports the following output devices:
 
 The text field to the right of the Output device option is device specific. For HackRF and FL2000 devices, it allows you to address a specific device if more than one is attached. For SoapySDR, it allows you to specify any options that your device requires.
 
-In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. A region identifier is also displayed to help identify the band plan. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz).
+In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. Some modes support multiple band plans and it can be changed from the drop-down menu on the right hand side of the frame. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz).
 
 The **TX gain** option allows you to specify the gain of the transmitter in decibels (dB). The higher the value, the stronger the signal. Valid values are between 0 and 47 dB. You may need higher gain at low VHF frequencies to counteract electro-magnetic interference (EMI).
 
@@ -101,6 +101,8 @@ Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if
 
 **Verbose output**\
 Enable verbose output in the hacktv console.
+
+The **MAC audio options** frame contains options to allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
 
 ## Teletext tab
 ![image](https://user-images.githubusercontent.com/63594876/212196838-1404fa4e-9a6b-4b08-b74b-dffa14d49068.png)\
@@ -154,7 +156,7 @@ The GUI settings tab contains settings which are specific to the GUI. These sett
 
 **Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. Captain Jack maintains a Windows build on his repository and you can use the **Download** button to download this copy if you wish.
 
-**Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports all options, whereas the original fsphil build can be more reliable.
+**Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports more features but can be slower to receive updates, whereas the original fsphil build is generally more reliable.
  
 **Always use local copy of Modes.ini**\
 Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
