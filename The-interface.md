@@ -1,4 +1,12 @@
-When you launch hacktv-gui, you'll be presented with the interface below. The main window is divided into tabs; see below the image for an explanation of the available options. The available options will depend on the build and fork of hacktv that is in use.
+The main window is divided into tabs; see below the image for an explanation of the available options. The available options will depend on the build and fork of hacktv that is in use. Click a link below to skip to that section.
+
+[Source tab and playlist options](#source-tab-and-playlist-options)\
+[Output tab](#output-tab)\
+[Playback tab](#playback-tab)\
+[Scrambling tab](#scrambling-tab)\
+[GUI Settings tab](#gui-settings-tab)\
+[Console output pane](#console-output)\
+[Menu bar](#menu-bar)
 
 ## Source tab and playlist options
 ![image](https://user-images.githubusercontent.com/63594876/212196683-4fd3b27c-0258-44c2-bad9-33e2a0740897.png)\
@@ -181,7 +189,8 @@ Removes all settings from the Java preferences store and exits the application. 
 ## Console output
 Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
 
-## File menu
+## Menu bar
+### File menu
 The File menu allows you to manage HTV configuration files. These files contain the application's settings at the time the file was created. This allows you to quickly recall your settings from a previous session.
 
 **New**\
@@ -198,7 +207,7 @@ The MRU (Most Recently Used) list displays the last four HTV files that were ope
 **Exit**\
 Exits the application. If hacktv is running, it too will be closed.
 
-## Templates menu
+### Templates menu
 The Templates menu contains three pre-defined templates to help with setting up an analogue satellite receiver.
 
 **Astra analogue STB (9.75 GHz)**\
@@ -209,3 +218,18 @@ Loads recommended settings for an older receiver with a tuner designed for a loc
 
 **BSB D-MAC STB**\
 Loads recommended settings for a British Satellite Broadcasting (BSB) receiver. The tuning frequency will be set to the Galaxy channel.
+
+### Help menu
+The Help menu contains links to this Github page and the ability to manually check for updates.
+
+**Wiki page**\
+Links to this wiki.
+
+**Github repository**
+Links to https://github.com/steeviebops/hacktv-gui/
+
+**Check for updates**\
+Manually checks for updates to the application. This works by downloading https://api.github.com/repos/steeviebops/hacktv-gui/releases/latest and comparing the version number to the current version. No other information is transmitted.
+
+**About**\
+Displays copyright information and also shows the currently active Modes.ini file source and version.
