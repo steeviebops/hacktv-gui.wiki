@@ -1,4 +1,4 @@
-The main window is divided into tabs; see below the image for an explanation of the available options. The available options will depend on the build and fork of hacktv that is in use. Click a link below to skip to that section.
+The main window is divided into tabs. The available options will depend on the build and fork of hacktv that is in use. Click a link below to skip to that section.
 
 [Source tab and playlist options](#source-tab-and-playlist-options)\
 [Output tab](#output-tab)\
@@ -225,7 +225,7 @@ The Help menu contains links to this Github page and the ability to manually che
 **Wiki page**\
 Links to this wiki.
 
-**Github repository**
+**Github repository**\
 Links to https://github.com/steeviebops/hacktv-gui/
 
 **Check for updates**\
