@@ -139,7 +139,7 @@ Specifies if video scrambling is supported
 
 ## Band plan sections
 
-Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**. Releases before 2022-10-19 will only read the **uhf** and **vhf** settings; the others will be ignored.
+Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**. Releases before 2022-10-19 will only read the **uhf** and **vhf** settings; the others will be ignored. Releases before 2023-01-15 only support frequencies up to 2,147,483,647 Hz (2.147 GHz) due to a bug and will not process a band plan with a frequency higher than this.
 
 There are two settings supported in these sections.
 
