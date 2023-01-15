@@ -149,6 +149,9 @@ Specifies if A2/Zweikanalton stereo is enabled or not. 0 = disabled, 1 = enabled
 **vits** (Boolean value)\
 Specifies if the VITS test signal is enabled or not. 0 = disabled, 1 = enabled.
 
+**vitc** (Boolean value)\
+Enables or disables VITC support. 0 = disabled, 1 = enabled.
+
 **chid** (text string)\
 Specifies the channel ID used by a MAC service. Hexadecimal values are allowed.
 
