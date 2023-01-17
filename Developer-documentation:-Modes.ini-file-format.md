@@ -16,7 +16,7 @@ hacktv-gui will check for the file in the order above. If the “Always use loca
 
 - The file itself is in a standard INI format, with ‘[sections]’ that contain ‘**setting**=***value***’ options.
 - Most characters should be allowed in settings, with the exception of the backslash, square brackets, semicolon or the equals symbol. Values can contain anything except a semicolon, which is treated as the start of a comment. Use of special characters in section names, with the exception of the dash or underscore, should be avoided as this is untested.
-- Comments are allowed on their own lines or in-line with values, but not in-line with section names.
+- Comments are allowed on their own lines or in-line with values or section names. They'll be stripped out before processing.
 - The only mandatory sections are [videomodes] and at least one mode section defined by it. All other sections are optional.
 
 This document outlines the sections and their supported options. Section names are displayed in their square brackets. Values in **bold** are settings, while those in ***bold italics*** are possible values for those settings.
