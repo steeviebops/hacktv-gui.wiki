@@ -47,7 +47,7 @@ These sections contain video scrambling keys for the system mentioned in the sec
 
 Some systems don’t send any parameter to hacktv. Examples include the Syster mode in fsphil’s build, and MAC when no CA (soft scrambling) is in use. Since “=free” isn’t a valid setting in an INI file (and would play havoc with anything trying to read it!) we use the word **blank** as a placeholder. If this is found, the specified setting is passed to hacktv without any parameter.
 
-Omission of any of these sections will trigger an error message in hacktv-gui if the missing scrambling system is selected, but no harm is done. An example is shown below.
+In releases prior to 2023-01-20, omission of any of these sections would trigger an error message in hacktv-gui if the missing scrambling system is selected, but no harm was done. From then on, the missing system will not be displayed. If all systems are omitted, the entire Scrambling tab will be disabled and greyed out. An example of this section is shown below.
 
 <pre>
 [eurocrypt]
