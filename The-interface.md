@@ -61,7 +61,7 @@ Setting the **pixel rate** will render the image in the specified rate and then 
 **Override MAC channel ID**\
 This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
 
-**VSB-AM filter** can improve image quality on AM video modes at the expense of additional CPU load.\
+**VSB-AM filter** attempts to filter the unwanted lower sideband in order to provide a cleaner signal. This can cause performance issues on some older systems.\
 When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
 ### Frequency and TX options
