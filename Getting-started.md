@@ -77,3 +77,11 @@ Fedora:
 `./build_win64.sh`<br>
 
 This will produce a hacktv.exe file in the hacktv directory that was created by the git command. The Windows build also includes support for FL2000 devices.
+
+## Compiling hacktv-gui (optional)
+The GUI itself is created in NetBeans with the Ant build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
+
+`git clone https://github.com/steeviebops/hacktv-gui.git`<br>
+`ant -f hacktv-gui -Dnb.internal.action.name=rebuild clean jar`
+
+This should create a hacktv-gui.jar file inside the hacktv-gui/dist directory.
