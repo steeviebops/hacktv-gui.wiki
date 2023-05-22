@@ -27,6 +27,9 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
 
+4.4:
+- Added Astra bandplans for IF and harmonics
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 and later)
@@ -75,3 +78,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.1 - Added China UHF band plan (with thanks to [shenglin00](https://github.com/shenglin00))
 
 4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
+
+4.4:
+- Added Astra bandplans for IF and harmonics
+- Pedantic change of text description for the pm5544 and pm5644 test cards to "Philips 4:3" and "Philips 16:9" respectively.
