@@ -12,6 +12,10 @@ Used in western continental Europe, Australia and New Zealand.
 PAL colour, 25 fps, 625 lines, VSB/AM, 6.5 MHz FM audio.\
 Used in China and some Eastern European countries.
 
+### PAL-N
+PAL colour, 25 fps, 625 lines, VSB/AM, 4.5 MHz FM audio.\
+Used in Argentina, a reduced bandwidth version of PAL 625/50 to fit in a 6 MHz channel.
+
 ### PAL-FM
 PAL colour, 25 fps, 625 lines, FM.\
 Used on analogue satellite. The audio subcarriers vary depending on the build in use. fsphil's build by default supports 6.50 MHz mono audio (stereo can be enabled by editing the source). Captain Jack's fork has enabled stereo audio using the 7.02 (left channel) and 7.20 MHz (right channel) frequencies. Panda-1 pre-emphasis is not yet supported (only 50 μs) so sound quality may not be up to scratch.
@@ -19,6 +23,10 @@ Used on analogue satellite. The audio subcarriers vary depending on the build in
 ### PAL-M
 PAL colour, 30/1.001 fps, 525 lines, VSB/AM, 4.5 MHz FM audio.\
 Used in Brazil only.
+
+### _PAL 525 with 6.0 MHz audio_
+PAL colour, 30/1.001 fps, 525 lines, AM, 6.0 MHz FM audio.\
+PAL 525 lines with System I colour subcarrier and audio spacing.
 
 ### NTSC-M
 NTSC colour, 30/1.001 fps, 525 lines, VSB/AM, 4.5 MHz FM audio.\
@@ -34,7 +42,7 @@ Used on analogue satellite in Japan at 110 degrees east.
 
 ### _NTSC 525 with 6.0 MHz audio_
 NTSC colour, 30/1.001 fps, 525 lines, AM, 6.0 MHz FM audio.\
-NTSC 525 lines with System I spacing
+NTSC 525 lines with System I audio spacing.
 
 ### CBS Field Sequential Color
 Field sequential colour, 72 fps, 405 lines, VSB/AM, 4.5MHz FM audio.\
