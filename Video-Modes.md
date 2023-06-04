@@ -1,4 +1,4 @@
-At the time of writing (January 2023) hacktv supports the following video systems. Systems in italics are non-standard and were not used in broadcast.
+At the time of writing (June 2023) hacktv supports the following video systems. Systems in italics are non-standard and were not used in broadcast.
 
 ### PAL-I
 PAL colour, 25 fps, 625 lines, VSB/AM, 6.0 MHz FM audio.\
