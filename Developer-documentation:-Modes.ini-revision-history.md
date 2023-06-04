@@ -27,8 +27,9 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
 
-4.4:
-- Added Astra bandplans for IF and harmonics
+4.4- Added Astra bandplans for IF and harmonics
+
+4.5 - Added pal-n, pal60-i, and pal60 modes 
 
 ***
 
