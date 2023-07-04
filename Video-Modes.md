@@ -56,6 +56,10 @@ Used in France
 SECAM colour, 25 fps, 625 lines (negative video modulation), VSB/AM, 6.5 MHz FM audio.\
 Used in Eastern Europe, Russia and French colonies.
 
+### SECAM-B/G
+SECAM colour, 25 fps, 625 lines (negative video modulation), VSB/AM, 5.5 MHz FM audio.\
+Used in East Germany and Greece. Both later converted to PAL.
+
 ### SECAM-FM
 SECAM colour, 25 fps, 625 lines, FM, 6.5 MHz FM audio\
 Used on analogue satellite.
