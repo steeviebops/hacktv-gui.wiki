@@ -85,3 +85,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.4:
 - Added Astra bandplans for IF and harmonics
 - Pedantic change of text description for the pm5544 and pm5644 test cards to "Philips 4:3" and "Philips 16:9" respectively.
+
+4.7:
+- Added pal-n, pal60-i, and pal60 modes
+- Added SECAM B/G mode
+- Added sky02 and sky03 VideoCrypt modes
