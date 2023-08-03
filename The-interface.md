@@ -158,7 +158,7 @@ Audio scrambling is also supported and can be enabled by selecting the **Scrambl
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
-![image](https://user-images.githubusercontent.com/63594876/212196971-87b1e2fa-9609-4053-8ee3-71bca6148cc0.png)\
+![image](https://github.com/steeviebops/hacktv-gui/assets/63594876/279f92c0-8e43-4122-8a18-39d584ef54e2)\
 \
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
@@ -171,11 +171,6 @@ Displays the hacktv command line syntax in the status bar without running hacktv
 
 **Always use local copy of Modes.ini**\
 Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
-
-**Use windows-kill instead of PowerShell to close hacktv** (Windows only)\
-Uses [windows-kill](https://github.com/ElyDotDev/windows-kill/releases/) instead of PowerShell to close hacktv on Windows. But why? The short explanation is that PowerShell is quite slow. The long technical explanation is below...
-
-Unlike POSIX-based systems (e.g. Unix/Linux/BSD), Windows doesn't have the kill command to send signals to console applications. Its equivalent, taskkill.exe, does not gracefully close hacktv. Additionally, [Java's destroy() method doesn't support normal termination on Windows](https://stackoverflow.com/questions/47266886/any-vm-supporting-process-supportsnormaltermination-true). This is evident when using the HackRF One because the device is not released, requiring that the USB cable be reseated or the reset button pressed. However, graceful closure can be done using the native GenerateConsoleCtrlEvent API. I decided not to use [JNA](https://github.com/java-native-access/jna) for this, both for security reasons and to eliminate the need for external libraries on non-Windows systems. Instead, in releases 2022-10-27 and earlier, I used windows-kill as a drop-in replacement for the kill command. However, I was never happy that such core functionality required an external application. As of the 2022-11-07 release, the API code is generated on the fly in C# and fed to PowerShell. This works fine, but PowerShell is quite bloated on older hardware and there is a noticeable performance drop on some systems. As a result, you can enable this option to continue using windows-kill if you wish. The ability to automatically download it is no longer available, but once windows-kill.exe is in the same directory as the JAR file, it will work as it did in previous releases.
 
 **Do not check for updates on startup**\
 Disables the automatic checking for updates when the application starts up. You can still check for updates manually via the Help menu.
@@ -212,6 +207,8 @@ Exits the application. If hacktv is running, it too will be closed.
 
 ### Templates menu
 The Templates menu contains three pre-defined templates to help with setting up an analogue satellite receiver.
+
+It also contains the Frequency selection submenu. The options in the menu are used to determine the output frequency based on the device you're using to receive the signal. Use IF for a direct connection to the receiver, or use the harmonic value that is appropriate to your LNB type.
 
 **Astra analogue STB (9.75 GHz)**\
 Loads recommended settings for an "Astra 1D-compatible" receiver with a tuner configured for a local oscillator frequency of 9.75 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1627 MHz).
