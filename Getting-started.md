@@ -62,7 +62,7 @@ Debian and derivatives (including WSL):
 `sudo apt update`<br>
 `sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools git make libtool cmake yasm nasm patch dpkg-dev`<br>
 `git clone https://github.com/captainjack64/hacktv.git`<br>
-`cd hacktv`<br>
+`cd src/hacktv`<br>
 `./build_win64.sh`<br>
 
 Fedora:
@@ -73,7 +73,7 @@ Fedora:
 `sudo dnf install git make libtool mingw64-gcc mingw64-gcc-c++ mingw64-winpthreads-static mingw64-pkg-config cmake yasm nasm patch`<br>
 `sudo dnf install hackrf-devel osmo-fl2k-devel SoapySDR-devel ffmpeg-devel`<br>
 `git clone https://github.com/captainjack64/hacktv.git`<br>
-`cd hacktv`<br>
+`cd src/hacktv`<br>
 `./build_win64.sh`<br>
 
 This will produce a hacktv.exe file in the hacktv directory that was created by the git command. The Windows build also includes support for FL2000 devices.
