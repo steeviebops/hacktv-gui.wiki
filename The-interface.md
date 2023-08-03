@@ -162,7 +162,7 @@ EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS servic
 \
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
-**Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. Captain Jack maintains a Windows build on his repository and you can use the **Download** button to download this copy if you wish.
+**Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. The **Download** button (Windows only) will allow you to download a pre-compiled Windows binary of hacktv which is ready for use. These builds are maintained by me. You'll be prompted to download either the fsphil or Captain Jack build, see below for details.
 
 **Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports more features but can be slower to receive updates, whereas the original fsphil build is generally more reliable.
 
