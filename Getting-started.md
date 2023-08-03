@@ -55,7 +55,7 @@ If you need SoapySDR or fl2k support, you will need to compile these before buil
 `sudo ldconfig`<br>
 
 ## Compiling hacktv for Windows
-Compiling hacktv for Windows isn't essential because Captain Jack's fork is maintained as a downloadable Windows binary at https://filmnet.plus/hacktv/hacktv.zip. You can also download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu, Fedora or Windows Subsystem for Linux (WSL).
+Compiling hacktv for Windows isn't essential because I maintain downloadable Windows binaries at https://github.com/steeviebops/hacktv/releases. You can also download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu, Fedora or Windows Subsystem for Linux (WSL).
 
 Debian and derivatives (including WSL):
 
