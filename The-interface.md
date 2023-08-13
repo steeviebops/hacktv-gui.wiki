@@ -76,6 +76,8 @@ The text field to the right of the Output device option is device specific. For 
 
 In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. Some modes support multiple band plans and it can be changed from the drop-down menu on the right hand side of the frame. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz).
 
+_The HackRF's output is quite noisy and will produce harmonics on each multiple of the base frequency. For example, transmitting on 200 MHz will generate harmonics of that signal on 400, 600, 800 MHz and so on. This can be exploited in FM transmissions to receive on frequencies higher than those officially supported by the device._ **Be aware that this can cause interference unless sufficient filtering is applied to the transmission chain.**
+
 The **TX gain** option allows you to specify the gain of the transmitter in decibels (dB). The higher the value, the stronger the signal. Valid values are between 0 and 47 dB. You may need higher gain at low VHF frequencies to counteract electro-magnetic interference (EMI).
 
 The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
