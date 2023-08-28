@@ -12,7 +12,7 @@ To use yt-dlp features such as streaming videos directly from YouTube, a copy of
 To use hacktv, you will need the at least one of the following devices:
 
 - [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel thanks to its wide range.
-- USB VGA adapters based on the Fresco Logic FL2000 chipset. Baseband only.
+- [USB VGA adapters based on the Fresco Logic FL2000 chipset](https://osmocom.org/projects/osmo-fl2k/wiki). Officially baseband only, but can be experimented with on RF by using the Offset option. **Do not connect the output of the FL2000 to an aerial as it is extremely noisy.**
 - Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
 
 ## Compiling hacktv for Linux
