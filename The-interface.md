@@ -71,10 +71,10 @@ Enables Advanced Copy Protection (ACP) support. This inserts pulses into the VBI
 **VITS test signal**\
 Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
 
-**VITC**
+**VITC**\
 Adds [VITC](https://en.wikipedia.org/wiki/Vertical_interval_timecode) timecode data to the VBI.
 
-**SECAM field ID**
+**SECAM field ID**\
 Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets.
 
 ### MAC options
