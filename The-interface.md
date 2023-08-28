@@ -1,8 +1,8 @@
 The main window is divided into tabs. The available options will depend on the build and fork of hacktv that is in use. Click a link below to skip to that section.
 
 [Source tab and playlist options](#source-tab-and-playlist-options)\
+[Mode tab](#mode-tab)\
 [Output tab](#output-tab)\
-[Playback tab](#playback-tab)\
 [Scrambling tab](#scrambling-tab)\
 [GUI Settings tab](#gui-settings-tab)\
 [Console output pane](#console-output)\
