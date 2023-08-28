@@ -9,7 +9,7 @@ The main window is divided into tabs. The available options will depend on the b
 [Menu bar](#menu-bar)
 
 ## Source tab and playlist options
-![image](https://user-images.githubusercontent.com/63594876/212196683-4fd3b27c-0258-44c2-bad9-33e2a0740897.png)\
+![source_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/d9b009b9-3f28-4a39-9bb5-e6363bd22115)\
 \
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Simple M3U files are supported and will populate the playlist with their contents. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each item in the file.
 
@@ -41,8 +41,8 @@ The **Play first** button will use the selected file as the start point in the p
 * **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
 * **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
-## Output tab
-![image](https://user-images.githubusercontent.com/63594876/212197627-fd5e9e08-3979-482d-9846-220d3ec5f695.png)
+## Mode tab
+![mode_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/6604e5de-664a-45d1-9f33-dc4e1f1cc50f)
 ### Video mode options
 Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
 
@@ -58,12 +58,29 @@ Setting the **pixel rate** will render the image in the specified rate and then 
 
 **FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM on a standard IF. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported. If using harmonics to pick up the signal via an LNB, each harmonic will increase the received deviation so this needs to be reduced to achieve the best result. Use 8 MHz for Ku band LNBs (second harmonic) or 4 MHz for Ka band LNBs (fourth harmonic). These will deliver a full 16 MHz deviation to the receiver at excellent quality.
 
-**Override MAC channel ID**\
-This option is only supported on D-MAC and D2-MAC modes. These modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
-
 **VSB-AM filter** attempts to filter the unwanted lower sideband in order to provide a cleaner signal. This can cause performance issues on some older systems.\
 When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
+### VBI options
+**Widescreen signalling (WSS) on line 23**\
+Adds data to line 23 of the VBI area which specifies the aspect ratio of the transmitted image. Most widescreen sets should set the aspect ratio to the specified value if supported.
+
+**Macrovision ACP**\
+Enables Advanced Copy Protection (ACP) support. This inserts pulses into the VBI area which interfere with the gain control on most video recorders, preventing the video source from being reliably recorded.
+
+**VITS test signal**\
+Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
+
+### MAC options
+The options in this pane are only supported on D-MAC and D2-MAC modes.
+
+**Override MAC channel ID**\
+MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
+
+The other options allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
+
+## Output tab
+![output_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/ba0c3157-4d8e-4953-a221-90ddaaf8840a)
 ### Frequency and TX options
 hacktv supports the following output devices:
 
@@ -83,20 +100,7 @@ The **TX gain** option allows you to specify the gain of the transmitter in deci
 The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
 **WARNING: Be extremely careful when enabling this option as it is very easy to permanently damage the amplifier. Do not enable this option if you're connecting a TV or receiver directly to the HackRF One. Additionally, make sure that the transmit aerial does not accidentally touch anything while the amplifier is active as this could cause a short or overload. If picture quality degrades when enabling this option, it's a sure sign that the amplifier has failed.**
 
-## Playback tab
-![image](https://user-images.githubusercontent.com/63594876/212196793-755e13b9-6f57-4055-b86c-44e66b87c1cd.png)\
-\
-The Playback tab includes the following options:
-
-**Widescreen signalling (WSS) on line 23**\
-Adds data to line 23 of the VBI area which specifies the aspect ratio of the transmitted image. Most widescreen sets should set the aspect ratio to the specified value if supported.
-
-**Macrovision ACP**\
-Enables Advanced Copy Protection (ACP) support. This inserts pulses into the VBI area which interfere with the gain control on most video recorders, preventing the video source from being reliably recorded.
-
-**VITS test signal**\
-Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
-
+### Additional options
 **Gamma correction**\
 Overrides the gamma of the output image. Lower values result in a darker image. Decimal values are supported.
 
@@ -111,8 +115,6 @@ Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if
 
 **Verbose output**\
 Enable verbose output in the hacktv console.
-
-The **MAC audio options** frame contains options to allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
 
 ## Teletext tab
 ![image](https://user-images.githubusercontent.com/63594876/212196838-1404fa4e-9a6b-4b08-b74b-dffa14d49068.png)\
