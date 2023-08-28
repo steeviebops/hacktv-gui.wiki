@@ -33,6 +33,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.6 - Added SECAM B/G mode
 
+4.8 - Added BSB harmonic bandplans
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 and later)
@@ -90,3 +92,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added pal-n, pal60-i, and pal60 modes
 - Added SECAM B/G mode
 - Added sky02 and sky03 VideoCrypt modes
+
+4.8:
+- Added sky06 VC mode
+- Added BSB harmonic bandplans
