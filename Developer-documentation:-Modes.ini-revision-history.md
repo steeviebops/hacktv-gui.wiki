@@ -33,7 +33,9 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.6 - Added SECAM B/G mode
 
-4.8 - Added BSB harmonic bandplans
+4.8:
+- Added BSB harmonic bandplans
+- Revised 2023-09-13 to fix incorrect line count in PAL-N
 
 ***
 
@@ -96,3 +98,4 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.8:
 - Added sky06 VC mode
 - Added BSB harmonic bandplans
+- Revised 2023-09-13 to fix incorrect line count in PAL-N
