@@ -37,6 +37,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added BSB harmonic bandplans
 - Revised 2023-09-13 to fix incorrect line count in PAL-N
 
+4.9 - Corrected BSB channel IDs
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 and later)
@@ -99,3 +101,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added sky06 VC mode
 - Added BSB harmonic bandplans
 - Revised 2023-09-13 to fix incorrect line count in PAL-N
+
+4.9 - Corrected BSB channel IDs
