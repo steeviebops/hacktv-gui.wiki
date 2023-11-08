@@ -80,8 +80,8 @@ Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets.
 ### MAC options
 The options in this pane are only supported on D-MAC and D2-MAC modes.
 
-**Override MAC channel ID**\
-MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to 00B5 (BSB's Movie Channel).
+**Override channel ID**\
+MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to E8B5 (BSB's Movie Channel).
 
 The other options allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
 
