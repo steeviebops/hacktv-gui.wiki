@@ -1,6 +1,15 @@
-To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE). Installation instructions for the JRE are in the next section.
+To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE).
 
-You'll also need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/.
+## Java Runtime Environment installation
+For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
+
+`sudo apt update`<br>
+`sudo apt install openjdk-11-jre`
+
+For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/. Any version from 11 or later should work fine.
+
+## hacktv installation
+You'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. For most users, I recommend the fsphil build as it is generally more stable and up to date, but is lacking some of the additional features of the Captain Jack build.
 
 - For Windows, you can download a pre-compiled build of hacktv from the GUI Settings tab in the GUI application. This build is maintained by myself and may not be fully up to date, but I try to keep up with updates.
 
@@ -11,16 +20,10 @@ You'll also need a copy of hacktv, either from https://github.com/fsphil/hacktv/
 <br><br>
 For other distros, you may need to compile hacktv from source, see below for instructions.
 
-## Java Runtime Environment installation
-For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
-
-`sudo apt update`<br>
-`sudo apt install openjdk-11-jre`
-
-For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/. Any version from 11 or later should work fine.
-
+## YouTube support
 To use yt-dlp features such as streaming videos directly from YouTube, a copy of yt-dlp (https://github.com/yt-dlp/yt-dlp/releases/) is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
 
+## Supported devices
 To use hacktv, you will need the at least one of the following devices:
 
 - [HackRF One](https://greatscottgadgets.com/hackrf/one/). Supports output on almost any RF channel thanks to its wide range.
