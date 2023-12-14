@@ -1,6 +1,6 @@
-To use this GUI, you'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. In addition, you will need version 11 or later of the Java runtime environment.
+To use this GUI, you'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. In addition, you will need version 11 or later of the Java runtime environment (JRE).
 
-For Linux-based systems, you can use your package manager to install it if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
+For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
 
 `sudo apt update`<br>
 `sudo apt install openjdk-11-jre`
@@ -55,7 +55,7 @@ If you need SoapySDR or fl2k support, you will need to compile these before buil
 `sudo ldconfig`<br>
 
 ## Compiling hacktv for Windows
-Compiling hacktv for Windows isn't essential because I maintain downloadable Windows binaries at https://github.com/steeviebops/hacktv/releases. You can also download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu, Fedora or Windows Subsystem for Linux (WSL).
+Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Fedora currently doesn't work but it's udner investigation.
 
 Debian and derivatives (including WSL):
 
