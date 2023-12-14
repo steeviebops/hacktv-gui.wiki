@@ -1,4 +1,4 @@
-To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE).
+To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE) and a copy of hacktv.
 
 ## Java Runtime Environment installation
 For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
