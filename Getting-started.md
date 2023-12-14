@@ -1,11 +1,23 @@
-To use this GUI, you'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. In addition, you will need version 11 or later of the Java runtime environment (JRE).
+To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE). Installation instructions for the JRE are in the next section.
 
+You'll also need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/.
+
+- For Windows, you can download a pre-compiled build of hacktv from the GUI Settings tab in the GUI application. This build is maintained by myself and may not be fully up to date, but I try to keep up with updates.
+
+- For Debian-based Linux distros, you can install a packaged version of hacktv from apt as follows. At the time of writing this section (December 2023), the packaged build on apt is from February 2022 so will not contain any features or fixes added after this date.<br><br>
+`sudo apt update`<br>
+`sudo apt install hacktv`
+<br><br>**Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. However, the package manager will install it to /usr/bin instead. In this case, you will need to go to the GUI Settings tab and browse to this location.
+<br><br>
+For other distros, you may need to compile hacktv from source, see below for instructions.
+
+## Java Runtime Environment installation
 For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
 
 `sudo apt update`<br>
 `sudo apt install openjdk-11-jre`
 
-For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/.
+For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/. Any version from 11 or later should work fine.
 
 To use yt-dlp features such as streaming videos directly from YouTube, a copy of yt-dlp (https://github.com/yt-dlp/yt-dlp/releases/) is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
 
@@ -16,7 +28,7 @@ To use hacktv, you will need the at least one of the following devices:
 - Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
 
 ## Compiling hacktv for Linux
-hacktv is not provided as a release binary on Linux so needs to be compiled from source. Below are some examples of how to compile it, and the pre-requisites required.
+If your distro doesn't have a package, or you want the latest features, you will need to be compile hacktv from source. Below are some examples of how to compile it, and the pre-requisites required.
 
 Debian and derivatives:<br>
 
@@ -55,7 +67,7 @@ If you need SoapySDR or fl2k support, you will need to compile these before buil
 `sudo ldconfig`<br>
 
 ## Compiling hacktv for Windows
-Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Fedora currently doesn't work but it's udner investigation.
+Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Fedora currently doesn't work but it's under investigation.
 
 Debian and derivatives (including WSL):
 
