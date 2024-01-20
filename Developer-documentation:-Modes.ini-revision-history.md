@@ -90,7 +90,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.4:
 - Added Astra bandplans for IF and harmonics
-- Pedantic change of text description for the pm5544 and pm5644 test cards to "Philips 4:3" and "Philips 16:9" respectively.
+- Pedantic change of text description for the pm5544 and pm5644 test cards to "Philips 4:3" and "Philips 16:9" respectively. This matches the names of these patterns on a genuine Philips or PTV generator (e.g. PM5655 or a PT5xxx series with the PT8631 or PT8633 add-on boards).
 
 4.7:
 - Added pal-n, pal60-i, and pal60 modes
