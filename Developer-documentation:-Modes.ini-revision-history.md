@@ -103,3 +103,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Revised 2023-09-13 to fix incorrect line count in PAL-N
 
 4.9 - Corrected BSB channel IDs
+
+4.10 - Updated EuroCrypt modes
