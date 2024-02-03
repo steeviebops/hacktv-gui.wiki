@@ -39,6 +39,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.9 - Corrected BSB channel IDs
 
+4.11 - Added NTSC-A and its corresponding baseband mode
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 and later)
@@ -105,3 +107,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.9 - Corrected BSB channel IDs
 
 4.10 - Updated EuroCrypt modes
+
+4.11 - Added NTSC-A and its corresponding baseband mode
