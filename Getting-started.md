@@ -1,24 +1,46 @@
-To use this GUI, you'll need version 11 or later of the Java runtime environment (JRE) and a copy of hacktv.
+You can download the GUI from https://github.com/steeviebops/hacktv-gui/releases - you just need the latest hacktv-gui.jar file.
 
-## Java Runtime Environment installation
-For Linux-based systems, you can use your package manager to install the JRE if you don't already have one. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install:
+To use it, you'll need version 11 or later of the Java runtime environment (JRE) and a copy of hacktv. Please select your operating system below for more details:
+
+[Linux](#linux-installation)<br>
+[Windows](#windows-installation)<br>
+[MacOS](#macos-installation)<br>
+
+## Linux installation
+You can use your package manager to install the JRE if you don't already have one. While hacktv-gui only requires version 11 of the JRE, the v11 package has been removed from some package managers. Version 17 has been tested, so this should be a drop-in replacement. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install. 
 
 `sudo apt update`<br>
-`sudo apt install openjdk-11-jre`
+`sudo apt install openjdk-17-jre`
 
-For Windows or macOS, the easiest way to get it is to download it from https://adoptium.net/. Any version from 11 or later should work fine.
+For Fedora, the following should work
 
-## hacktv installation
-You'll need a copy of hacktv, either from https://github.com/fsphil/hacktv/ or https://github.com/captainjack64/hacktv/. For most users, I recommend the fsphil build as it is generally more stable and up to date, but is lacking some of the additional features of the Captain Jack build.
+`sudo dnf update`<br>
+`sudo dnf install openjdk-17-jre`
 
-- For Windows, you can download a pre-compiled build of hacktv from the GUI Settings tab in the GUI application. This build is maintained by myself and may not be fully up to date, but I try to keep up with updates.
+You'll also need a copy of hacktv. For Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can install a packaged build of hacktv from apt as follows. At the time of writing (January 2024), the packaged build on apt for Debian is from January 2023, so will not contain any features or fixes added after this date.
 
-- For Debian-based Linux distros, you can install a packaged version of hacktv from apt as follows. At the time of writing this section (December 2023), the packaged build on apt is from February 2022 so will not contain any features or fixes added after this date.<br><br>
 `sudo apt update`<br>
 `sudo apt install hacktv`
-<br><br>**Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. However, the package manager will install it to /usr/bin instead. In this case, you will need to go to the GUI Settings tab and browse to this location.
+
+For other distros, or if you want the latest features, you may need to compile hacktv from source, see [here]('compiling-hacktv-for-linux) for instructions.
+
+**Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. However, the package manager will install it to /usr/bin instead. In this case, you will need to go to the GUI Settings tab and browse to this location.
+
+## Windows installation
+For Windows, support is more limited. Some features are unavailable, but most of it works just fine.
 <br><br>
-For other distros, you may need to compile hacktv from source, see below for instructions.
+You will need to download the JRE from https://adoptium.net/temurin/releases/?os=windows&package=jre&version=17. Installation is simple, download the MSI and double-click it.
+<br><br>
+Once the JRE is installed, you will need a copy of hacktv. You can download a pre-compiled build from the GUI Settings tab in the GUI application. Alternatively, you can download them from below:
+<br><br>
+fsphil: https://onedrive.live.com/download?resid=3B8F875287BC6601%217039&authkey=!ALgWHhPB50SLYso<br>
+Captain Jack: https://onedrive.live.com/download?resid=3B8F875287BC6601%217040&authkey=!ALVUZc72L6Gcirs
+<br><br>
+This Windows build is maintained by myself and may not be fully up to date, but I try to keep up with updates.
+
+## MacOS installation
+_**This section is incomplete**_<br>
+MacOS is a hybrid of the two above. You can download the JRE from https://adoptium.net/temurin/releases/?os=mac&package=jre&version=17. Unfortunately, hacktv is not available as a binary on MacOS so has to be compiled from source.
 
 ## YouTube support
 To use yt-dlp features such as streaming videos directly from YouTube, a copy of yt-dlp (https://github.com/yt-dlp/yt-dlp/releases/) is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
