@@ -25,6 +25,10 @@ For other distros, or if you want the latest features, you may need to compile h
 
 **Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. However, the package manager will install it to /usr/bin instead. In this case, you will need to go to the GUI Settings tab and browse to this location.
 
+To run hacktv-gui, run either the command below from the directory where hacktv-gui.jar is located:
+
+`java -jar hacktv-gui.jar`
+
 ## Windows installation
 For Windows, support is more limited. Some features are unavailable, but most of it works just fine.
 <br><br>
@@ -36,6 +40,8 @@ fsphil: https://onedrive.live.com/download?resid=3B8F875287BC6601%217039&authkey
 Captain Jack: https://onedrive.live.com/download?resid=3B8F875287BC6601%217040&authkey=!ALVUZc72L6Gcirs
 <br><br>
 This Windows build is maintained by myself and may not be fully up to date, but I try to keep up with updates. Once downloaded, save it in a known location, the same folder as the hacktv-gui.jar file is fine.
+
+To run hacktv-gui, just double-click the hacktv-gui.jar file.
 
 ## MacOS installation
 _**This section is incomplete**_<br>
