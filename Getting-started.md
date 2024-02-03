@@ -35,7 +35,7 @@ Once the JRE is installed, you will need a copy of hacktv. You can download a pr
 fsphil: https://onedrive.live.com/download?resid=3B8F875287BC6601%217039&authkey=!ALgWHhPB50SLYso<br>
 Captain Jack: https://onedrive.live.com/download?resid=3B8F875287BC6601%217040&authkey=!ALVUZc72L6Gcirs
 <br><br>
-This Windows build is maintained by myself and may not be fully up to date, but I try to keep up with updates.
+This Windows build is maintained by myself and may not be fully up to date, but I try to keep up with updates. Once downloaded, save it in a known location, the same folder as the hacktv-gui.jar file is fine.
 
 ## MacOS installation
 _**This section is incomplete**_<br>
