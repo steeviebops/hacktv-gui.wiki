@@ -44,6 +44,11 @@ Used on analogue satellite in Japan at 110 degrees east.
 NTSC colour, 30/1.001 fps, 525 lines, AM, 6.0 MHz FM audio.\
 NTSC 525 lines with System I audio spacing.
 
+### _NTSC-A_
+NTSC colour, 25 fps, 405 lines (positive video modulation), VSB/AM, -3.5 MHz AM audio.\
+A version of the 405-line System A with NTSC colour. This was only used in early engineering tests.\
+Not used except for engineering tests by the BBC in the 1950s.
+
 ### CBS Field Sequential Color
 Field sequential colour, 72 fps, 405 lines, VSB/AM, 4.5MHz FM audio.\
 An experimental colour system used in the United States in 1951. Replaced by NTSC-M "compatible color" in 1953.
