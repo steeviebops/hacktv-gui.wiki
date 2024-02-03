@@ -7,7 +7,7 @@ To use it, you'll need version 11 or later of the Java runtime environment (JRE)
 [MacOS](#macos-installation)<br>
 
 ## Linux installation
-You can use your package manager to install the JRE if you don't already have one. While hacktv-gui only requires version 11 of the JRE, the v11 package has been removed from some package managers. Version 17 has been tested, so this should be a drop-in replacement. On Debian or its derivatives, such as Ubuntu or Linux Mint, you can use the commands below to install. 
+You can use your package manager to install the JRE if you don't already have one. While hacktv-gui only requires version 11 of the JRE, the v11 package has been removed from some package managers. Version 17 has been tested, so this should be a drop-in replacement. On Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can use the commands below to install. 
 
 `sudo apt update`<br>
 `sudo apt install openjdk-17-jre`
@@ -16,7 +16,7 @@ For Fedora, the following should work
 
 `sudo dnf install java-11-openjdk.x86_64`
 
-You'll also need a copy of hacktv. For Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can install a packaged build of hacktv from apt as follows. At the time of writing (January 2024), the packaged build on apt for Debian is from January 2023, so will not contain any features or fixes added after this date.
+You'll also need a copy of hacktv. For Debian-based Linux distros, you can install a packaged build of hacktv from apt as follows. At the time of writing (January 2024), the packaged build on apt for Debian is from January 2023, so will not contain any features or fixes added after this date.
 
 `sudo apt update`<br>
 `sudo apt install hacktv`
