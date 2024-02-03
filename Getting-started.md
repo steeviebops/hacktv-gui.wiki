@@ -14,7 +14,6 @@ You can use your package manager to install the JRE if you don't already have on
 
 For Fedora, the following should work
 
-`sudo dnf update`<br>
 `sudo dnf install java-11-openjdk.x86_64`
 
 You'll also need a copy of hacktv. For Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can install a packaged build of hacktv from apt as follows. At the time of writing (January 2024), the packaged build on apt for Debian is from January 2023, so will not contain any features or fixes added after this date.
