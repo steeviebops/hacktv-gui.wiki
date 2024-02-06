@@ -46,7 +46,7 @@ NTSC 525 lines with System I audio spacing.
 
 ### _NTSC-A_
 NTSC colour, 25 fps, 405 lines (positive video modulation), VSB/AM, -3.5 MHz AM audio.\
-A version of the 405-line System A with NTSC colour. This was only used in early engineering tests.\
+A version of the 405-line System A with NTSC colour. Based on specs from BBC Engineering Division Monograph No. 32, Appendix A.\
 Not used except for engineering tests by the BBC in the 1950s.
 
 ### CBS Field Sequential Color
