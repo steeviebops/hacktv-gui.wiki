@@ -41,6 +41,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.11 - Added NTSC-A and its corresponding baseband mode
 
+4.12 - Enabled A2 Stereo option for NTSC-M (Korean stereo)
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 and later)
@@ -109,3 +111,5 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.10 - Updated EuroCrypt modes
 
 4.11 - Added NTSC-A and its corresponding baseband mode
+
+4.12 - Enabled A2 Stereo option for NTSC-M (Korean stereo)
