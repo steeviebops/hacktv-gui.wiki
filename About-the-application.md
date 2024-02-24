@@ -2,4 +2,9 @@ I first discovered hacktv in October 2019. After getting hooked on it, I decided
 
 Over time I've added some extra features to the GUI based on feedback, such as the configuration files and playlist functionality. It's largely feature-complete now but is still being maintained based on updates to hacktv. I aim to have new features added to the GUI within a few days of the hacktv update.
 
-Although most hacktv options are supported, this application is not intended to be compatible with all use cases. Some advanced options will still need to be run from a terminal. While hacktv supports piping multiple processes together, implementing this in a GUI is impractical and therefore I have no plans to add this. Notable omissions are the --passthru option, as well as the ffmpeg grab options (--ffmt and --fopts).
+## What it can't do...
+Although most hacktv options are supported, this application is not intended to be compatible with all use cases. Some advanced options will still need to be run from a terminal. At this time, I have no plans to add the following options...
+
+- Piping multiple hacktv processes together to allow multiple channels to transmit simultaneously (--passthru option)
+- ffmpeg grab options (--ffmt and --fopts)
+- Playback controls on Captain Jack's fork
