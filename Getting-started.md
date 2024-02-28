@@ -63,9 +63,9 @@ If your distro doesn't have a package, or you want the latest features, you will
 Debian and derivatives:<br>
 
 `sudo apt update`<br>
-`sudo apt install libc-dev g++ build-essential git hackrf libhackrf-dev libavutil-dev libavdevice-dev libswresample-dev libswscale-dev libavformat-dev libavcodec-dev libfreetype6-dev`<br>
+`sudo apt install libc-dev g++ build-essential git cmake hackrf libhackrf-dev libavutil-dev libavdevice-dev libswresample-dev libswscale-dev libavformat-dev libavcodec-dev libfreetype6-dev`<br>
 `git clone https://github.com/captainjack64/hacktv.git`<br>
-`cd hacktv`<br>
+`cd hacktv/src`<br>
 `make`<br>
 `sudo make install`<br>
 
