@@ -88,7 +88,7 @@ If you need SoapySDR or fl2k support, you will need to compile these before buil
 ### osmo-fl2k (for FL2000-based VGA adapters)
 
 `sudo apt-get install libusb-1.0-0-dev`<br>
-`git clone git://git.osmocom.org/osmo-fl2k.git`<br>
+`git clone https://gitea.osmocom.org/sdr/osmo-fl2k.git`<br>
 `mkdir osmo-fl2k/build`<br>
 `cd osmo-fl2k/build`<br>
 `cmake ../ -DINSTALL_UDEV_RULES=ON`<br>
