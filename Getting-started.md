@@ -23,7 +23,7 @@ You'll also need a copy of hacktv. For Debian-based Linux distros, you can insta
 
 For other distros, or if you want the latest features, you may need to compile hacktv from source, see [here]('compiling-hacktv-for-linux) for instructions.
 
-**Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. However, the package manager will install it to /usr/bin instead. In this case, you will need to go to the GUI Settings tab and browse to this location.
+**Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. If not found there, it will look in /usr/bin instead; this is where the package manager will install it.
 
 To run hacktv-gui, run either the command below from the directory where hacktv-gui.jar is located:
 
