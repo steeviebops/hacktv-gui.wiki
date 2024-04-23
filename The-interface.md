@@ -9,7 +9,7 @@ The main window is divided into tabs. The available options will depend on the b
 [Menu bar](#menu-bar)
 
 ## Source tab and playlist options
-![source_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/d9b009b9-3f28-4a39-9bb5-e6363bd22115)\
+![image](https://github.com/steeviebops/hacktv-gui/assets/63594876/6c173c08-facb-453c-8e68-e30279239222)
 \
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Simple M3U files are supported and will populate the playlist with their contents. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each item in the file.
 
@@ -35,9 +35,16 @@ The **Play first** button will use the selected file as the start point in the p
 
 **Overlay logo** will overlay an on-screen logo (also known as a DOG or bug). Select the logo from the dropdown menu.
 
-**16:9 source on 4:3 display** specifies how widescreen video files will be displayed on a standard 4:3 screen:
+**Aspect ratio scaling** specifies how widescreen video files will be displayed on a standard 4:3 screen:
 
-* **Stretched** will stretch the 16:9 image to fit the screen.
+For fsphil's build, the following options are available:
+* **Stretched** will stretch the 16:9 image to fit the screen (default).
+* **Fit** will add black bars to the 16:9 image to preserve the aspect ratio.
+* **Fill** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
+* **None** performs no scaling. You will most likely see an image that has black bars all around, or an image that is zoomed in with missing information on all sides.
+
+For Captain Jack's build, the following options are available:
+* **Stretched** will stretch the 16:9 image to fit the screen (default).
 * **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
 * **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
