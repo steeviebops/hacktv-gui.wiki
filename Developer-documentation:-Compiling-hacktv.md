@@ -44,7 +44,7 @@ sudo ldconfig
 ```
 
 ## Compiling hacktv for Windows
-Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Fedora currently doesn't work but it's under investigation.
+Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Older versions of Fedora will not work but Fedora 40 has been tested and works, albeit with an issue with osmo-fl2k as mentioned below.
 
 Debian and derivatives (including WSL):
 
