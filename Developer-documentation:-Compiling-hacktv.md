@@ -92,14 +92,13 @@ This error is due to a difference in how Windows expects the localtime function 
     ```
     Fixed code:
     ```
+	/* Get the timezone offset */
 	#ifndef WIN32
-		/* Get the timezone offset */
 		localtime_r(&timestamp, &tm);
 		i = tm.tm_gmtoff / 1800;
 		if(i < 0) i = -i | (1 << 5);
 		gmtime_r(&timestamp, &tm);
 	#else
-		/* Get the timezone offset */
 		localtime_s(&tm, &timestamp);
 		i = _timezone / 1800;
 		if(i < 0) i = -i | (1 << 5);
