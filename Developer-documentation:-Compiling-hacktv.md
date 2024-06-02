@@ -92,7 +92,6 @@ This error is due to a difference in how Windows expects the localtime function 
     ```
     Fixed code:
     ```
-	/* Get the timezone offset */
 	#ifndef WIN32
 		/* Get the timezone offset */
 		localtime_r(&timestamp, &tm);
