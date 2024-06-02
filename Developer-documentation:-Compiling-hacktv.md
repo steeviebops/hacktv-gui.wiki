@@ -126,7 +126,7 @@ This line should now read:<br>
 Save these changes, and hacktv should now compile successfully.
 
 3. **Compile error (among others) during osmo-fl2k stage: _fl2k_fm.c:455:35: error: passing argument 1 of 'getopt_long' makes pointer from integer without a cast_**<br>
-This issue is most likely to occur on Fedora, and is due to a bug in the osmo-fl2k code. fsphil has produced a patch file for this, which I have reproduced below. The easiest way to resolve this is to run the compilation until it fails at this point, and then save the patch below to a file called osmo-fl2k.patch in the hacktv/src directory. Now run the the following commands. If you see the message "patching file getopt.h", then the patch has been successfully applied, and compilation should now work normally on ant subsequent attempt.<br>
+This issue is most likely to occur on Fedora, and is due to a bug in the osmo-fl2k code. fsphil has produced a patch file for this, which I have reproduced below. The easiest way to resolve this is to run the compilation until it fails at this point, and then save the patch below to a file called osmo-fl2k.patch in the hacktv/src directory. Now run the the following commands. If you see the message "patching file getopt.h", then the patch has been successfully applied, and compilation should now work normally on any subsequent attempt.<br>
     ```
     cd build_win64/osmo-fl2k/src/getopt/
     patch < ../../../../osmo-fl2k.diff
