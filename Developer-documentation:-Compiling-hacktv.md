@@ -49,11 +49,11 @@ Compiling hacktv for Windows isn't essential, because you can download it from t
 Debian and derivatives (including WSL):
 
 ```
-sudo apt update`<br>
-sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools git make libtool cmake yasm nasm patch dpkg-dev`
-git clone https://github.com/captainjack64/hacktv.git`
-cd hacktv/src`
-./build_win64.sh`
+sudo apt update
+sudo apt install gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 mingw-w64-tools git make libtool cmake yasm nasm patch dpkg-dev
+git clone https://github.com/captainjack64/hacktv.git
+cd hacktv/src
+./build_win64.sh
 ```
 Fedora:
 
