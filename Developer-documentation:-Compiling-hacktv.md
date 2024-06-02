@@ -75,7 +75,7 @@ This will produce a hacktv.exe file in the hacktv directory that was created by 
 You may encounter some of the following errors when compiling for Windows using the build_win64.sh build script. Here's how to resolve them.
 
 1. **Compile error (among others) during final hacktv stage: _mac.c:524:9: error: implicit declaration of function 'localtime_r'; did you mean 'localtime_s'?_**<br>
-This error is due to a difference in how Windows expects the localtime function to be handled. Captain Jack's fork already has a fix in place for this, but not fsphil's, so the following change should be made to mac.c:
+This error is due to a difference in how Windows expects the localtime function to be handled. Captain Jack's fork already has a fix in place for this, but not fsphil's, so the following change should be made to mac.c. The fix has been added as a conditional statement, so the code change will not affect the ability to compile for non-Windows systems.
     
     Original code (circa line 523 at time of writing):
     ```
