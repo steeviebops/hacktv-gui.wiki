@@ -192,6 +192,12 @@ Specifies the index value of the subtitle stream in the video file or SRT file f
 **pixelrate** (integer value)\
 Specifies the pixel rate of the video. If not specified, the pixel rate is set to the sample rate.
 
+**sis** (integer value)\
+Enables the Sound-In-Syncs option.
+
+**sismode** (text string)\
+Specifies the Sound-In-Syncs mode. This setting is currently ignored because **dcsis** is the only option supported by hacktv. If additional SiS modes are added in future, this setting will become active and will control a combobox.
+
 ## [hacktv-gui3] section
 
 The following options are used specifically by hacktv-gui.
