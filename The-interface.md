@@ -93,7 +93,7 @@ MAC modes contain a hexadecimal channel ID value which can be used by the receiv
 The other options allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
 
 ## Output tab
-![output_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/ba0c3157-4d8e-4953-a221-90ddaaf8840a)
+![image](https://github.com/user-attachments/assets/0fab45c0-f537-41c0-b4df-316fae440bc1)
 ### Frequency and TX options
 hacktv supports the following output devices:
 
@@ -125,6 +125,10 @@ Does as it says, enter a decimal value here to increase or decrease the output v
 
 **Downmix 5.1 audio to 2.0**\
 Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if using a 5.1 source and the audio output sounds incomplete.
+
+**Sound-In-Syncs**\
+Adds Dual Channel SiS to the video signal. Requires a special decoder, supported on 625 line modes only.\
+See https://www.youtube.com/watch?v=K4su9kC0KIs for details.
 
 **Verbose output**\
 Enable verbose output in the hacktv console.
