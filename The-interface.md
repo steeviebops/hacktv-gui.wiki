@@ -5,6 +5,7 @@ The main window is divided into tabs. The available options will depend on the b
 [Output tab](#output-tab)\
 [Scrambling tab](#scrambling-tab)\
 [GUI Settings tab](#gui-settings-tab)\
+[Satellite receiver settings button](#satellite-receiver-settings-button)\
 [Console output pane](#console-output)\
 [Menu bar](#menu-bar)
 
@@ -179,7 +180,7 @@ Audio scrambling is also supported and can be enabled by selecting the **Scrambl
 EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
-![image](https://github.com/steeviebops/hacktv-gui/assets/63594876/279f92c0-8e43-4122-8a18-39d584ef54e2)\
+![image](https://github.com/user-attachments/assets/4be18bc0-77ed-452d-945e-4bea0fcfecf7)\
 \
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
@@ -190,20 +191,48 @@ The GUI settings tab contains settings which are specific to the GUI. These sett
 **Generate syntax only**\
 Displays the hacktv command line syntax in the status bar without running hacktv. This can be copied and pasted into a command prompt or terminal if desired.
 
-**Always use local copy of Modes.ini**\
-Modes.ini is an internal data file that contains the supported video modes, scrambling systems and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copy of Modes.ini (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if a Modes.ini file is detected in the application directory. You will need to close and reopen the application for this change to take effect.
+**Always use local copy of modes files (do not download)**\
+The modes files (fsphil.ini or captainjack.ini, as well as bandplans.ini) are data files that contain the supported video modes, scrambling systems, band plans and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copies (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if such a file is detected in the application directory.
 
 **Do not check for updates on startup**\
 Disables the automatic checking for updates when the application starts up. You can still check for updates manually via the Help menu.
 
 **Ceefax (NMS) region**\
-Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
+Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.\
+**This option was disabled in the 2024-10-30 release. The data required to make use of it is currently unavailable. It may return in future.**
 
 **Theme**\
 Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](./FlatLaf-support) is available, you can choose it here.
 
+**[Satellite receiver settings button](#satellite-receiver-settings-button)**
+
 **Reset all settings**\
 Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
+
+## Satellite receiver settings button
+![image](https://github.com/user-attachments/assets/abca7e56-71cf-42b0-b3d8-6e1b60c64223)\
+This dialogue allows you to configure settings related to satellite receivers.
+
+**LNB local oscillator (GHz)**
+Although you might see a high frequency (10 GHz or more) in the tuning menu on a satellite receiver, this isn't what the receiver is actually getting. Feeding such a high frequency signal directly from a satellite dish is impractical, so the LNB on the satellite dish uses a local oscillator to downconvert the signal to a more usable frequency, usually in the range of 950 to 2150 MHz, which is much more practical. This is known as an intermediate frequency (IF).
+
+Enter the local oscillator frequency that is set up on your satellite receiver. This will be used to calculate the correct IF to send to the satellite receiver. The default is 9.75 GHz, which should work with most Astra receivers manufactured from 1994 onwards. If your receiver is advertised as "[Astra 1D](https://en.wikipedia.org/wiki/Astra_1D) compatible", it is most likely set up for 9.75 GHz. Older receivers used a 10 GHz local oscillator. If this setting is incorrect, you may find that the frequency displayed in hacktv-gui does not match that on your receiver's tuning menu.
+
+**Apply these settings to custom frequencies**
+By default, custom frequencies will be interpreted as they were entered. This may cause an issue if you manually enter a Ku-band frequency, as the HackRF can only transmit up to 7.25 GHz. Enabling this option will apply the local oscillator setting to custom frequencies too, but only on modes with a satellite band plan specified in the modes file.
+
+**Reception device**\
+This combobox has four options:
+- **Direct (IF)**: This calculates the IF directly from the base frequency without any additional trickery. Use this if you're connected directly from the SDR to a satellite receiver.
+- **Ku band LNB**: This divides the Ku band frequency by the harmonic specified below, allowing the signal to be picked up on a standard Ku band LNB.
+- **Ku LNB with BSB box**: This performs some trickery with the base frequency to allow a BSB D-MAC satellite receiver to work with a standard Ku band LNB.
+- **Saorsat Ka LNB**: This is a setting that I'm sure that 99.9999% of you out there will never use! But I do, so it's there. Like the above option, it performs some trickery with the base frequency to allow a satellite receiver to work with a [Saorsat](https://en.wikipedia.org/wiki/Saorsat) Ka band LNB. This only supports the fourth harmonic.
+
+**Harmonic settings**\
+**Do not use these settings unless you know what you're doing! And definitely don't use this outdoors! So why is this here?**\
+The Astra PAL-FM transmission spec called for a 16 MHz deviation. However, due to the limitations of the HackRF, it's only possible to get up to about 10 or 11 MHz, which results in a dull picture. We can get around this by exploiting the leaky nature of a HackRF to pick up a signal on a second, or subsequent, harmonic. The hacktv team [discovered](https://www.youtube.com/watch?v=tixxKmEAjws) that transmitting a signal at half the Ku band frequency (e.g. 5.659 GHz) with 8 MHz deviation, will produce a harmonic at the intended frequency (e.g. 11.318 GHz) at full 16 MHz deviation. I took this one step further, and discovered that it is possible to [pick up a signal on the fourth harmonic using a Ka band LNB](https://www.youtube.com/watch?v=-BMcWe4XRsY). In this case, transmitting at 4 MHz deviation produces an equivalent of 16 MHz on the fourth harmonic.
+
+Select the harmonic that you plan to use, and the output frequency will be altered accordingly.
 
 ## Console output
 Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
@@ -227,15 +256,10 @@ The MRU (Most Recently Used) list displays the last four HTV files that were ope
 Exits the application. If hacktv is running, it too will be closed.
 
 ### Templates menu
-The Templates menu contains three pre-defined templates to help with setting up an analogue satellite receiver.
-
-It also contains the Frequency selection submenu. The options in the menu are used to determine the output frequency based on the device you're using to receive the signal. Use IF for a direct connection to the receiver, or use the harmonic value that is appropriate to your LNB type.
+The Templates menu contains two pre-defined templates to help with setting up an analogue satellite receiver. The output frequency will vary, depending on the configuration specified under **Satellite receiver settings**. The deviation will also be set according to the harmonic selected.
 
 **Astra analogue STB (9.75 GHz)**\
-Loads recommended settings for an "Astra 1D-compatible" receiver with a tuner configured for a local oscillator frequency of 9.75 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1627 MHz).
-
-**Astra analogue STB (10 GHz)**\
-Loads recommended settings for an older receiver with a tuner designed for a local oscillator frequency of 10 GHz. The tuning frequency will be set to the old Sky News channel (11.377 GHz with an intermediate frequency of 1377 MHz).
+Loads recommended settings for a PAL-FM satellite receiver. The tuning frequency will be set to TCC (10.994 GHz).
 
 **BSB D-MAC STB**\
 Loads recommended settings for a British Satellite Broadcasting (BSB) receiver. The tuning frequency will be set to the Galaxy channel.
