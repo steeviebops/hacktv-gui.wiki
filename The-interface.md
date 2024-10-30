@@ -213,12 +213,12 @@ Removes all settings from the Java preferences store and exits the application. 
 ![image](https://github.com/user-attachments/assets/abca7e56-71cf-42b0-b3d8-6e1b60c64223)\
 This dialogue allows you to configure settings related to satellite receivers.
 
-**LNB local oscillator (GHz)**
+**LNB local oscillator (GHz)**\
 Although you might see a high frequency (10 GHz or more) in the tuning menu on a satellite receiver, this isn't what the receiver is actually getting. Feeding such a high frequency signal directly from a satellite dish is impractical, so the LNB on the satellite dish uses a local oscillator to downconvert the signal to a more usable frequency, usually in the range of 950 to 2150 MHz, which is much more practical. This is known as an intermediate frequency (IF).
 
 Enter the local oscillator frequency that is set up on your satellite receiver. This will be used to calculate the correct IF to send to the satellite receiver. The default is 9.75 GHz, which should work with most Astra receivers manufactured from 1994 onwards. If your receiver is advertised as "[Astra 1D](https://en.wikipedia.org/wiki/Astra_1D) compatible", it is most likely set up for 9.75 GHz. Older receivers used a 10 GHz local oscillator. If this setting is incorrect, you may find that the frequency displayed in hacktv-gui does not match that on your receiver's tuning menu.
 
-**Apply these settings to custom frequencies**
+**Apply these settings to custom frequencies**\
 By default, custom frequencies will be interpreted as they were entered. This may cause an issue if you manually enter a Ku-band frequency, as the HackRF can only transmit up to 7.25 GHz. Enabling this option will apply the local oscillator setting to custom frequencies too, but only on modes with a satellite band plan specified in the modes file.
 
 **Reception device**\
