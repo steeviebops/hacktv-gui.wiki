@@ -6,7 +6,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 1.1 - Added logo options. Moved D(2)-MAC FM options to the top of the list
 
-## fsphil Modes.ini (version 2.0 and later)
+## fsphil Modes.ini (version 2.0 to 4.x)
 2.0 - Split fsphil and Captain Jack options into separate files
 
 2.2 - Added missing region identifier for vhf_ntsc and uhf_ntsc
@@ -27,14 +27,14 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
 
-4.4 - Added Astra bandplans for IF and harmonics
+4.4 - Added Astra band plans for IF and harmonics
 
 4.5 - Added pal-n, pal60-i, and pal60 modes
 
 4.6 - Added SECAM B/G mode
 
 4.8:
-- Added BSB harmonic bandplans
+- Added BSB harmonic band plans
 - Revised 2023-09-13 to fix incorrect line count in PAL-N
 
 4.9 - Corrected BSB channel IDs
@@ -47,7 +47,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 ***
 
-## Captain Jack Modes.ini (version 2.0 and later)
+## Captain Jack Modes.ini (version 2.0 to 4.x)
 2.0 - Split fsphil and Captain Jack options into separate files. This file is NOT compatible with the 2021-08-02 release.
 
 2.1 - Added test card options
@@ -95,7 +95,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.3 - Added non-standard NTSC/525 mode (ntsc-i) with System I audio spacing
 
 4.4:
-- Added Astra bandplans for IF and harmonics
+- Added Astra band plans for IF and harmonics
 - Pedantic change of text description for the pm5544 and pm5644 test cards to "Philips 4:3" and "Philips 16:9" respectively. This matches the names of these patterns on a genuine Philips or PTV generator (e.g. PM5655 or a PT5xxx series with the PT8631 or PT8633 add-on boards).
 
 4.7:
@@ -105,7 +105,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.8:
 - Added sky06 VC mode
-- Added BSB harmonic bandplans
+- Added BSB harmonic band plans
 - Revised 2023-09-13 to fix incorrect line count in PAL-N
 
 4.9 - Corrected BSB channel IDs
@@ -117,3 +117,19 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.12 - Enabled A2 Stereo option for NTSC-M (Korean stereo)
 
 4.13 - Enabled A2 Stereo on PAL-I
+
+## fsphil.ini (version 5.0 and later)
+5.0:
+- Split Modes.ini into two files - fsphil.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
+- Added "sat" option for satellite band plans in the new format.
+
+## captainjack.ini (version 5.0 and later)
+5.0:
+- Split Modes.ini into two files - captainjack.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
+- Added "sat" option for satellite band plans in the new format.
+
+## bandplans.ini
+1.0:
+- Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
+- Added Astra and BSB band plans using the true Ku frequency as a reference, rather than the IF.
+- Enabled channel B14 in System A (405 line) band plan.
