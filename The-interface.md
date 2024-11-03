@@ -105,7 +105,7 @@ hacktv supports the following output devices:
 
 The text field to the right of the Output device option is device specific. For HackRF and FL2000 devices, it allows you to address a specific device if more than one is attached. For SoapySDR, it allows you to specify any options that your device requires.
 
-In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. Some modes support multiple band plans and it can be changed from the drop-down menu on the right hand side of the frame. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz).
+In the **RF options** frame, you can select the frequency or channel that you want to output on. Selecting either UHF or VHF will list the channels defined in the mode's band plan. Some modes support multiple band plans and it can be changed from the drop-down menu on the right hand side of the frame. Alternatively, you can also choose the Custom option and specify your own frequency in MHz. The HackRF One officially supports up to 6 GHz, but the absolute maximum is 7.25 GHz (7250 MHz). If you're using a satellite band plan, the frequency shown here is not the actual frequency that will be sent to hacktv. Rather, it's the frequency that corresponds with that shown in the tuning menu of a satellite receiver. See [Satellite receiver settings](#satellite-receiver-settings-button) for details
 
 _The HackRF's output is quite noisy and will produce harmonics on each multiple of the base frequency. For example, transmitting on 200 MHz will generate harmonics of that signal on 400, 600, 800 MHz and so on. This can be exploited in FM transmissions to receive on frequencies higher than those officially supported by the device._ **Be aware that this can cause interference unless sufficient filtering is applied to the transmission chain.**
 
@@ -204,7 +204,7 @@ Specifies the region to use when downloading Ceefax pages. This affects page 100
 **Theme**\
 Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](./FlatLaf-support) is available, you can choose it here.
 
-**[Satellite receiver settings button](#satellite-receiver-settings-button)**
+**[Satellite receiver settings](#satellite-receiver-settings-button)**
 
 **Reset all settings**\
 Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
