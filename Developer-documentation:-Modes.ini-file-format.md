@@ -139,17 +139,25 @@ Specifies if ACP (Macrovision) is supported
 **scrambling**\
 Specifies if video scrambling is supported
 
-## Band plan sections
+Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections in bandplans.ini (or Modes.ini if the file format is version 4.x or earlier) should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**.
 
-Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**. Releases before 2022-10-19 will only read the **uhf** and **vhf** settings; the others will be ignored. Releases before 2023-01-15 only support frequencies up to 2,147,483,647 Hz (2.147 GHz) due to a bug and will not process a band plan with a frequency higher than this.
+2024-10-30 introduced a new way of handling satellite band plans. The previous method was to save the converted intermediate frequencies (IFs) as a region in Modes.ini. However this became more complex when the plan was then duplicated to include harmonic frequencies. In response to this, the new format was designed. Instead of defining the band plan as a UHF plan, the new **sat** option is used instead. Internally, this is still the UHF setting, but with special handling. The frequencies stored in the band plan should be the true satellite frequencies rather than the IFs. hacktv-gui will then calculate the correct frequency to send to hacktv, based on the settings defined under the "Satellite receiver settings" page. Like with the other options, additional plans can be added using the values **sat2** to **sat5**.
 
-There are two settings supported in these sections.
+## bandplans.ini
+In releases prior to 2024-10-30, the band plans were contained at the bottom of Modes.ini. From then on, they are now contained in a new file called bandplans.ini. The format is largely unchanged, except for how satellite frequencies are defined.
+
+Releases before 2022-10-19 will only read the **uhf** and **vhf** settings; the others will be ignored. Releases before 2023-01-15 only support frequencies up to 2,147,483,647 Hz (2.147 GHz) due to a bug and will not process a band plan with a frequency higher than this.
+
+There are three settings supported in these sections.
 
 **region** (text string)\
 Specifies a text description of the band plan that is shown in the RF Options frame on the Output tab. Omission of this setting will result in the section name being displayed, so it’s highly recommended to populate this.
 
 **chid** (text string)\
 Specifies the name of a section that contains MAC channel IDs for this mode. This is only supported on MAC modes and will be ignored otherwise. This setting is optional.
+
+**lo** (long value)\
+Specifies the local oscillator frequency (in Hertz) of LNBs designed to receive this band plan. This setting will override the user-defined setting if the reception device is set to "Direct (IF)". This was primarily introduced to help calculate the correct IF for BSB receivers, so should be used in cases where the receiver has a fixed channel plan and cannot be retuned.
 
 Anything else in this section (except comments) will be interpreted as follows.
 
