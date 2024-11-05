@@ -1,18 +1,31 @@
 This document outlines the format of the Modes.ini file used by hacktv-gui.
 
-Modes.ini was introduced in release 2021-08-02. This file contains all of the video modes, scrambling systems, logos, test cards, and channel band plans. Previously, these values were hard-coded into the Java binaries and couldn’t be edited without recompiling from source. There are three possible sources of the Modes.ini file: 
+Modes.ini was introduced in release 2021-08-02. This file contains all of the video modes, scrambling systems, logos, test cards, and channel band plans. Previously, these values were hard-coded into the Java binaries and couldn’t be edited without recompiling from source. From the 2024-10-30 release, the file was split in two for ease of maintenance, named fsphil.ini or captainjack.ini, and bandplans.ini. The latter (as the name suggests) contains the band plans while the former contains everything else, depending on the hacktv build in use.
+
+There are three possible sources of the Modes.ini file: 
 
 - External, in the same directory as hacktv-gui.jar
 - Online, from (depending on the build/fork in use):
 
-  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/fsphil/Modes.ini>
+  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/fsphil.ini>
 
   or
 
-  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/CaptainJack/Modes.ini>
-- Internal, inside the hacktv-gui.jar file at com/steeviebops/resources/fsphil/Modes.ini or com/steeviebops/resources/CaptainJack/Modes.ini
+  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/captainjack.ini>
 
-hacktv-gui will check for the file in the order above. If the “Always use local copy of Modes.ini” option is enabled on the GUI settings tab, the online file is skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
+  and
+
+  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/bandplans.ini>
+
+- Internal, inside the hacktv-gui.jar file at:
+
+  com/steeviebops/resources/fsphil.ini or com/steeviebops/resources/captainjack.ini
+
+  and
+
+  com/steeviebops/resources/bandplans.ini
+
+hacktv-gui will check for the files in the order above. If the “Always use local copy of modes files” option is enabled on the GUI settings tab, the online files are skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
 
 - The file itself is in a standard INI format, with ‘[sections]’ that contain ‘**setting**=***value***’ options.
 - Most characters should be allowed in settings, with the exception of the backslash, square brackets, semicolon or the equals symbol. Values can contain anything except a semicolon, which is treated as the start of a comment. Use of special characters in section names, with the exception of the dash or underscore, should be avoided as this is untested.
@@ -24,7 +37,7 @@ This document outlines the sections and their supported options. Section names a
 ## [Modes.ini] section
 
 **FileVersion** (text string)\
-This is for information only and is displayed in the About box of hacktv-gui. Allows for version tracking. This setting is optional.
+This is for information only and is displayed in the About box of hacktv-gui. This setting is optional, however, 2024-10-30 and later will use this to determine if the file is of the older, combined format (4.x or earlier), or the new split format without band plans (5.0 and later).
 
 ## [videomodes] section
 
