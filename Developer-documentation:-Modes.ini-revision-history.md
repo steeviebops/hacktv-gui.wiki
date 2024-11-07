@@ -45,6 +45,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.13 - Enabled A2 Stereo on PAL-I
 
+4.14 - Add Sky New Zealand VideoCrypt modes
+
 ***
 
 ## Captain Jack Modes.ini (version 2.0 to 4.x)
@@ -127,6 +129,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 5.0:
 - Split Modes.ini into two files - captainjack.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
 - Added "sat" option for satellite band plans in the new format.
+
+5.1 - Add Sky New Zealand VideoCrypt modes
 
 ## bandplans.ini
 1.0:
