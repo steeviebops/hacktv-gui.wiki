@@ -45,8 +45,6 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 4.13 - Enabled A2 Stereo on PAL-I
 
-4.14 - Add Sky New Zealand VideoCrypt modes
-
 ***
 
 ## Captain Jack Modes.ini (version 2.0 to 4.x)
@@ -119,6 +117,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 4.12 - Enabled A2 Stereo option for NTSC-M (Korean stereo)
 
 4.13 - Enabled A2 Stereo on PAL-I
+
+4.14 - Add Sky New Zealand VideoCrypt modes
 
 ## fsphil.ini (version 5.0 and later)
 5.0:
