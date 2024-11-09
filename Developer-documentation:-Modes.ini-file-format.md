@@ -73,6 +73,8 @@ ctv=EuroCrypt M (CTV card)
 tvplus=EuroCrypt M (TV Plus card)
 </pre>
 
+In addition to the sections above, 2024-11-09 and later make use of two new sections, named [emm_modes_vc1] and [emm_modes_vc2]. These sections contain a list (in setting=value) format of VideoCrypt keys which support EMMs (which hacktv can use to switch on or off a smartcard). The mode name must match that defined in the [videocrypt] or [videocrypt2] sections respectively. For example, adding ‘**sky07**=***1***’ to [emm_modes_vc1] will enable the EMM options for the sky07 key of VideoCrypt I. This section currently applies to Captain Jack's fork only, it is ignored in fsphil mode.
+
 ## [logos] section
 
 This section contains a list of settings used by the --logo parameter in Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build. As with the scrambling systems mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. An example is shown below.
