@@ -218,7 +218,8 @@ This specifies the channel number selected in the hacktv-gui interface. If this 
 This specifies the band plan (region) that was selected in the region dropdown on the Output tab. The value of the setting is the section name in Modes.ini that corresponds with the selected item.
 
 **13digitprefix** (text string)\
-hacktv only requires digits 5-12 but hacktv-gui shows the full card number for cosmetic purposes. If a 13-digit card number is specified, this specifies the first four digits of the card. It calculates the last digit (the check digit) based on digits 5-12 using the Luhn algorithm.
+**This option has been deprecated as of the 2024-11-19 release. New save files won't use it, but existing files will still be read.**\
+hacktv only requires digits 5-12 but hacktv-gui shows the full card number for cosmetic purposes. If a 13-digit card number was specified, this specified the first four digits of the card. It calculated the last digit (the check digit) based on digits 5-12 using the Luhn algorithm.
 
 **playlist** (Boolean value)\
 Setting this value to 1 will instruct hacktv-gui to use the playlist specified in the [playlist] section. In this case, the **source** value in the [hacktv] section is ignored and this is processed instead.
