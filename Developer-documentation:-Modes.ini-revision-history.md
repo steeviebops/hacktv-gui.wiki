@@ -132,10 +132,10 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 5.1 - Added Sky New Zealand VideoCrypt modes
 
-5.2 - Added new "emm_modes_vc1" and "emm_modes_vc2" sections to define the supported VideoCrypt EMM modes
+~~5.2 - Added new "emm_modes_vc1" and "emm_modes_vc2" sections to define the supported VideoCrypt EMM modes~~ **Reverted**
 
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
-- Added Astra and BSB band plans using the true Ku frequency as a reference, rather than the IF.
+- Added Astra and BSB band plans using the original Ku frequency as a reference, rather than the IF.
 - Enabled channel B14 in System A (405 line) band plan.
