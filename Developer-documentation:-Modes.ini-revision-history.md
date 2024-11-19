@@ -132,7 +132,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 5.1 - Added Sky New Zealand VideoCrypt modes
 
-~~5.2 - Added new "emm_modes_vc1" and "emm_modes_vc2" sections to define the supported VideoCrypt EMM modes~~ **Reverted**
+~~5.2 - Added new "emm_modes_vc1" and "emm_modes_vc2" sections to define the supported VideoCrypt EMM modes~~ **This change has been reverted, so this version has been withdrawn and reverted to 5.1.**
 
 ## bandplans.ini
 1.0:
