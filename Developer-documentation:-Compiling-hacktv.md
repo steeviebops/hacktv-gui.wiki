@@ -58,11 +58,7 @@ cd hacktv/src
 Fedora:
 
 ```
-sudo dnf install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf install ffmpeg
-sudo dnf install git make libtool mingw64-gcc mingw64-gcc-c++ mingw64-winpthreads-static mingw64-pkg-config cmake yasm nasm patch
-sudo dnf install hackrf-devel osmo-fl2k-devel SoapySDR-devel ffmpeg-devel
+sudo dnf install git make libtool mingw64-gcc mingw64-gcc-c++ mingw64-winpthreads-static mingw64-pkg-config cmake yasm nasm patch gettext-devel
 git clone https://github.com/captainjack64/hacktv.git
 cd hacktv/src
 ./build_win64.sh
