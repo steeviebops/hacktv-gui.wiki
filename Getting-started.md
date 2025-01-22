@@ -39,7 +39,7 @@ Once the JRE is installed, you will need a copy of hacktv. You can download a pr
 fsphil: https://download.bops.ie/hacktv/fsphil.zip<br>
 Captain Jack: https://download.bops.ie/hacktv/captainjack.zip
 <br><br>
-This Windows build is maintained by myself and may not be fully up to date, but I try to keep up with updates. Once downloaded, save it in a known location, the same folder as the hacktv-gui.jar file is fine.
+This Windows build is maintained by myself and (all going well!) is updated automatically within two hours of a new commit becoming available. Once downloaded, save it in a known location, the same folder as the hacktv-gui.jar file is fine.
 
 To run hacktv-gui, just double-click the hacktv-gui.jar file.
 
