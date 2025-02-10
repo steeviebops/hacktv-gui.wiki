@@ -88,7 +88,7 @@ canal+=Canal+
 
 ## [testcards] section
 
-This section contains a list of 625-line test cards used by Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build, which only supports colour bars at present. As with some other sections mentioned above, the setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. The test: prefix is appended automatically and should not be entered in the setting name. An example is shown below.
+This section contains a list of 625-line test cards used by Captain Jack’s fork of hacktv. It is ignored if using fsphil’s build, which only supports colour bars at present. As with some other sections mentioned above, the setting name is the parameter that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus. The test: prefix is appended automatically and should not be entered in the setting name. An example is shown below.
 
 <pre>
 [testcards]
@@ -99,7 +99,32 @@ ueitm=UEIT (Soviet)
 fubk=FuBK
 </pre>
 
-As of 2022-11-21, hacktv-gui now supports the ability to use test cards for any line count. This is possible by appending the line count to the section name, for example, [testcards525] will define a list of 525-line cards. This is, of course, dependent on your copy of hacktv supporting them but it's here if you need it!
+## [testpatterns*] sections
+These sections contains a list of test patterns used by the Matt's TV Barn fork of hacktv. It is ignored if using any other build. The section name is defined as follows: [testpatterns_x_y], where _x_ is the line count and _y_ is the colour system. Examples are [testsignals_625_pal], [testsignals_525_ntsc] and [testsignals_625_secam].
+
+As with some other sections mentioned above, the setting name is the parameter that will be passed to hacktv, while the value is an array of values as follows:
+
+**_friendlyname,filename,textsupport,samplerate_**
+
+* **_friendlyname_** is the friendly name used in the GUI drop-down menus.
+* **_filename_** is the filename of the data file that contains the pattern. The existence of this file is checked when the modes file is being parsed. If the file doesn't exist, the entry is skipped. If the filename is omitted, the entry is treated as an internal hacktv test pattern (with the test: prefix) and not an emulated Philips pattern.
+* **_textsupport_** is an integer value which specifies whether the pattern supports text insertion (e.g. station ID or clock). 0 for no, 1 for yes. If omitted, the default value of 0 is used.
+* **_samplerate_** is an integer or double (decimal) value which specifies the sample rate (or pixel rate) in MHz that the pattern is rendered with. If omitted, the default value of 13.5 will be used.
+
+An example is shown below.
+
+<pre>
+[testsignals_625_pal]
+colourbars=Colour bars
+cbar=EBU colour bars,ebu_cbar_pal.bin,0
+philips4x3=Philips 4:3,philips_4x3_pal.bin,1
+philips16x9=Philips 16:9,philips_16x9_pal.bin,1
+fubk4x3=FuBK 4:3,fubk_4x3.bin,1
+fubk16x9=FuBK 16:9,fubk_16x9_pal.bin,1
+philipsih=Indian Head,philips_indian_head.bin,0,20
+pulseandbar=Pulse and bar,pulse_bar_pal.bin,0
+sinxx=Sinx/x,sin_x_x_pal.bin,0
+</pre>
 
 ## Video mode sections
 
