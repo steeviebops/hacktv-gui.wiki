@@ -125,6 +125,11 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Split Modes.ini into two files - fsphil.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
 - Added "sat" option for satellite band plans in the new format.
 
+5.2:
+
+- Added new testpatterns sections for the emulated Philips test patterns in the fork developed by the author of the Matt's TV Barn YouTube channel. (https://github.com/inaxeon/hacktv)
+- Changed 16 MHz sample rates to 15 MHz (VSB/FM) or 13.5 MHz (baseband) due to known issues on 16 MHz with some HackRF revisions.
+
 ## captainjack.ini (version 5.0 and later)
 5.0:
 - Split Modes.ini into two files - captainjack.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
@@ -132,7 +137,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 5.1 - Added Sky New Zealand VideoCrypt modes
 
-~~5.2 - Added new "emm_modes_vc1" and "emm_modes_vc2" sections to define the supported VideoCrypt EMM modes~~ **This change has been reverted, so this version has been withdrawn and reverted to 5.1.**
+5.2 - Changed 16 MHz sample rates to 15 MHz (VSB/FM) or 13.5 MHz (baseband) due to known issues on 16 MHz with some HackRF revisions.
 
 ## bandplans.ini
 1.0:
