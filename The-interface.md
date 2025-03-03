@@ -7,6 +7,7 @@ The main window is divided into tabs. The available options will depend on the b
 [Scrambling tab](#scrambling-tab)\
 [GUI Settings tab](#gui-settings-tab)\
 [Satellite receiver settings button](#satellite-receiver-settings-button)\
+[Test signal settings](#test-signal-settings)\
 [Console output pane](#console-output)\
 [Menu bar](#menu-bar)
 
