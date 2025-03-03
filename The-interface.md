@@ -244,7 +244,7 @@ Clicking the Settings button on the Source tab (if available) will present the d
 The **Text fields** panel contains two text fields which correspond to the empty black spaces on the Philips and FuBK patterns. On the former, these are at the top and bottom of the circle pattern, while on the latter they are in the centre, divided by the centre line. Any text entered here will be displayed on the test pattern.
 
 The character limits for these patterns are as follows:
-| Pattern      |Top/Left limit        |  Bottom/right limit |
+| Pattern      |Top/Left limit        |  Bottom/Right limit |
 |--------------|:--------------------:|:-------------------:|
 | Philips 4:3  | 9 (PAL) or 8 (NTSC)  | 13                  |
 | Philips 16:9 | 6                    | 10                  |
