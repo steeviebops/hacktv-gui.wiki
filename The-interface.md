@@ -14,7 +14,9 @@ The main window is divided into tabs. The available options will depend on the b
 \
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Simple M3U files are supported and will populate the playlist with their contents. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each item in the file.
 
-Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the 4:3 and 16:9 Philips patterns (commonly known as PM5544 and PM5644) and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
+Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. 
+- Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the 4:3 and 16:9 Philips patterns (commonly known as PM5544 and PM5644) and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
+- If your copy of hacktv supports additional test signals, a Settings button will appear to the right of the drop-down menu. See **[Test signal settings](#test-signal-settings)** for details.
 
 hacktv-gui also has basic support for yt-dlp (youtube-dl is no longer supported as of the 2023-01-05 release). If a YouTube URL is entered, you will be prompted to use yt-dlp to stream the video. If you want to use another streaming website that is supported by yt-dlp, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use yt-dlp to stream the video as normal.
 
@@ -233,6 +235,23 @@ This combobox has four options:
 The Astra PAL-FM transmission spec called for a 16 MHz deviation. However, due to the limitations of the HackRF, it's only possible to get up to about 10 or 11 MHz, which results in a dull picture. We can get around this by exploiting the leaky nature of a HackRF to pick up a signal on a second, or subsequent, harmonic. The hacktv team [discovered](https://www.youtube.com/watch?v=tixxKmEAjws) that transmitting a signal at half the Ku band frequency (e.g. 5.659 GHz) with 8 MHz deviation, will produce a harmonic at the intended frequency (e.g. 11.318 GHz) at full 16 MHz deviation. I took this one step further, and discovered that it is possible to [pick up a signal on the fourth harmonic using a Ka band LNB](https://www.youtube.com/watch?v=-BMcWe4XRsY). In this case, transmitting at 4 MHz deviation produces an equivalent of 16 MHz on the fourth harmonic.
 
 Select the harmonic that you plan to use, and the output frequency will be altered accordingly.
+
+## Test signal settings
+![image](https://github.com/user-attachments/assets/d5734f13-66e6-4501-8f45-9d9de3e6e5f1)
+
+Clicking the Settings button on the Source tab (if available) will present the dialogue box shown above. From here, you can specify the location of the test signal files, as well as to configure options specific to the Philips and FuBK patterns. If this path is undefined or incorrect, the drop-down menu to the left of the Settings button will be greyed out and unavailable.
+
+The **Text fields** panel contains two text fields which correspond to the empty black spaces on the Philips and FuBK patterns. On the former, these are at the top and bottom of the circle pattern, while on the latter they are in the centre, divided by the centre line. Any text entered here will be displayed on the test pattern.
+
+The character limits for these patterns are as follows:
+| Pattern      |Top/Left limit        |  Bottom/right limit |
+|--------------|:--------------------:|:-------------------:|
+| Philips 4:3  | 9 (PAL) or 8 (NTSC)  | 13                  |
+| Philips 16:9 | 6                    | 10                  |
+| FuBK 4:3     | 8                    | 8                   |
+| FuBK 16:9    | 6                    | 6                   |
+
+The **Clock options** panel specifies whether the Philips or FuBK pattern should display the current time, time and date, or neither.
 
 ## Console output
 Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
