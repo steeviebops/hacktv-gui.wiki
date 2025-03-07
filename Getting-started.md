@@ -32,6 +32,8 @@ To run hacktv-gui, run either the command below from the directory where hacktv-
 ## Windows installation
 For Windows, support is more limited. Some features are unavailable, but most of it works just fine.
 <br><br>
+**The easiest way to get hacktv-gui running on Windows is to use the installer, found here: https://github.com/steeviebops/hacktv-gui-installer/releases/latest/. The information below is provided for reference.**
+
 You will need to download the JRE from https://adoptium.net/temurin/releases/?os=windows&package=jre&version=17. Installation is simple, download the MSI and double-click it.
 <br><br>
 Once the JRE is installed, you will need a copy of hacktv. You can download a pre-compiled build from the GUI Settings tab in the GUI application. Alternatively, you can download them from below:
