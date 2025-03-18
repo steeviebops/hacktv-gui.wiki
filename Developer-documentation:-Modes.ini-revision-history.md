@@ -139,6 +139,8 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 5.2 - Changed 16 MHz sample rates to 15 MHz (VSB/FM) or 13.5 MHz (baseband) due to known issues on 16 MHz with some HackRF revisions.
 
+5.3 - Added Sportscast card option
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
