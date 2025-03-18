@@ -1,6 +1,7 @@
+These instructions are for Captain Jack's fork as this needs the most pre-requisites, but will work fine with other builds too.
 
 ## Compiling hacktv for Linux
-If your distro doesn't have a package, or you want the latest features, you will need to be compile hacktv from source. Below are some examples of how to compile it, and the pre-requisites required.
+If your distro doesn't have a package, or you want the latest features, you will need to compile hacktv from source. Below are some examples of how to compile it, and the pre-requisites required.
 
 Debian and derivatives:<br>
 
@@ -165,3 +166,20 @@ This issue is most likely to occur on distros with the GCC 14 compiler, and is d
      #else /* not __STDC__ */
      extern int getopt ();
     ```
+
+## Compiling hacktv for MacOS
+First, you'll need to install the MacOS developer tools. The quickest way to do this is to run git from the Terminal. If the tools are not installed, you'll be prompted to install them.
+
+Secondly, you'll need <a href="https://brew.sh/">Homebrew</a> installed.
+
+Once installed, run the following:
+```
+brew install pkgconf ffmpeg hackrf freetype
+git clone https://github.com/captainjack64/hacktv.git
+cd hacktv/src
+make
+make install
+```
+This will install hacktv to /usr/local/bin.
+
+freetype is only required for Captain Jack's fork, it can be left out if not using it.
