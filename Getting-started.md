@@ -21,7 +21,7 @@ You'll also need a copy of hacktv. For Debian-based Linux distros, you can insta
 `sudo apt update`<br>
 `sudo apt install hacktv`
 
-For other distros, or if you want the latest features, you may need to compile hacktv from source, see [here]('compiling-hacktv-for-linux) for instructions.
+For other distros, or if you want the latest features, you may need to compile hacktv from source, see <a href="https://github.com/steeviebops/hacktv-gui/wiki/Developer-documentation%3A-Compiling-hacktv">here</a> for instructions.
 
 **Note:** hacktv-gui, by default, looks in the /usr/local/bin directory for hacktv, which is where it will go if compiled from source. If not found there, it will look in /usr/bin instead; this is where the package manager will install it.
 
@@ -47,7 +47,7 @@ To run hacktv-gui, just double-click the hacktv-gui.jar file.
 
 ## MacOS installation
 _**This section is incomplete**_<br>
-MacOS is a hybrid of the two above. You can download the JRE from https://adoptium.net/temurin/releases/?os=mac&package=jre&version=17. Unfortunately, hacktv is not available as a binary on MacOS so has to be compiled from source.
+MacOS is a hybrid of the two above. You can download the JRE from https://adoptium.net/temurin/releases/?os=mac&package=jre&version=17. Unfortunately, hacktv is not available as a binary on MacOS so has to be compiled from source, see <a href="https://github.com/steeviebops/hacktv-gui/wiki/Developer-documentation%3A-Compiling-hacktv">here</a> for instructions.
 
 ## YouTube support
 To use yt-dlp features such as streaming videos directly from YouTube, a copy of yt-dlp (https://github.com/yt-dlp/yt-dlp/releases/) is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
