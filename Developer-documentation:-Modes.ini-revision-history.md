@@ -126,9 +126,14 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added "sat" option for satellite band plans in the new format.
 
 5.2:
-
 - Added new testpatterns sections for the emulated Philips test patterns in the fork developed by the author of the Matt's TV Barn YouTube channel. (https://github.com/inaxeon/hacktv)
 - Changed 16 MHz sample rates to 15 MHz (VSB/FM) or 13.5 MHz (baseband) due to known issues on 16 MHz with some HackRF revisions.
+
+5.4 - Enabled NICAM for SECAM B/G
+
+5.5:
+- Added all EuroCrypt modes from Captain Jack's fork
+- Changed the display name of the built-in hacktv colour bars to differentiate it from the Philips-emulated patterns
 
 ## captainjack.ini (version 5.0 and later)
 5.0:
@@ -142,10 +147,6 @@ This page contains the revision history of Modes.ini. This was originally contai
 5.3 - Added Sportscast card option
 
 5.4 - Enabled NICAM for SECAM B/G
-
-5.5:
-- Added all EuroCrypt modes from Captain Jack's fork
-- Changed the display name of the built-in hacktv colour bars to differentiate it from the Philips-emulated patterns
 
 ## bandplans.ini
 1.0:
