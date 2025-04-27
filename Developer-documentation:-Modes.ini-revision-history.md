@@ -141,6 +141,12 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 5.3 - Added Sportscast card option
 
+5.4 - Enabled NICAM for SECAM B/G
+
+5.5:
+- Added all EuroCrypt modes from Captain Jack's fork
+- Changed the display name of the built-in hacktv colour bars to differentiate it from the Philips-emulated patterns
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
