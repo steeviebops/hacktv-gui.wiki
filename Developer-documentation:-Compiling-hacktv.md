@@ -1,7 +1,7 @@
-These instructions are for Captain Jack's fork as this needs the most pre-requisites, but will work fine with other builds too.
+These instructions are for Captain Jack's fork as this needs the most dependencies, but will work fine with other builds too.
 
 ## Compiling hacktv for Linux
-If your distro doesn't have a package, or you want the latest features, you will need to compile hacktv from source. Below are some examples of how to compile it, and the pre-requisites required.
+If your distro doesn't have a package, or you want the latest features, you will need to compile hacktv from source. Below are some examples of how to compile it, and the dependencies required.
 
 Debian and derivatives (including SoapySDR and osmo-fl2k libraries):<br>
 
