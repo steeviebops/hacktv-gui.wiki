@@ -3,11 +3,11 @@ These instructions are for Captain Jack's fork as this needs the most pre-requis
 ## Compiling hacktv for Linux
 If your distro doesn't have a package, or you want the latest features, you will need to compile hacktv from source. Below are some examples of how to compile it, and the pre-requisites required.
 
-Debian and derivatives:<br>
+Debian and derivatives (including SoapySDR and osmo-fl2k libraries):<br>
 
 ```
 sudo apt update
-sudo apt install libc-dev g++ build-essential git cmake hackrf libhackrf-dev libavutil-dev libavdevice-dev libswresample-dev libswscale-dev libavformat-dev libavcodec-dev libfreetype6-dev
+sudo apt install git make gcc pkg-config libhackrf-dev libosmo-fl2k-dev libsoapysdr-dev libusb-1.0-0-dev libavutil-dev libavdevice-dev libswresample-dev libswscale-dev libavformat-dev libavcodec-dev libfreetype6-dev
 git clone https://github.com/captainjack64/hacktv.git
 cd hacktv/src
 make
@@ -25,35 +25,6 @@ make
 sudo make install
 ```
 This will install hacktv to /usr/local/bin.
-
-
-
-### SoapySDR
-If you need SoapySDR or fl2k support, you will need to compile these before building hacktv.
-
-```
-git clone https://github.com/pothosware/SoapySDR.git
-mkdir SoapySDR/build
-cd SoapySDR/build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DPYTHON_INSTALL_DIR=/usr/lib/python3.8/dist-packages
-make -j4
-sudo make install
-sudo ldconfig
-SoapySDRUtil --info
-```
-
-### osmo-fl2k (for FL2000-based VGA adapters)
-
-```
-sudo apt-get install libusb-1.0-0-dev
-git clone https://gitea.osmocom.org/sdr/osmo-fl2k.git
-mkdir osmo-fl2k/build
-cd osmo-fl2k/build
-cmake ../ -DINSTALL_UDEV_RULES=ON
-make -j 3
-sudo make install
-sudo ldconfig
-```
 
 ## Compiling hacktv for Windows
 Compiling hacktv for Windows isn't essential, because you can download it from the GUI Settings tab in hacktv-gui. But if you want to do it, here's how. You'll still need some form of Linux, such as Ubuntu or Windows Subsystem for Linux (WSL). Older versions of Fedora will not work but Fedora 40 has been tested and works, albeit with an issue with osmo-fl2k as mentioned below.
