@@ -203,7 +203,6 @@ Disables the automatic checking for updates when the application starts up. You 
 
 **Ceefax (NMS) region**\
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.\
-**This option was disabled in the 2024-10-30 release. The data required to make use of it is currently unavailable. It may return in future.**
 
 **Theme**\
 Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](./FlatLaf-support) is available, you can choose it here.
