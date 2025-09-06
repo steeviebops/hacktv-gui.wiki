@@ -53,7 +53,7 @@ This will produce a hacktv.exe file in the hacktv directory that was created by 
 
 You may encounter some of the following errors when compiling for Windows using the build_win64.sh build script. You can use the helper script at https://github.com/steeviebops/hacktv-windows-build-helpers to automatically patch the issues mentioned below.
 
-1. **Compile error (among others) during final hacktv stage: _mac.c:524:9: error: implicit declaration of function 'localtime_r'; did you mean 'localtime_s'?_**<br>
+<!--1. **Compile error (among others) during final hacktv stage: _mac.c:524:9: error: implicit declaration of function 'localtime_r'; did you mean 'localtime_s'?_**<br>
 This error is due to a difference in how Windows expects the localtime function to be handled. Captain Jack's fork already has a fix in place for this, but not fsphil's, so the following change should be made to mac.c. The fix has been added as a conditional statement, so the code change will not affect the ability to compile for non-Windows systems.
     
     Original code (circa line 523 at time of writing):
@@ -88,9 +88,9 @@ This error is due to a difference in how Windows expects the localtime function 
 	mjd = 367.0 * (1900 + tm.tm_year)
 	    - (int) (7.0 * (1900 + tm.tm_year + (int) ((1 + tm.tm_mon + 9.0) / 12.0)) / 4.0)
 	    + (int) (275.0 * (1 + tm.tm_mon) / 9.0) + tm.tm_mday - 678987.0;
-    ```
+    ```-->
 
-2. **Compile error during ffmpeg stage: _ERROR: opus not found using pkg-config_**<br>
+1. **Compile error during ffmpeg stage: _ERROR: opus not found using pkg-config_**<br>
 This is most likely to occur on Debian-based distros. It is due to a missing linker flag, and can be resolved as follows.<br><br>
 Edit **src/build_win64.sh** and go to the bottom of the file. You should see a line similar to the following (in the ffmpeg section):<br>
 `--pkg-config=pkg-config --prefix=$PREFIX`<br><br>
@@ -102,7 +102,7 @@ This line should now read:<br>
 `CROSS_HOST=$HOST- make -j4 EXTRA_LDFLAGS="-static -fstack-protector" EXTRA_PKGS="libusb-1.0"`<br><br>
 Save these changes, and hacktv should now compile successfully.
 
-3. **Compile error (among others) during osmo-fl2k stage: _fl2k_fm.c:455:35: error: passing argument 1 of 'getopt_long' makes pointer from integer without a cast_**<br>
+2. **Compile error (among others) during osmo-fl2k stage: _fl2k_fm.c:455:35: error: passing argument 1 of 'getopt_long' makes pointer from integer without a cast_**<br>
 This issue is most likely to occur on distros with the GCC 14 compiler, and is due to a bug in the osmo-fl2k code. fsphil has produced a patch file for this, which I have reproduced below. The easiest way to resolve this is to run the compilation until it fails at this point, and then save the patch below to a file called osmo-fl2k.diff in the hacktv/src directory. Now run the the following commands. If you see the message "patching file getopt.h", then the patch has been successfully applied, and compilation should now work normally on any subsequent attempt.<br>
     ```
     cd build_win64/osmo-fl2k/src/getopt/
