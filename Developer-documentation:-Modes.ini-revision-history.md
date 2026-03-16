@@ -135,6 +135,13 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added all EuroCrypt modes from Captain Jack's fork
 - Changed the display name of the built-in hacktv colour bars to differentiate it from the Philips-emulated patterns
 
+5.6 - Added all Syster modes from Captain Jack's fork
+
+5.7:
+- Added a new option "defaultstereo=none" to NTSC-M. This defaults the mode to mono audio rather than A2 stereo.
+- Fixed incorrect sample rate for Apollo modes.
+- Fixed incorrect line counts on some modes, but this is cosmetic and shouldn't affect anything.
+
 ## captainjack.ini (version 5.0 and later)
 5.0:
 - Split Modes.ini into two files - captainjack.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
@@ -147,6 +154,11 @@ This page contains the revision history of Modes.ini. This was originally contai
 5.3 - Added Sportscast card option
 
 5.4 - Enabled NICAM for SECAM B/G
+
+5.7:
+- Added a new option "defaultstereo=none" to NTSC-M. This defaults the mode to mono audio rather than A2 stereo.
+- Fixed incorrect sample rate for Apollo modes.
+- Fixed incorrect line counts on some modes, but this is cosmetic and shouldn't affect anything.
 
 ## bandplans.ini
 1.0:
