@@ -163,7 +163,7 @@ Specifies if NICAM stereo is supported
 Specifies if A2/Zweikanalton stereo is supported
 
 **defaultstereo**\
-Specifies the default stereo option for this mode. Supported values are ***none*** (defaults to mono), ***nicam*** or ***a2***. 
+Specifies the default stereo option for this mode. Supported values are ***none*** (mono), ***nicam*** or ***a2***. If omitted, the default depends on what the mode supports, in this order: NICAM, A2, Mono.
 
 **teletext**\
 Specifies if teletext is supported
