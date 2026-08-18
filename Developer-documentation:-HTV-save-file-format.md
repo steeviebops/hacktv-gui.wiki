@@ -60,7 +60,8 @@ Embeds an on-screen logo. See Captain Jack’s hacktv’s documentation for the 
 Embeds an on-screen timestamp. 0 = no timestamp, 1 = show timestamp.
 
 **interlace** (Boolean value)\
-0 = do not interlace, 1 = interlace.
+Specifies whether video is updated on every interlaced field instead of every frame.
+0 = disabled 1 = enabled.
 
 **teletext** (text string)\
 Specifies the path of a teletext file or container. Containers (.t42 files) should have the prefix **raw:** (not case sensitive) added to the path.
