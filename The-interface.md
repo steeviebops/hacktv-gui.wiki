@@ -34,7 +34,7 @@ The **Play first** button will use the selected file as the start point in the p
 ## Mode tab
 <img width="611" height="639" alt="2-mode" src="https://github.com/user-attachments/assets/bb10030c-bf93-4c45-a822-0a515490d83b" /><br>
 ### Video mode options
-Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options. Choose a colour system in the list box on the left-hand side and the modes applicable to that system will be populated in the combobox to its right.
+Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options. Choose a colour system in the list box on the left-hand side and the modes applicable to that system will be populated in the combobox to its right. If the mode is non-standard, it will be suffixed with an asterisk. Resting the cursor on the combobox will display a tooltip with additional details about the mode.
 
 The **MAC options** button is only enabled on D-MAC and D2-MAC modes. It presents the following options:
 - **Override channel ID**: MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to E8B5 (BSB's Movie Channel).
