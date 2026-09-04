@@ -144,7 +144,7 @@ This page contains the revision history of Modes.ini. This was originally contai
 
 6.0:
 
-Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections
+Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections will be removed shortly.
 - Added fieldrate, audiomodulation and audiosubcarrier settings, which are used to display these settings on the Mode tab.
 - Added colourmode setting, used to help populate the systems in the list box.
 - Added description setting, used as a tooltip on the mode combobox.
@@ -173,7 +173,7 @@ Major changes to accommodate the new user interface. This file is still backward
 
 6.0:
 
-Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections
+Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections will be removed shortly.
 - Added fieldrate, audiomodulation and audiosubcarrier settings, which are used to display these settings on the Mode tab.
 - Added colourmode setting, used to help populate the systems in the list box.
 - Added description setting, used as a tooltip on the mode combobox.
