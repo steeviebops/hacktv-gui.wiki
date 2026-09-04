@@ -37,7 +37,7 @@ Here, you can specify the video mode that you want to output with. See the [[Vid
 
 Under **Audio options**, you can select the type of audio carrier to generate:
 
-**No audio carrier**: Disable the audio carrier.
+**No carrier**: Disable the audio carrier.
 **Mono**: Generate a standard mono audio carrier.
 **NICAM stereo**: Generate a NICAM digital stereo audio signal.
 **A2 (Zweikanalton) stereo**: Generate an analogue A2 stereo audio signal.
