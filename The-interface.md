@@ -31,24 +31,33 @@ The **Play first** button will use the selected file as the start point in the p
 **Repeat indefinitely** will repeat the selected file or playlist in an endless loop until hacktv is stopped.
 
 ## Mode tab
-![mode_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/6604e5de-664a-45d1-9f33-dc4e1f1cc50f)
+<img width="611" height="639" alt="2-mode" src="https://github.com/user-attachments/assets/bb10030c-bf93-4c45-a822-0a515490d83b" /><br>
 ### Video mode options
-Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options.
+Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options. Choose a colour system in the list box on the left-hand side and the modes applicable to that system will be populated in the combobox to its right.
 
-Deselecting the **Audio enabled** option will disable the audio subcarrier. Some modes may also support stereo audio in either the NICAM or A2/Zweikanalton format and these can be enabled if supported. Enabling stereo audio will increase CPU load.
+Under **Audio options**, you can select the type of audio carrier to generate:
 
-**Disable colour** disables the colour subcarrier. This produces a high quality black and white image without dot crawl artefacts.
+**No audio carrier**: Disable the audio carrier.
+**Mono**: Generate a standard mono audio carrier.
+**NICAM stereo**: Generate a NICAM digital stereo audio signal.
+**A2 (Zweikanalton) stereo**: Generate an analogue A2 stereo audio signal.
 
-**Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa.
+**Sound-In-Syncs**: Enable the generation of sound-in-syncs (SIS) signals. This requires specialised hardware to decode.
 
-**Sample rate** specifies the amount of samples in megahertz. It is best to leave this option as-is unless you have a specific need to change it. High sample rates increase CPU load but produce better image quality. If you experience choppy video (identified by a stream of the letter 'U' in the hacktv output), you may need to experiment with reducing the sample rate to a value that your PC can handle.
+Not all modes support stereo audio. Enabling it will increase CPU load.
+
+**Sample rate** specifies the amount of samples in megahertz. It is best to leave this option as-is unless you have a specific need to change it. High sample rates increase CPU load but can produce better image quality. If you experience choppy video (identified by a stream of the letter 'U' in the hacktv output), you may need to experiment with reducing the sample rate to a value that your PC can handle.
 
 Setting the **pixel rate** will render the image in the specified rate and then resample it to the sample rate above. This is used to compensate for the bandwidth limitations of USB 2.0 SDR units such as the HackRF One. An example of where this would be used is with the VideoCrypt system, which works best with sample rates at a multiple of 14 MHz. A 14 MHz sample rate is too low for a good quality image on PAL-FM as is used on PAL satellite receivers. However a 28 MHz sample rate exceeds the bandwidth capabilities of USB 2.0. Therefore, setting the pixel rate to 28 MHz and the sample rate to 20.25 MHz gives good picture quality without exceeding the available bandwidth of USB 2.0.
 
 **FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM on a standard IF. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported. If using harmonics to pick up the signal via an LNB, each harmonic will increase the received deviation so this needs to be reduced to achieve the best result. Use 8 MHz for Ku band LNBs (second harmonic) or 4 MHz for Ka band LNBs (fourth harmonic). These will deliver a full 16 MHz deviation to the receiver at excellent quality.
 
-**VSB-AM filter** attempts to filter the unwanted lower sideband in order to provide a cleaner signal. This can cause performance issues on some older systems.\
-When an FM mode is enabled, this option will display as **FM video pre-emphasis filter** and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
+Deselecting **Colour** will disable the colour subcarrier. This produces a high quality black and white image without dot crawl artefacts.
+
+**VSB filter** attempts to filter the unwanted lower sideband in order to provide a cleaner signal. This can cause performance issues on some older systems.\
+The related **FM video pre-emphasis filter** option will be available for FM modes, and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
+
+**Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa.
 
 ### VBI options
 **Widescreen signalling (WSS) on line 23**\
