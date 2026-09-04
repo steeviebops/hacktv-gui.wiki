@@ -108,6 +108,45 @@ The **TX amplifier** option enables the transmit amplifier in the HackRF One. Th
 
 This tab contains various options that will affect the output of the selected video file or files.
 
+### Playback options
+**Aspect ratio scaling** specifies how widescreen video files will be displayed on a standard 4:3 screen:
+
+For fsphil's build, the following options are available:
+- **Stretched** will stretch the 16:9 image to fit the screen (default).
+- **Fit** will add black bars to the 16:9 image to preserve the aspect ratio.
+- **Fill** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
+- **None** performs no scaling. You will most likely see an image that has black bars all around, or an image that is zoomed in with missing information on all sides.
+
+For Captain Jack's build, the following options are available:
+- **Stretched** will stretch the 16:9 image to fit the screen (default).
+- **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
+- **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
+
+**Update every field** updates the image on each field instead of each frame. Use this for progressive (50p/60p) material.
+
+**Gamma correction**\
+Overrides the gamma of the output image. Lower values result in a darker image. Decimal values are supported.
+
+**Output level**\
+Overrides the output level of the image. Lower values result in a darker image. Decimal values are supported.
+
+**Adjust volume**\
+Enter a decimal value here to increase or decrease the output volume.
+
+### Captain Jack options
+
+The settings in this panel are only applicable to the Captain Jack build of hacktv.
+
+**Start position** will start the video file at the specified position. For example, specifying 10 will start playback at the 10 minute mark.
+
+**Overlay logo** will overlay an on-screen logo (also known as a DOG or bug). Select the logo from the dropdown menu.
+
+**Overlay subtitles** will display on-screen subtitles if supported. This can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running.
+
+**Overlay timestamp** will overlay a timecode in the bottom left of the screen.
+
+**Downmix 5.1 audio to 2.0** will downmix 5.1 surround sound audio to two-channel stereo. This is recommended if using a 5.1 source and the audio output sounds incomplete.
+
 
 ## Teletext and VBI tab
 <img width="611" height="639" alt="5-teletextvbi" src="https://github.com/user-attachments/assets/13b4f4b9-a691-4dc3-8b63-e95f32bb7155" />
@@ -146,8 +185,8 @@ Adds [VITC](https://en.wikipedia.org/wiki/Vertical_interval_timecode) timecode d
 Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets. This is enabled by default when SECAM is selected (with ID 9 being the default option). This may need to be disabled if using teletext alongside SECAM.
 
 ## Scrambling tab
-![image](https://user-images.githubusercontent.com/63594876/212196890-c3cda57b-20aa-4132-9358-858508c667ed.png)\
-\
+<img width="611" height="639" alt="6-scrambling" src="https://github.com/user-attachments/assets/a8031b02-08d7-4e27-a5a0-656ca9ef4496" />
+
 hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it. These options require additional hardware and/or smart cards to decode successfully.
 
 * **VideoCrypt**\
@@ -162,40 +201,45 @@ A line-shuffle system used by various broadcasters in Western Europe - e.g. Prem
 A line-shuffle variant of VideoCrypt, used by the BBC in the United Kingdom for their overnight BBC Select service. While VideoCrypt-S does support audio inversion, hacktv does not yet support it.
 Compatible with a real BBC Selector box... if you can find one!
 
-* **Discret 11**\
-An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the **Scramble audio** option.
-This is supported in the same access modes as Syster.
+* **Discret**\
+An early scrambling system used in Europe - e.g. Canal+ in France until 1995, and part-time by RAI in Italy on their satellite transmissions. Audio inversion is also supported and can be enabled by selecting the **Scramble audio** option. Two variants (11 and 14) are available.
 
 * **D-MAC/D2-MAC**\
 Like DVB, MAC defines a common scrambling algorithm, supported in both single and double line cut-and-rotate modes. hacktv supports this in free mode with no conditional access. At least two CA systems were in use.\
 EuroCrypt is fully supported. This was a scrambling system used mainly in Scandinavia on D2-MAC systems. Two variants, EuroCrypt M and EuroCrypt S, were in common use and both are supported with real hardware.\
 A large number of cards are supported from a number of Scandinavian broadcasters such as TV1000, FilmNet and NRK.\
 Audio scrambling is also supported and can be enabled by selecting the **Scramble audio** option.\
-EuroCypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
+Eurocypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
-![image](https://github.com/user-attachments/assets/4be18bc0-77ed-452d-945e-4bea0fcfecf7)\
-\
+<img width="611" height="639" alt="7-settings" src="https://github.com/user-attachments/assets/f188efab-fba5-46b6-8bc0-4b58c8f10ad9" />
+
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
-**Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. The **Download** button (Windows only) will allow you to download a pre-compiled Windows binary of hacktv which is ready for use. These builds are maintained by me. You'll be prompted to download either the fsphil or Captain Jack build, see below for details.
+**Path to hacktv** is where you specify the location of the hacktv application. This will default to /usr/local/bin/hacktv on Unix-based systems, and to the application directory on Windows. The **Download** button (Windows only) will allow you to download a pre-compiled Windows binary of hacktv which is ready for use. These builds are maintained by me. You'll be prompted to download the fsphil, Captain Jack or Matt's TV Barn builds, see below for details.
 
-**Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports more features but can be slower to receive updates, whereas the original fsphil build is generally more reliable.
+**Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports some more features but can be slower to receive updates, whereas the original fsphil build is generally more reliable. The Matt's TV Barn build provides genuine test signals from Philips pattern generators, but is otherwise identical to the fsphil build.
 
 **Generate syntax only**\
 Displays the hacktv command line syntax in the status bar without running hacktv. This can be copied and pasted into a command prompt or terminal if desired.
 
-**Always use local copy of modes files (do not download)**\
+**Download updated configuration files automatically**\
 The modes files (fsphil.ini or captainjack.ini, as well as bandplans.ini) are data files that contain the supported video modes, scrambling systems, band plans and some other options. By default, the latest copy is downloaded from the internet when hacktv-gui is started. This ensures that new options are available to you without the need to download a new version of the application. However, if you would prefer to use the internal copies (or a custom-built copy), you can enable this option. This will also suppress the prompt you will receive if such a file is detected in the application directory.
 
-**Do not check for updates on startup**\
-Disables the automatic checking for updates when the application starts up. You can still check for updates manually via the Help menu.
+**Check for updates on startup**\
+Deselect this option to disable the automatic checking for updates when the application starts up. You can still check for updates manually via the Help menu.
 
 **Ceefax (NMS) region**\
 Specifies the region to use when downloading Ceefax pages. This affects page 100, as well as local news and TV listings. The default setting is **Worldwide**, which contains no region-specific data.
 
 **Theme**\
-Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment. In addition, if [FlatLaf](./FlatLaf-support) is available, you can choose it here.
+Changes the appearance (look and feel) of the application. The themes in this list are those that are supported by your Java runtime environment, as well as those provided by FlatLaf. The default setting depends on your operating system:
+
+- Windows: Windows (standard Windows UI)
+- Mac: FlatLaf (macOS Light)
+- Linux: FlatLaf (Light)
+
+Dark mode themes are also available here.
 
 **[Satellite receiver settings](#satellite-receiver-settings-button)**
 
@@ -245,7 +289,7 @@ The character limits for these patterns are as follows:
 The **Clock options** panel specifies whether the Philips or FuBK pattern should display the current time, time and date, or neither.
 
 ## Console output
-Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings.
+Displays the output from hacktv while it is running. This will show information from ffmpeg about the file or stream currently being played, and may also show other messages related to video scrambling systems or status messages. If you notice a stream of the letter 'U' in the hacktv output, and you're experiencing choppy video, this is a sign that your PC is having difficulty with the current settings. If, for any reason, you wish to hide this information, you can click the **Hide console** button at any time.
 
 ## Menu bar
 ### File menu
