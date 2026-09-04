@@ -3,7 +3,6 @@
   * [Supported video modes](./Video-Modes)
   * [Getting started](./Getting-started)
   * [The interface](./The-interface)
-  * [FlatLaf support](./FlatLaf-support)
   * Developer documentation
     * [Compiling hacktv](./Developer-documentation%3A-Compiling-hacktv)
     * [Modes.ini revision history](./Developer-documentation%3A-Modes.ini-revision-history)
