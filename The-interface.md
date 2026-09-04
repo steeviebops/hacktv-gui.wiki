@@ -12,15 +12,15 @@ The main window is divided into tabs. The available options will depend on the b
 [Menu bar](#menu-bar)
 
 ## Source tab and playlist options
-![image](https://github.com/steeviebops/hacktv-gui/assets/63594876/6c173c08-facb-453c-8e68-e30279239222)
-\
+<img width="611" height="639" alt="1-source" src="https://github.com/user-attachments/assets/f9df2f75-2c29-4824-825f-3a2894a68a55" />
+<br><br>
 On the Source tab, you can specify files to add to a playlist. Use a video file on your computer, or an internet stream from HTTP or HTTPS as the video source. RTMP streams may also work but I have not tested this. Any format supported by ffmpeg should work. Simple M3U files are supported and will populate the playlist with their contents. Extended M3U files are also supported; the file text box becomes a drop-down menu which will display each item in the file.
 
-Selecting the **Test card** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. 
+Selecting the **Test signal** radio button will generate a colour bar test card as the video source. It also generates a 1 kHz stereo test tone to the GLITS specification, as was used on BBC One in the 1990s. 
 - Captain Jack's fork supports other test card designs when using a 625-line video mode, such as the 4:3 and 16:9 Philips patterns (commonly known as PM5544 and PM5644) and the Telefunken FuBK. These can be selected from the drop-down menu to the right of the radio button.
 - If your copy of hacktv supports additional test signals, a Settings button will appear to the right of the drop-down menu. See **[Test signal settings](#test-signal-settings)** for details.
 
-hacktv-gui also has basic support for yt-dlp (youtube-dl is no longer supported as of the 2023-01-05 release). If a YouTube URL is entered, you will be prompted to use yt-dlp to stream the video. If you want to use another streaming website that is supported by yt-dlp, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use yt-dlp to stream the video as normal.
+hacktv-gui also has basic support for the yt-dlp downloader. If a YouTube URL is entered, you will be prompted to use yt-dlp to stream the video. If you want to use another streaming website that is supported by yt-dlp, you can force it by prefixing the URL with **ytdl:**. For example, to stream a video from Dailymotion, use `ytdl:https://www.dailymotion.com/video/x88ss1`. You'll then be prompted to use yt-dlp to stream the video as normal.
 
 You can populate the playlist by using the Add button to select one or more files. You can also use a standard M3U file (a simple list of file paths). Use the up or down buttons to sort the playlist to your preference.
 
@@ -29,29 +29,6 @@ The **Play first** button will use the selected file as the start point in the p
 **Randomise playlist** does exactly what it says. The playlist will be shuffled when the **Run hacktv** button is pressed.
 
 **Repeat indefinitely** will repeat the selected file or playlist in an endless loop until hacktv is stopped.
-
-**Interlaced video** updates the image on each field instead of each frame. Use this for progressive (50p/60p) material.
-
-**Overlay timestamp** will overlay a timecode in the bottom left of the screen.
-
-**Subtitles** will display on-screen subtitles if supported. This can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running.
-
-**Start position** will start the video file at the specified position. For example, specifying 10 will start playback at the 10 minute mark.
-
-**Overlay logo** will overlay an on-screen logo (also known as a DOG or bug). Select the logo from the dropdown menu.
-
-**Aspect ratio scaling** specifies how widescreen video files will be displayed on a standard 4:3 screen:
-
-For fsphil's build, the following options are available:
-* **Stretched** will stretch the 16:9 image to fit the screen (default).
-* **Fit** will add black bars to the 16:9 image to preserve the aspect ratio.
-* **Fill** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
-* **None** performs no scaling. You will most likely see an image that has black bars all around, or an image that is zoomed in with missing information on all sides.
-
-For Captain Jack's build, the following options are available:
-* **Stretched** will stretch the 16:9 image to fit the screen (default).
-* **Letterboxed** will add black bars to the 16:9 image to preserve the aspect ratio.
-* **Cropped** will centre the 16:9 image on the full screen. This will display the centre portion of the 16:9 image in the correct aspect ratio, at the expense of losing the left and right sides of the image.
 
 ## Mode tab
 ![mode_202308](https://github.com/steeviebops/hacktv-gui/assets/63594876/6604e5de-664a-45d1-9f33-dc4e1f1cc50f)
