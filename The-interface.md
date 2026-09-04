@@ -187,7 +187,7 @@ Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets. This is
 ## Scrambling tab
 <img width="611" height="639" alt="6-scrambling" src="https://github.com/user-attachments/assets/a8031b02-08d7-4e27-a5a0-656ca9ef4496" />
 
-hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it. These options require additional hardware and/or smart cards to decode successfully.
+hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it. These options require additional hardware and/or smart cards to decode successfully. Some systems support additional features under the **Advanced options** button.
 
 * **VideoCrypt**\
 A line cut-and-rotate system used most notably by Sky Television in the United Kingdom from February 1990 until September 2001. It was also used by Sky New Zealand for terrestrial transmission. VideoCrypt is almost fully supported and is compatible with real hardware and viewing cards. A never-used facility to use dumb memory cards in pay-per-view mode is also supported. Telecom Éireann (Eircom) CallCards are known to work in this mode and are readily available, but require some data to be dumped from the card.\
@@ -212,7 +212,7 @@ Audio scrambling is also supported and can be enabled by selecting the **Scrambl
 Eurocypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
 
 ## GUI settings tab
-<img width="611" height="639" alt="7-settings" src="https://github.com/user-attachments/assets/f188efab-fba5-46b6-8bc0-4b58c8f10ad9" />
+<img width="611" height="639" alt="7-settings" src="https://github.com/user-attachments/assets/8731311d-1b68-4601-8fc7-28d2a2177891" />
 
 The GUI settings tab contains settings which are specific to the GUI. These settings are saved to the Java preferences store and retained on exit.
 
@@ -244,7 +244,7 @@ Dark mode themes are also available here.
 **[Satellite receiver settings](#satellite-receiver-settings-button)**
 
 **Reset all settings**\
-Removes all settings from the Java preferences store and exits the application. This can be used for troubleshooting purposes or as an uninstaller.
+Removes all settings from the Java preferences store and exits the application.
 
 ## Satellite receiver settings button
 ![image](https://github.com/user-attachments/assets/abca7e56-71cf-42b0-b3d8-6e1b60c64223)\
