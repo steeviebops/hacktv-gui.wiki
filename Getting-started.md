@@ -1,22 +1,24 @@
-You can download the GUI from https://github.com/steeviebops/hacktv-gui/releases - you just need the latest hacktv-gui.jar file.
+You can download the GUI from https://github.com/steeviebops/hacktv-gui/releases. 
 
-To use it, you'll need version 11 or later of the Java runtime environment (JRE) and a copy of hacktv. Please select your operating system below for more details:
+Please select your operating system below for more details:
 
 [Linux](#linux-installation)<br>
 [Windows](#windows-installation)<br>
 [MacOS](#macos-installation)<br>
 
 ## Linux installation
-You can use your package manager to install the JRE if you don't already have one. While hacktv-gui only requires version 11 of the JRE, the v11 package has been removed from some package managers. Version 17 has been tested, so this should be a drop-in replacement. On Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can use the commands below to install. 
+Download and extract the hacktv-gui.zip file from the link at the top of this page. 
+
+To use it, you'll need version 21 or later of the Java runtime environment (JRE). You can use your package manager to install the JRE if you don't already have one. On Debian-based Linux distros (e.g. Ubuntu, Linux Mint, Pop!_OS, Zorin, etc), you can use the commands below to install. 
 
 `sudo apt update`<br>
-`sudo apt install openjdk-17-jre`
+`sudo apt install openjdk-21-jre`
 
 For Fedora, the following should work
 
-`sudo dnf install java-11-openjdk.x86_64`
+`sudo dnf install java-21-openjdk.x86_64`
 
-You'll also need a copy of hacktv. For Debian-based Linux distros, you can install a packaged build of hacktv from apt as follows. At the time of writing (January 2024), the packaged build on apt for Debian is from January 2023, so will not contain any features or fixes added after this date.
+You'll also need a copy of hacktv. For Debian-based Linux distros, you can install a packaged build of hacktv from apt as follows. At the time of writing (September 2026), the packaged build on apt for Debian is from February 2025, so will not contain any features or fixes added after this date.
 
 `sudo apt update`<br>
 `sudo apt install hacktv`
@@ -30,24 +32,19 @@ To run hacktv-gui, run either the command below from the directory where hacktv-
 `java -jar hacktv-gui.jar`
 
 ## Windows installation
-For Windows, support is more limited. Some features are unavailable, but most of it works just fine.
-<br><br>
-**The easiest way to get hacktv-gui running on Windows is to use the installer, found here: https://github.com/steeviebops/hacktv-gui-installer/releases/latest/. The information below is provided for reference.**
+Windows users should use the installer that is appropriate to your processor type (x64 or ARM64). No administrator rights are required as it installs to the local user profile by default.
 
-You will need to download the JRE from https://adoptium.net/temurin/releases/?os=windows&package=jre&version=17. Installation is simple, download the MSI and double-click it.
-<br><br>
-Once the JRE is installed, you will need a copy of hacktv. You can download a pre-compiled build from the GUI Settings tab in the GUI application. Alternatively, you can download them from below:
-<br><br>
-fsphil: https://download.bops.ie/hacktv/fsphil.zip<br>
-Captain Jack: https://download.bops.ie/hacktv/captainjack.zip
-<br><br>
-This Windows build is maintained by myself and the download links (all going well!) are updated automatically within two hours of a new commit becoming available. Once downloaded, save it in a known location, the same folder as the hacktv-gui.jar file is fine.
+The installer will give you two options: **Standard installation** or **Portable installation**.
 
-To run hacktv-gui, just double-click the hacktv-gui.jar file.
+- **Standard** will install hacktv-gui to the %appdata% folder for the current user, create Start menu shortcuts, associate files with the .htv extension to hacktv-gui, as well as write uninstall information to the system.
+- **Portable** will only extract the hacktv-gui files to the specified folder. It will not create any shortcuts, file associations or uninstall information. To uninstall it, just delete the folder. If you want to remove all settings too, choose the "Reset settings" button on the GUI Settings tab before deleting.
+
+For Windows, support is more limited. Some features are unavailable, such as SoapySDR support.
 
 ## MacOS installation
-_**This section is incomplete**_<br>
-MacOS is a hybrid of the two above. You can download the JRE from https://adoptium.net/temurin/releases/?os=mac&package=jre&version=17. Unfortunately, hacktv is not available as a binary on MacOS so has to be compiled from source, see <a href="https://github.com/steeviebops/hacktv-gui/wiki/Developer-documentation%3A-Compiling-hacktv">here</a> for instructions.
+Download and extract the hacktv-gui.zip file from the link at the top of this page. 
+
+You can download the JRE from https://adoptium.net/temurin/releases/?os=mac&package=jre&version=21. Choose the correct version for your processor type (Intel or Apple Silicon). Unfortunately, hacktv is not available as a binary on MacOS so has to be compiled from source, see <a href="https://github.com/steeviebops/hacktv-gui/wiki/Developer-documentation%3A-Compiling-hacktv">here</a> for instructions.
 
 ## YouTube support
 To use yt-dlp features such as streaming videos directly from YouTube, a copy of yt-dlp (https://github.com/yt-dlp/yt-dlp/releases/) is required. This can be located either in your system path or placed in the same directory as the hacktv-gui JAR file.
@@ -60,9 +57,10 @@ To use hacktv, you will need the at least one of the following devices:
 - Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
 
 ## Compiling hacktv-gui (optional)
-The GUI itself is created in NetBeans with the Ant build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
+The GUI itself is created in NetBeans with the Maven build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
 
 `git clone https://github.com/steeviebops/hacktv-gui.git`<br>
-`ant -f hacktv-gui -Dnb.internal.action.name=rebuild clean jar`
+`cd hacktv-gui`
+`mvn package`
 
-This should create a hacktv-gui.jar file inside the hacktv-gui/dist directory.
+This should create a hacktv-gui.jar file inside the hacktv-gui/target directory, with its dependencies in the hacktv-gui/target/lib directory.
