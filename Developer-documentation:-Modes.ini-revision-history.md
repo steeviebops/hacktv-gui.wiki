@@ -142,6 +142,17 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Fixed incorrect sample rate for Apollo modes.
 - Fixed incorrect line counts on some modes, but this is cosmetic and shouldn't affect anything.
 
+6.0:
+
+Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections
+- Added fieldrate, audiomodulation and audiosubcarrier settings, which are used to display these settings on the Mode tab.
+- Added colourmode setting, used to help populate the systems in the list box.
+- Added description setting, used as a tooltip on the mode combobox.
+- The videomodes section has been deprecated and is no longer used. Modes are read directly from the INI section names.
+- The colour setting has been deprecated and is no longer used. The new colourmode setting takes its place.
+- The blank setting in the eurocrypt section has been officially deprecated. It hasn't been used since release 2026-04-18, and is now hardcoded into the UI as a non-EuroCrypt option.
+- The lines setting is now mandatory.
+
 ## captainjack.ini (version 5.0 and later)
 5.0:
 - Split Modes.ini into two files - captainjack.ini and bandplans.ini. Only supported on 2024-10-30 and later releases.
@@ -159,6 +170,17 @@ This page contains the revision history of Modes.ini. This was originally contai
 - Added a new option "defaultstereo=none" to NTSC-M. This defaults the mode to mono audio rather than A2 stereo.
 - Fixed incorrect sample rate for Apollo modes.
 - Fixed incorrect line counts on some modes, but this is cosmetic and shouldn't affect anything.
+
+6.0:
+
+Major changes to accommodate the new user interface. This file is still backwards-compatible for now, but deprecated sections
+- Added fieldrate, audiomodulation and audiosubcarrier settings, which are used to display these settings on the Mode tab.
+- Added colourmode setting, used to help populate the systems in the list box.
+- Added description setting, used as a tooltip on the mode combobox.
+- The videomodes section has been deprecated and is no longer used. Modes are read directly from the INI section names.
+- The colour setting has been deprecated and is no longer used. The new colourmode setting takes its place.
+- The blank setting in the eurocrypt section has been officially deprecated. It hasn't been used since release 2026-04-18, and is now hardcoded into the UI as a non-EuroCrypt option.
+- The lines setting is now mandatory.
 
 ## bandplans.ini
 1.0:
