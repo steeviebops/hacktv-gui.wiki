@@ -14,9 +14,7 @@ To use it, you'll need version 21 or later of the Java runtime environment (JRE)
 `sudo apt update`<br>
 `sudo apt install openjdk-21-jre`
 
-For Fedora, the following should work
-
-`sudo dnf install java-21-openjdk.x86_64`
+Supported versions of Fedora should already have a suitable JRE installed.
 
 You'll also need a copy of hacktv. For Debian-based Linux distros, you can install a packaged build of hacktv from apt as follows. At the time of writing (September 2026), the packaged build on apt for Debian is from February 2025, so will not contain any features or fixes added after this date.
 
