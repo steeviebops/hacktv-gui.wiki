@@ -220,6 +220,8 @@ The GUI settings tab contains settings which are specific to the GUI. These sett
 
 **Detected build** will show fsphil or Captain Jack depending on the selected file. Captain Jack's fork supports some more features but can be slower to receive updates, whereas the original fsphil build is generally more reliable. The Matt's TV Barn build provides genuine test signals from Philips pattern generators, but is otherwise identical to the fsphil build.
 
+Most modern builds of hacktv include a version tag, which will be displayed to the right of the build name. This consists of the date of the build (in ISO 8601 yyyy-mm-dd format), as well as the short hash of the Git commit used to build it. It may also contain the tag _dirty_, which means that the source has been modified from the original commit.
+
 **Generate syntax only**\
 Displays the hacktv command line syntax in the status bar without running hacktv. This can be copied and pasted into a command prompt or terminal if desired.
 
