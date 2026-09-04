@@ -35,20 +35,26 @@ The **Play first** button will use the selected file as the start point in the p
 ### Video mode options
 Here, you can specify the video mode that you want to output with. See the [[Video Modes]] page for more details on the available options. Choose a colour system in the list box on the left-hand side and the modes applicable to that system will be populated in the combobox to its right.
 
+The **MAC options** button is only enabled on D-MAC and D2-MAC modes. It presents the following options:
+- **Override channel ID**: MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to E8B5 (BSB's Movie Channel).
+- The other options allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
+
 Under **Audio options**, you can select the type of audio carrier to generate:
 
-**No carrier**: Disable the audio carrier.\
-**Mono**: Generate a standard mono audio carrier.\
-**NICAM stereo**: Generate a NICAM digital stereo audio signal.\
-**A2 (Zweikanalton) stereo**: Generate an analogue A2 stereo audio signal.
-
-**Sound-In-Syncs**: Enable the generation of sound-in-syncs (SIS) signals. This requires specialised hardware to decode.
+- **No carrier**: Disable the audio carrier.
+- **Mono**: Generate a standard mono audio carrier.
+- **NICAM stereo**: Generate a NICAM digital stereo audio signal.
+- **A2 (Zweikanalton) stereo**: Generate an analogue A2 stereo audio signal.
 
 Not all modes support stereo audio. Enabling it will increase CPU load.
 
+**Sound-In-Syncs**\
+Adds Dual Channel SiS to the video signal. Requires a special (professional-grade) decoder, supported on 625 line modes only.
+See https://www.youtube.com/watch?v=K4su9kC0KIs for details.
+
 **Sample rate** specifies the amount of samples in megahertz. It is best to leave this option as-is unless you have a specific need to change it. High sample rates increase CPU load but can produce better image quality. If you experience choppy video (identified by a stream of the letter 'U' in the hacktv output), you may need to experiment with reducing the sample rate to a value that your PC can handle.
 
-Setting the **pixel rate** will render the image in the specified rate and then resample it to the sample rate above. This is used to compensate for the bandwidth limitations of USB 2.0 SDR units such as the HackRF One. An example of where this would be used is with the VideoCrypt system, which works best with sample rates at a multiple of 14 MHz. A 14 MHz sample rate is too low for a good quality image on PAL-FM as is used on PAL satellite receivers. However a 28 MHz sample rate exceeds the bandwidth capabilities of USB 2.0. Therefore, setting the pixel rate to 28 MHz and the sample rate to 20.25 MHz gives good picture quality without exceeding the available bandwidth of USB 2.0.
+Setting the **pixel rate** will render the image in the specified rate and then resample it to the sample rate above. This is only used in certain circumstances, such as resampling a high rate to a lower one that fits within the limits of the output device.
 
 **FM deviation** should be set to 10 MHz on HackRF devices when using PAL-FM on a standard IF. 16 MHz is the Astra standard but this exceeds the bandwidth capabilities of USB 2.0. The image will be darker than normal on 10 MHz so it is advised to use the brightness or contrast control on the receiver to mitigate this if supported. If using harmonics to pick up the signal via an LNB, each harmonic will increase the received deviation so this needs to be reduced to achieve the best result. Use 8 MHz for Ku band LNBs (second harmonic) or 4 MHz for Ka band LNBs (fourth harmonic). These will deliver a full 16 MHz deviation to the receiver at excellent quality.
 
@@ -58,22 +64,6 @@ Deselecting **Colour** will disable the colour subcarrier. This produces a high 
 The related **FM video pre-emphasis filter** option will be available for FM modes, and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
 **Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa. **Swap I/Q samples** has the same effect, but does so by reversing the I and Q channels.
-
-### VBI options
-**Widescreen signalling (WSS) on line 23**\
-Adds data to line 23 of the VBI area which specifies the aspect ratio of the transmitted image. Most widescreen sets should set the aspect ratio to the specified value if supported.
-
-**Macrovision ACP**\
-Enables Advanced Copy Protection (ACP) support. This inserts pulses into the VBI area which interfere with the gain control on most video recorders, preventing the video source from being reliably recorded.
-
-**VITS test signal**\
-Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
-
-**VITC**\
-Adds [VITC](https://en.wikipedia.org/wiki/Vertical_interval_timecode) timecode data to the VBI.
-
-**SECAM field ID**\
-Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets.
 
 ## Output tab
 ![image](https://github.com/user-attachments/assets/0fab45c0-f537-41c0-b4df-316fae440bc1)
@@ -116,9 +106,9 @@ See https://www.youtube.com/watch?v=K4su9kC0KIs for details.
 **Verbose output**\
 Enable verbose output in the hacktv console.
 
-## Teletext tab
-![image](https://user-images.githubusercontent.com/63594876/212196838-1404fa4e-9a6b-4b08-b74b-dffa14d49068.png)\
-\
+## Teletext and VBI tab
+<img width="611" height="639" alt="5-teletextvbi" src="https://github.com/user-attachments/assets/13b4f4b9-a691-4dc3-8b63-e95f32bb7155" />
+
 Teletext is an information service that was used by many European broadcasters from the 1970s. It was discontinued in the United Kingdom following the end of analogue broadcasting in the early 2010s but is still used in some countries. BBC Ceefax is the most well-known service, but other notable services existed.
 
 hacktv supports the insertion of teletext signals into the VBI data on 625-line transmissions using the standard TTI file format. If you have any TTI files on your computer, you can use the Browse button to select a single file, or a directory that contains multiple files. hacktv also supports teletext archive files with a .T42 extension.
@@ -133,10 +123,29 @@ If you don't have any teletext files, you can use the Download button to downloa
 
 One of the major uses of teletext was to provide subtitles. Enable the **Subtitles (page 888)** option to use this on a supported source. Like with the Subtitles option on the Source tab, this can be internal to the video or in a separate SRT file. If the video contains multiple subtitle streams, you can specify the index number of the stream you would like to use. The index numbers can be found in hacktv's output while it is running. Select page 888 to view the subtitles.
 
+### VBI options
+**Widescreen signalling (WSS) on line 23**\
+Adds data to line 23 of the VBI area which specifies the aspect ratio of the transmitted image. Most widescreen sets should set the aspect ratio to the specified value if supported.
+
+**Closed captions (CEA/EIA-608)**\
+Enables closed captioning. Supports 625 line and 525 line modes.
+
+**Advanced Copy Protection (ACP)**\
+Enables Advanced Copy Protection (ACP) support, often known as Macrovision. This inserts pulses into the VBI area which interfere with the gain control on most video recorders, preventing the video source from being reliably recorded.
+
+**VITS**\
+Adds a Vertical Interval Test Signal (<a href="https://en.wikipedia.org/wiki/VIT_signals">VITS</a>) to the VBI area. This is not visible on-screen.
+
+**VITC**\
+Adds [VITC](https://en.wikipedia.org/wiki/Vertical_interval_timecode) timecode data to the VBI.
+
+**SECAM field ID**\
+Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets. This is enabled by default when SECAM is selected (with ID 9 being the default option). This may need to be disabled if using teletext alongside SECAM.
+
 ## Scrambling tab
 ![image](https://user-images.githubusercontent.com/63594876/212196890-c3cda57b-20aa-4132-9358-858508c667ed.png)\
 \
-hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it.
+hacktv supports the following video scrambling systems. When you select a system from the drop-down menu, you can then select an access mode from the drop-down menu beside it. These options require additional hardware and/or smart cards to decode successfully.
 
 * **VideoCrypt**\
 A line cut-and-rotate system used most notably by Sky Television in the United Kingdom from February 1990 until September 2001. It was also used by Sky New Zealand for terrestrial transmission. VideoCrypt is almost fully supported and is compatible with real hardware and viewing cards. A never-used facility to use dumb memory cards in pay-per-view mode is also supported. Telecom Éireann (Eircom) CallCards are known to work in this mode and are readily available, but require some data to be dumped from the card.\
