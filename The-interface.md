@@ -37,9 +37,9 @@ Here, you can specify the video mode that you want to output with. See the [[Vid
 
 Under **Audio options**, you can select the type of audio carrier to generate:
 
-**No carrier**: Disable the audio carrier.
-**Mono**: Generate a standard mono audio carrier.
-**NICAM stereo**: Generate a NICAM digital stereo audio signal.
+**No carrier**: Disable the audio carrier.\
+**Mono**: Generate a standard mono audio carrier.\
+**NICAM stereo**: Generate a NICAM digital stereo audio signal.\
 **A2 (Zweikanalton) stereo**: Generate an analogue A2 stereo audio signal.
 
 **Sound-In-Syncs**: Enable the generation of sound-in-syncs (SIS) signals. This requires specialised hardware to decode.
