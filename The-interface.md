@@ -57,7 +57,7 @@ Deselecting **Colour** will disable the colour subcarrier. This produces a high 
 **VSB filter** attempts to filter the unwanted lower sideband in order to provide a cleaner signal. This can cause performance issues on some older systems.\
 The related **FM video pre-emphasis filter** option will be available for FM modes, and should be enabled if using an analogue satellite receiver. With this option enabled, the video is pre-emphasised using the CCIR-405 specification.
 
-**Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa.
+**Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa. **Swap I/Q samples** has the same effect, but does so by reversing the I and Q channels.
 
 ### VBI options
 **Widescreen signalling (WSS) on line 23**\
@@ -74,14 +74,6 @@ Adds [VITC](https://en.wikipedia.org/wiki/Vertical_interval_timecode) timecode d
 
 **SECAM field ID**\
 Adds "SECAM bottles" to the VBI for compatibility with older SECAM sets.
-
-### MAC options
-The options in this pane are only supported on D-MAC and D2-MAC modes.
-
-**Override channel ID**\
-MAC modes contain a hexadecimal channel ID value which can be used by the receiver’s firmware to identify the channel and display its name on-screen. If not defined, this defaults to E8B5 (BSB's Movie Channel).
-
-The other options allow you to reduce the quality of the audio stream to reduce CPU load. These options should be left at defaults unless you are experiencing dropouts or other performance issues because they will degrade audio quality.
 
 ## Output tab
 ![image](https://github.com/user-attachments/assets/0fab45c0-f537-41c0-b4df-316fae440bc1)
