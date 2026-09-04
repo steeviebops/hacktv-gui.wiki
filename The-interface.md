@@ -3,7 +3,8 @@ The main window is divided into tabs. The available options will depend on the b
 [Source tab and playlist options](#source-tab-and-playlist-options)\
 [Mode tab](#mode-tab)\
 [Output tab](#output-tab)\
-[Teletext tab](#teletext-tab)\
+[Playback tab](#playback-tab)\
+[Teletext and VBI tab](#teletext-and-vbi-tab)\
 [Scrambling tab](#scrambling-tab)\
 [GUI Settings tab](#gui-settings-tab)\
 [Satellite receiver settings button](#satellite-receiver-settings-button)\
@@ -66,7 +67,8 @@ The related **FM video pre-emphasis filter** option will be available for FM mod
 **Invert video** inverts the video polarity, so negatively modulated modes become positively modulated and vice versa. **Swap I/Q samples** has the same effect, but does so by reversing the I and Q channels.
 
 ## Output tab
-![image](https://github.com/user-attachments/assets/0fab45c0-f537-41c0-b4df-316fae440bc1)
+<img width="611" height="639" alt="3-output" src="https://github.com/user-attachments/assets/4e438549-f684-41e2-989e-79e218af4b54" />
+
 ### Frequency and TX options
 hacktv supports the following output devices:
 
@@ -81,30 +83,31 @@ In the **RF options** frame, you can select the frequency or channel that you wa
 
 _The HackRF's output is quite noisy and will produce harmonics on each multiple of the base frequency. For example, transmitting on 200 MHz will generate harmonics of that signal on 400, 600, 800 MHz and so on. This can be exploited in FM transmissions to receive on frequencies higher than those officially supported by the device._ **Be aware that this can cause interference unless sufficient filtering is applied to the transmission chain.**
 
+The **Lock** option will lock the frequency currently specified in the Frequency text box. This prevents it from changing when switching from one video mode to another.
+
+### Other device-specific options
 The **TX gain** option allows you to specify the gain of the transmitter in decibels (dB). The higher the value, the stronger the signal. Valid values are between 0 and 47 dB. You may need higher gain at low VHF frequencies to counteract electro-magnetic interference (EMI).
 
-The **TX RF amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
+The **TX amplifier** option enables the transmit amplifier in the HackRF One. This increases range further.\
 **WARNING: Be extremely careful when enabling this option as it is very easy to permanently damage the amplifier. Do not enable this option if you're connecting a TV or receiver directly to the HackRF One. Additionally, make sure that the transmit aerial does not accidentally touch anything while the amplifier is active as this could cause a short or overload. If picture quality degrades when enabling this option, it's a sure sign that the amplifier has failed.**
 
-### Additional options
-**Gamma correction**\
-Overrides the gamma of the output image. Lower values result in a darker image. Decimal values are supported.
+**HackDAC support** allows the selection of unmodulated (baseband) modes on the HackRF. These are only supported with the <a href="https://github.com/inaxeon/hacktv-hackrf">HackDAC addon board</a>. This option isn't passed to hacktv.
 
-**Output level**\
-Overrides the output level of the image. Lower values result in a darker image. Decimal values are supported.
+**File type** is used when the output device is set to File, and specifies the format of the output file.
 
-**Adjust volume**\
-Does as it says, enter a decimal value here to increase or decrease the output volume.
+**Antenna name** is used when the output device is set to SoapySDR mode.
 
-**Downmix 5.1 audio to 2.0**\
-Downmixes 5.1 surround sound audio to two-channel stereo. This is recommended if using a 5.1 source and the audio output sounds incomplete.
+### FL2000 options
 
-**Sound-In-Syncs**\
-Adds Dual Channel SiS to the video signal. Requires a special decoder, supported on 625 line modes only.\
-See https://www.youtube.com/watch?v=K4su9kC0KIs for details.
+**FL2K audio mode** specifies whether audio is sent over the FL2K device. Supported options are: **None**, **Mono**, **Stereo** (using two outputs), and **S/PDIF**.
 
-**Verbose output**\
-Enable verbose output in the hacktv console.
+**S-Video output** sends an S-Video signal over the FL2K device (Y/C, using two outputs) instead of composite.
+
+## Playback tab
+<img width="611" height="639" alt="4-playback" src="https://github.com/user-attachments/assets/55d61e85-cee4-4d93-ad1f-302bcdceb889" />
+
+This tab contains various options that will affect the output of the selected video file or files.
+
 
 ## Teletext and VBI tab
 <img width="611" height="639" alt="5-teletextvbi" src="https://github.com/user-attachments/assets/13b4f4b9-a691-4dc3-8b63-e95f32bb7155" />
