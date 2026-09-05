@@ -19,7 +19,7 @@ There are three possible sources of the Modes.ini file:
 
 - Internal, inside the hacktv-gui.jar file at:
 
-  ie/bops/resources/fsphil.ini or com/steeviebops/resources/captainjack.ini
+  ie/bops/resources/fsphil.ini or ie/bops/resources/captainjack.ini
 
   and
 
