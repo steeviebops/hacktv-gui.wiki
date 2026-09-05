@@ -7,23 +7,23 @@ There are three possible sources of the Modes.ini file:
 - External, in the same directory as hacktv-gui.jar
 - Online, from (depending on the build/fork in use):
 
-  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/fsphil.ini>
+  <https://download.bops.ie/hacktv-gui/fsphil.ini>
 
   or
 
-  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/captainjack.ini>
+  <https://download.bops.ie/hacktv-gui/captainjack.ini>
 
   and
 
-  <https://raw.githubusercontent.com/steeviebops/hacktv-gui/main/src/com/steeviebops/resources/bandplans.ini>
+  <https://download.bops.ie/hacktv-gui/bandplans.ini>
 
 - Internal, inside the hacktv-gui.jar file at:
 
-  com/steeviebops/resources/fsphil.ini or com/steeviebops/resources/captainjack.ini
+  ie/bops/resources/fsphil.ini or com/steeviebops/resources/captainjack.ini
 
   and
 
-  com/steeviebops/resources/bandplans.ini
+  ie/bops/resources/bandplans.ini
 
 hacktv-gui will check for the files in the order above. If the “Always use local copy of modes files” option is enabled on the GUI settings tab, the online files are skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
 
@@ -37,9 +37,10 @@ This document outlines the sections and their supported options. Section names a
 ## [Modes.ini] section
 
 **FileVersion** (text string)\
-This is for information only and is displayed in the About box of hacktv-gui. This setting is optional, however, 2024-10-30 and later will use this to determine if the file is of the older, combined format (4.x or earlier), or the new split format without band plans (5.0 and later).
+This is displayed in the About box of hacktv-gui. Releases 2024-10-30 and later will use this to determine if the file is of the older, combined format (4.x or earlier), or the new split format without band plans (5.0 and later). 2026-09-05 and later releases require at least version 6.0.
 
 ## [videomodes] section
+**This section has been deprecated in the 2026-09-05 release. Modes are now read directly from the INI file by retrieving a list of its sections. [videomodes] is retained temporarily for backwards compatibility only.**
 
 The [videomodes] section contains the section names of video modes that should be populated. For example, ***pal-fm*** will jump to the [pal-fm] section to read its settings.
 
@@ -58,7 +59,7 @@ mac=d2mac-fm, dmac-fm, d2mac-am, dmac-am, d2mac, dmac
 
 These sections contain video scrambling keys for the system mentioned in the section name. The setting name is the key that will be passed to hacktv, while the value is a friendly name used in the GUI drop-down menus.
 
-Some systems don’t send any parameter to hacktv. Examples include the Syster mode in fsphil’s build, and MAC when no CA (soft scrambling) is in use. Since “=free” isn’t a valid setting in an INI file (and would play havoc with anything trying to read it!) we use the word **blank** as a placeholder. If this is found, the specified setting is passed to hacktv without any parameter.
+Some systems don’t send any parameter to hacktv. Examples include the Syster mode in fsphil's build, MAC when no CA (soft scrambling) is in use, and Discret 14.
 
 Omission of any of these sections will result in that system not being displayed in the drop-down menu. If all systems are omitted, the entire Scrambling tab will be disabled and greyed out. In releases prior to 2023-01-20, omission of any of these sections would trigger an error message if the missing scrambling system was selected, but no harm was done.
 
@@ -66,12 +67,13 @@ An example of this section is shown below.
 
 <pre>
 [eurocrypt]
-blank=No conditional access (free)
-filmnet=EuroCrypt M (FilmNet card)
-tv1000=EuroCrypt M (TV1000 card)
-ctv=EuroCrypt M (CTV card)
-tvplus=EuroCrypt M (TV Plus card)
+bbcprime=BBC Prime (M)
+cplusfr=Canal+ France 4:3 (M)
+cplusfr169=Canal+ France 16:9 (M)
+ctv=CTV (M)
 </pre>
+
+Versions older than 2026-04-18 used a "**blank**" setting as a placeholder for the free access mode. This has been removed, as the free access mode is now hardcoded into the application. If present, this setting will be ignored.
 
 ## [logos] section
 
@@ -134,24 +136,45 @@ The video modes defined in the [videomodes] section have a set of parameters tha
 Optional value. This specifies an alternative identifier for this mode. For example, if defining PAL-B/G, you may want to set the section name as [b], while setting this to ***g*** or vice versa. This has no real purpose at present, except to allow either option to be accepted when hand-crafting HTV files.
 
 **name** (text string)\
-This is a friendly name used in the GUI drop-down menu. Omission of this setting will result in the mode’s parameter being displayed, so it’s highly recommended to specify this from a user experience standpoint.
+This is the display name used in the combobox on the Mode tab. Omission of this setting will result in the mode's parameter being displayed instead.
 
 **lines** (integer)\
-Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes, as well as defining what rasterised test cards are available to the mode. This will default to 525 if not defined.
+Specifies the analogue line count of the video mode. At present, this is used to disable settings not supported in 625-line modes, as well as defining what rasterised test cards are available to the mode. In versions earlier than 2026-09-05, this value would default to 525 if not defined. Since then, it is now mandatory - the entire mode will be skipped if this is not defined.
+
+**fieldrate** (integer)\
+Specifies the field rate of the mode (e.g. 50 or 59.94). This is for information purposes only and is displayed underneath the combobox on the Mode tab.
 
 **modulation** (text string)\
-Supported values are ***vsb***, ***fm*** or ***baseband***. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying ***fm*** will enable the FM deviation and pre-emphasis filter options, while specifying ***baseband*** will disable all RF options. This will default to ***vsb*** (AM) if not defined.
+Supported values are **vsb**, **fm** or **baseband**. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying **fm** will enable the FM deviation and pre-emphasis filter options, while specifying **baseband** will disable all RF options. This will default to ***vsb** (AM) if not defined.
 
-**sr** (integer)\
+**audiomodulation** (text string)\
+Supported values are **am**, **fm**, **digital**, or **none**. This is for information purposes only and is displayed underneath the combobox on the Mode tab.
+
+**audiosubcarrier** (long)\
+Specifies the audio subcarrier frequency in Hertz. This is for information purposes only and is displayed underneath the combobox on the Mode tab.
+
+**sr** (long)\
 Specifies the default sample rate for the specified mode in Hertz. This will default to 16000000 Hz (16 MHz) if not defined.
+
+**defaultstereo** (text string)\
+Supported values are **none** (mono), **nicam** or **a2**. Specifies the default stereo option for this mode. If omitted, the default varies depending on the application version. 2026-09-05 or later will default to **none**. Versions earlier than 2026-09-05 will use a default depending on what the mode supports, in this order: **nicam**, **a2**, **none**.
 
 **uhf** and **vhf** (text string)\
 Specifies the section which contains the UHF and/or VHF band plans for this mode. The specified section will be parsed and its contents populated into the RF Options frame on the Output tab. Setting this value to 0, or not defining it, will disable the radio button for that band.
 
+**description** (text string)\
+Provides a description of the selected mode. This value is optional but, if specified, will be displayed as a tooltip on the mode combobox.
+
 For the values listed below, setting to 1 will enable the option; while 0, or not defined, will disable it.
 
-**colour**\
-Specifies if the “disable colour” (--nocolour) setting is supported
+**nonstandard**\
+Specifies that the mode is a non-standard variant that was not used in official broadcasting. This will display an asterisk beside the mode.
+
+**colour** _**(deprecated)**_\
+Used by versions earlier than 2026-09-05. Specifies if the “disable colour” (--nocolour) setting is supported
+
+**colourmode**\
+Supported values are **pal**, **ntsc**, **secam**, **mac**, **other**, or **none**. This determines the category that the mode is added to in the list box on the Mode tab.
 
 **audio**\
 Specifies if the audio options are supported
@@ -161,9 +184,6 @@ Specifies if NICAM stereo is supported
 
 **a2stereo**\
 Specifies if A2/Zweikanalton stereo is supported
-
-**defaultstereo**\
-Specifies the default stereo option for this mode. Supported values are ***none*** (mono), ***nicam*** or ***a2***. If omitted, the default depends on what the mode supports, in this order: NICAM, A2, Mono.
 
 **teletext**\
 Specifies if teletext is supported
@@ -182,7 +202,7 @@ Specifies if video scrambling is supported
 
 Each video mode can define up to five UHF and VHF band plans to use in the GUI. These settings are optional but can be provided for convenience. The name of the sections in bandplans.ini (or Modes.ini if the file format is version 4.x or earlier) should be specified under a **uhf** or **vhf** setting in the mode’s section. Additional sections can be defined by the settings **uhf2** to **uhf5**, and **vhf2** to **vhf5**.
 
-2024-10-30 introduced a new way of handling satellite band plans. The previous method was to save the converted intermediate frequencies (IFs) as a region in Modes.ini. However this became more complex when the plan was then duplicated to include harmonic frequencies. In response to this, the new format was designed. Instead of defining the band plan as a UHF plan, the new **sat** option is used instead. Internally, this is still the UHF setting, but with special handling. The frequencies stored in the band plan should be the true satellite frequencies rather than the IFs. hacktv-gui will then calculate the correct frequency to send to hacktv, based on the settings defined under the "Satellite receiver settings" page. Like with the other options, additional plans can be added using the values **sat2** to **sat5**.
+2024-10-30 introduced a new way of handling satellite band plans. The previous method was to save the converted intermediate frequencies (IFs) as a region in Modes.ini. However this became more complex when the plan was then duplicated to include harmonic frequencies. In response to this, the new format was designed. Instead of defining the band plan as a UHF plan, the new **sat** option is used instead. The frequencies stored in the band plan should be the true satellite frequencies rather than the IFs. hacktv-gui will then calculate the correct frequency to send to hacktv, based on the settings defined under the "Satellite receiver settings" page. Like with the other options, additional plans can be added using the values **sat2** to **sat5**.
 
 ## bandplans.ini
 In releases prior to 2024-10-30, the band plans were contained at the bottom of Modes.ini. From then on, they are now contained in a new file called bandplans.ini. The format is largely unchanged, except for how satellite frequencies are defined.
@@ -231,9 +251,9 @@ The setting name needs to exactly match the setting name used in the band plan. 
 
 <pre>
 [bsb_id]
-4 (Now)=00B1
-8 (Galaxy)=00B2
-12 (Sports Ch)=00B3
-16 (Power St)=00B4
-20 (Movie Ch)=00B5
+5 (Now)=20B1
+3 (Galaxy)=70B2
+2 (Sports Ch)=48B3
+4 (Power St)=D0B4
+1 (Movie Ch)=E8B5
 </pre>
