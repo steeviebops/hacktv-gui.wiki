@@ -25,7 +25,7 @@ There are three possible sources of the Modes.ini file:
 
   ie/bops/resources/bandplans.ini
 
-hacktv-gui will check for the files in the order above. If the “Always use local copy of modes files” option is enabled on the GUI settings tab, the online files are skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
+hacktv-gui will check for the files in the order above. If the “Download updated configuration files automatically” option is disabled on the GUI Settings tab, the online files are skipped. This will also disable the prompt if an external file is detected. You can determine the location of the file that is currently in use by opening the About box from the Help option.
 
 - The file itself is in a standard INI format, with ‘[sections]’ that contain ‘**setting**=***value***’ options.
 - Most characters should be allowed in settings, with the exception of the backslash, square brackets, semicolon or the equals symbol. Values can contain anything except a semicolon, which is treated as the start of a comment. Use of special characters in section names, with the exception of the dash or underscore, should be avoided as this is untested.
