@@ -55,10 +55,19 @@ To use hacktv, you will need the at least one of the following devices:
 - Any SDR device compatible with [SoapySDR](https://github.com/pothosware/SoapySDR/). Not supported on Windows.
 
 ## Compiling hacktv-gui (optional)
-The GUI itself is created in NetBeans with the Maven build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
+**This is only relevant if you want to make changes to the application code.**\
+hacktv-gui is created in NetBeans with the Maven build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
 
-`git clone https://github.com/steeviebops/hacktv-gui.git`<br>
-`cd hacktv-gui`
+`git clone https://github.com/steeviebops/hacktv-gui.git`\
+`cd hacktv-gui`\
 `mvn package`
 
 This should create a hacktv-gui.jar file inside the hacktv-gui/target directory, with its dependencies in the hacktv-gui/target/lib directory.
+
+If you require Windows support, you will also need to compile the ConsoleCtrl library, using MSBuild or Visual Studio, before running `mvn package`. This should be placed in the src\main\resources\ie\bops\resources\native directory of the source, named according to the CPU architecture:
+
+- ConsoleCtrl_amd64.dll for x64 systems
+- ConsoleCtrl_aarch64.dll for ARM64 systems.
+
+Failure to do this will result in an UnsatisfiedLinkError when attempting to launch the application on Windows, such as:
+`Exception in thread "AWT-EventQueue-0" java.lang.UnsatisfiedLinkError: DLL resource 'ConsoleCtrl_amd64.dll' was not found.`
