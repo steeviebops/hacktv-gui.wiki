@@ -44,7 +44,7 @@ This is displayed in the About box of hacktv-gui. Releases 2024-10-30 and later 
 
 The [videomodes] section contains the section names of video modes that should be populated. For example, ***pal-fm*** will jump to the [pal-fm] section to read its settings.
 
-Five settings can be specified here: ***pal***, ***ntsc***, ***secam***, ***mac***, and ***other***. Omission of any of these settings will result in the radio button for that system being greyed out. Omission of all of these settings, and/or the section itself, will cause the application to exit. Separate the values by a comma; you can also use white spaces for clarity. An example is shown below.
+Five settings can be specified here: **pal**, **ntsc**, **secam**, **mac**, and **other**. Omission of any of these settings will result in the radio button for that system being greyed out. Omission of all of these settings, and/or the section itself, will cause the application to exit. Separate the values by a comma; you can also use white spaces for clarity. An example is shown below.
 
 <pre>
 [videomodes]
@@ -145,10 +145,10 @@ Specifies the analogue line count of the video mode. At present, this is used to
 Specifies the field rate of the mode (e.g. 50 or 59.94). This is for information purposes only and is displayed underneath the combobox on the Mode tab.
 
 **modulation** (text string)\
-Supported values are **vsb**, **fm** or **baseband**. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying **fm** will enable the FM deviation and pre-emphasis filter options, while specifying **baseband** will disable all RF options. This will default to ***vsb** (AM) if not defined.
+Supported values are _**vsb**_, _**fm**_ or _**baseband**_. This allows other features in the GUI to be enabled or disabled based on what the modulation requires. For example, specifying _**fm**_ will enable the FM deviation and pre-emphasis filter options, while specifying _**baseband**_ will disable all RF options. This will default to _**vsb**_ (AM) if not defined.
 
 **audiomodulation** (text string)\
-Supported values are **am**, **fm**, **digital**, or **none**. This is for information purposes only and is displayed underneath the combobox on the Mode tab.
+Supported values are _**am**_, _**fm**_, _**digital**_, or _**none**_. This is for information purposes only and is displayed underneath the combobox on the Mode tab.
 
 **audiosubcarrier** (long)\
 Specifies the audio subcarrier frequency in Hertz. This is for information purposes only and is displayed underneath the combobox on the Mode tab.
@@ -157,7 +157,10 @@ Specifies the audio subcarrier frequency in Hertz. This is for information purpo
 Specifies the default sample rate for the specified mode in Hertz. This will default to 16000000 Hz (16 MHz) if not defined.
 
 **defaultstereo** (text string)\
-Supported values are **none** (mono), **nicam** or **a2**. Specifies the default stereo option for this mode. If omitted, the default varies depending on the application version. 2026-09-05 or later will default to **none**. Versions earlier than 2026-09-05 will use a default depending on what the mode supports, in this order: **nicam**, **a2**, **none**.
+Supported values are _**none**_ (mono), _**nicam**_ or _**a2**_. Specifies the default stereo option for this mode. If omitted, the default varies depending on the application version. 2026-09-05 or later will default to _**none**_. Versions earlier than 2026-09-05 will use a default depending on what the mode supports, in this order: _**nicam**_, _**a2**_, _**none**_.
+
+**colourmode**\
+Supported values are _**pal**_, _**ntsc**_, _**secam**_, _**mac**_, _**other**_, or _**none**_. This determines the category that the mode is added to in the list box on the Mode tab.
 
 **uhf** and **vhf** (text string)\
 Specifies the section which contains the UHF and/or VHF band plans for this mode. The specified section will be parsed and its contents populated into the RF Options frame on the Output tab. Setting this value to 0, or not defining it, will disable the radio button for that band.
@@ -172,9 +175,6 @@ Specifies that the mode is a non-standard variant that was not used in official 
 
 **colour** _**(deprecated)**_\
 Used by versions earlier than 2026-09-05. Specifies if the “disable colour” (--nocolour) setting is supported
-
-**colourmode**\
-Supported values are **pal**, **ntsc**, **secam**, **mac**, **other**, or **none**. This determines the category that the mode is added to in the list box on the Mode tab.
 
 **audio**\
 Specifies if the audio options are supported
