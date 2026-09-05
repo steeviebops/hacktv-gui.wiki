@@ -2,7 +2,7 @@ This document outlines the structure of the HTV file format used by the Java ver
 
 The basic structure of the file follows the same conventions as an INI file. Settings which are specific to hacktv are saved in the [hacktv] section of the file. Earlier builds required this section to be at the top of the file but this is no longer a requirement as of 2021-08-24. Additionally, an optional [hacktv-gui3] section can be included, which specifies options specific to hacktv-gui. Finally, a playlist of file paths can be defined in an optional [playlist] section. The file can use either Windows style line breaks (CR + LF) or Unix-style line breaks (LF only).
 
-This document is correct as of 18/08/2026. hacktv is in constant development so options may be added or removed at any time.
+This document is correct as of 05/09/2026. hacktv is in constant development so options may be added or removed at any time.
 
 ## [hacktv] section
 
@@ -51,7 +51,7 @@ Repeats the input source indefinitely. 0 = repeat disabled, 1 = repeat enabled.
 Specifies the start position in minutes.
 
 **verbose** (Boolean value)\
-Enable verbose output. 0 = no verbose output. 1 = verbose output.
+Enable verbose output. 0 = no verbose output. 1 = verbose output. **Removed in release 2026-09-05.**
 
 **logo** (text string)\
 Embeds an on-screen logo. See Captain Jack’s hacktv’s documentation for the available options. Earlier versions of hacktv supported external PNG files but these are no longer supported.
@@ -228,6 +228,12 @@ This specifies the band plan (region) that was selected in the region dropdown o
 **13digitprefix** (text string)\
 **This option has been deprecated as of the 2024-11-19 release. New save files won't use it, but existing files will still be read.**\
 hacktv only requires digits 5-12 but hacktv-gui shows the full card number for cosmetic purposes. If a 13-digit card number was specified, this specified the first four digits of the card. It calculated the last digit (the check digit) based on digits 5-12 using the Luhn algorithm.
+
+**fullcardnumber** (text string)\
+Specifies the full card number, as opposed to just the 8 digits that hacktv needs.
+
+**lockfrequency** (Boolean value)\
+Locks the specified frequency to prevent it from being changed when switching modes.
 
 **playlist** (Boolean value)\
 Setting this value to 1 will instruct hacktv-gui to use the playlist specified in the [playlist] section. In this case, the **source** value in the [hacktv] section is ignored and this is processed instead.
