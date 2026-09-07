@@ -160,7 +160,7 @@ Specifies the default sample rate for the specified mode in Hertz. This will def
 Supported values are _**none**_ (mono), _**nicam**_ or _**a2**_. Specifies the default stereo option for this mode. If omitted, the default varies depending on the application version. 2026-09-05 or later will default to _**none**_. Versions earlier than 2026-09-05 will use a default depending on what the mode supports, in this order: _**nicam**_, _**a2**_, _**none**_.
 
 **colourmode**\
-Supported values are _**pal**_, _**ntsc**_, _**secam**_, _**mac**_, _**other**_, or _**none**_. This determines the category that the mode is added to in the list box on the Mode tab.
+Supported values are _**pal**_, _**ntsc**_, _**secam**_, _**mac**_, _**other**_, or _**none**_. This determines the category that the mode is added to in the list box on the Mode tab. The default value is _**other**_.
 
 **uhf** and **vhf** (text string)\
 Specifies the section which contains the UHF and/or VHF band plans for this mode. The specified section will be parsed and its contents populated into the RF Options frame on the Output tab. Setting this value to 0, or not defining it, will disable the radio button for that band.
