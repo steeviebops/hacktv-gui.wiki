@@ -165,3 +165,24 @@ make install
 This will install hacktv to /usr/local/bin.
 
 freetype is only required for Captain Jack's fork, it can be left out if not using it.
+
+## Compiling hacktv-gui
+**This is only relevant if you want to make changes to the application code.**\
+hacktv-gui is created in NetBeans with the Maven build environment. If you want to compile it yourself, you can open the project in the NetBeans IDE or run the commands below.
+
+`git clone https://github.com/steeviebops/hacktv-gui.git`\
+`cd hacktv-gui`\
+`mvn package`
+
+This should create a hacktv-gui.jar file inside the hacktv-gui/target directory, with its dependencies in the hacktv-gui/target/lib directory.
+
+If you require Windows support, you will also need to compile the ConsoleCtrl library before running `mvn package`. This should be placed in the src/main/resources/ie/bops/resources/native directory of the source, named according to the CPU architecture:
+
+- ConsoleCtrl_amd64.dll for x64 systems
+- ConsoleCtrl_aarch64.dll for ARM64 systems.
+
+You can do this in Windows using MSBuild or Visual Studio by opening the project file ConsoleCtrl.slnx, or in Linux using MinGW with the following command, adjusting the include directories as appropriate:\
+`x86_64-w64-mingw32-gcc -shared -I/usr/lib/apache-netbeans/jdk/include/ -I/usr/lib/apache-netbeans/jdk/include/linux/ -o ConsoleCtrl.dll ConsoleCtrl.c`
+
+Failure to provide the DLL will result in an UnsatisfiedLinkError when attempting to launch the application on Windows, such as:
+`Exception in thread "AWT-EventQueue-0" java.lang.UnsatisfiedLinkError: DLL resource 'ConsoleCtrl_amd64.dll' was not found.`
