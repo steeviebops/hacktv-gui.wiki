@@ -182,6 +182,10 @@ Major changes to accommodate the new user interface. This file is still backward
 - The blank setting in the eurocrypt section has been officially deprecated. It hasn't been used since release 2026-04-18, and is now hardcoded into the UI as a non-EuroCrypt option.
 - The lines setting is now mandatory.
 
+6.1:
+- Add Cablecrypt and Luxcrypt CAs
+- Removed all deprecated sections and settings
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
