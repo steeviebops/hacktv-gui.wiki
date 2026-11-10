@@ -186,6 +186,8 @@ Major changes to accommodate the new user interface. This file is still backward
 - Add Cablecrypt and Luxcrypt CAs
 - Removed all deprecated sections and settings
 
+6.2 - Add sky11ppv VideoCrypt mode
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
