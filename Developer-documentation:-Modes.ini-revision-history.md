@@ -188,6 +188,8 @@ Major changes to accommodate the new user interface. This file is still backward
 
 6.2 - Add sky11ppv VideoCrypt mode
 
+6.3 - Remove VideoCrypt-S conditional mode and add teleservice mode in its place
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
