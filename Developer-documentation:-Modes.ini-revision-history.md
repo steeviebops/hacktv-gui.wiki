@@ -190,6 +190,10 @@ Major changes to accommodate the new user interface. This file is still backward
 
 6.3 - Remove VideoCrypt-S conditional mode and add teleservice mode in its place
 
+6.4:
+- Add Eurocypher CA with free access (fixed key) mode.
+- Add [macscrambling] section with EuroCrypt and Eurocypher defined. This was first exposed in the 2026-04-18 release but was unused until now.
+
 ## bandplans.ini
 1.0:
 - Removed all existing satellite band plans. Harmonic band plans are no longer required. The application will perform all calculations.
