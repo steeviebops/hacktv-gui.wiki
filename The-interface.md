@@ -209,7 +209,7 @@ Like DVB, MAC defines a common scrambling algorithm, supported in both single an
 EuroCrypt is fully supported. This was a scrambling system used mainly in Scandinavia on D2-MAC systems. Two variants, EuroCrypt M and EuroCrypt S, were in common use and both are supported with real hardware.\
 A large number of cards are supported from a number of Scandinavian broadcasters such as TV1000, FilmNet and NRK.\
 Audio scrambling is also supported and can be enabled by selecting the **Scramble audio** option.\
-Eurocypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is not supported but BSB receivers should be able to descramble in free mode.
+Eurocypher was used by British Satellite Broadcasting (BSB) on the UK DBS service from April 1990 until December 1992. This is partially supported, in free access mode only. Programme information will also work.
 
 ## GUI settings tab
 <img width="611" height="639" alt="7-settings" src="https://github.com/user-attachments/assets/8731311d-1b68-4601-8fc7-28d2a2177891" />
